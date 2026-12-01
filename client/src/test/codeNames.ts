@@ -1,4 +1,4 @@
-import type { Pattern } from '../types/pattern'
+import type { CodeExample } from '../types/pattern'
 
 export type CodeLanguage = 'python' | 'typescript'
 
@@ -19,9 +19,10 @@ export function isClientLabel(label: string): boolean {
   return /^Client\b/.test(label)
 }
 
-export function codeFor(pattern: Pattern, language: CodeLanguage): string {
-  const example = pattern.code_examples.find(c => c.language === language)
-  if (!example) throw new Error(`${pattern.slug} has no ${language} example`)
+/** The sample in one language from a pattern or a system design article. */
+export function codeFor(source: { slug: string; code_examples?: CodeExample[] }, language: CodeLanguage): string {
+  const example = source.code_examples?.find(c => c.language === language)
+  if (!example) throw new Error(`${source.slug} has no ${language} example`)
   return example.code
 }
 

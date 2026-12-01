@@ -1,9 +1,9 @@
 {
   "site": {
-    "title": "Design Patterns",
-    "subtitle": "The Gang of Four patterns, explained through Vietnamese examples",
-    "description": "Explore the 23 Gang of Four design patterns through annotated code, UML diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
-    "brand_top": "GoF",
+    "title": "Software Design",
+    "subtitle": "Design patterns and system design, explained through Vietnamese examples",
+    "description": "Explore the 23 Gang of Four design patterns and the core topics of system design through annotated code, diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
+    "brand_top": "Illustrated",
     "brand_bottom": "Archive"
   },
   "nav": {
@@ -12,12 +12,24 @@
     "creational": "Creational",
     "structural": "Structural",
     "behavioral": "Behavioral",
-    "all_patterns": "All patterns",
     "primary": "Primary navigation",
     "mobile": "Mobile collection menu",
     "open": "Open navigation",
     "close": "Close navigation",
     "switch_to": "{{code}} — Switch language to {{language}}"
+  },
+  "tracks": {
+    "design-patterns": {
+      "name": "Design Patterns",
+      "desc": "The 23 Gang of Four patterns for organising classes and objects, each with code, a UML diagram and an illustrated Vietnamese example."
+    },
+    "system-design": {
+      "name": "System Design",
+      "desc": "The building blocks of large systems — traffic, data, messaging, reliability — and complete designs of familiar products."
+    },
+    "group_count_one": "{{count}} group",
+    "group_count_other": "{{count}} groups",
+    "groups_in": "Groups in {{name}}"
   },
   "categories": {
     "creational": "Creational patterns",
@@ -91,18 +103,118 @@
     "code_en": "EN",
     "code_vi": "VI"
   },
-  "home": {
-    "archive": "An illustrated archive of software design",
-    "intro": "Study the {{count}} patterns in this archive through working code, structural diagrams, and examples from Vietnamese crafts, food, music, and everyday life.",
-    "catalogue_note": "A bilingual reference for students and working developers.",
-    "collections": "Browse the collections",
+  "landing": {
+    "eyebrow": "An illustrated archive of software design",
+    "intro": "Two collections in one archive: the {{patterns}} Gang of Four design patterns, and {{topics}} core topics of system design. Each is explained through diagrams and examples from Vietnamese crafts, food, music, and everyday life.",
+    "note": "A bilingual reference for students and working developers.",
+    "collections": "Two collections",
+    "open": "Open collection",
+    "outline_only": "Outline ready · articles in preparation"
+  },
+  "patterns_home": {
+    "eyebrow": "Collection 01 · Gang of Four",
+    "intro": "Study the {{count}} patterns in this collection through working code, structural diagrams, and examples from Vietnamese crafts, food, music, and everyday life.",
+    "note": "Each pattern has an intent, a worked Vietnamese example, a UML diagram and code in several languages.",
+    "collections": "Browse the groups",
     "selected": "Selected patterns",
-    "view_collection": "View collection",
+    "view_collection": "View group",
     "view_all": "View all patterns",
     "patterns": "patterns"
   },
+  "system_design": {
+    "eyebrow": "Collection 02 · Building large systems",
+    "intro": "{{count}} topics on how large systems are built: {{concepts}} building blocks in five groups, then {{cases}} complete designs of familiar products. Every topic is paired with an example from Vietnamese life.",
+    "status_note": "Every topic has a full article: how it works, a Vietnamese example, an interactive architecture diagram, trade-offs and common pitfalls. Sixteen topics also include runnable Python and TypeScript code.",
+    "stats": {
+      "label": "Collection at a glance",
+      "topics": "Topics",
+      "concepts": "Building blocks",
+      "cases": "Case studies",
+      "published": "Articles published"
+    },
+    "index_title": "Index of topics",
+    "view_group": "View group",
+    "back": "Back to System Design",
+    "topic_count_one": "{{count}} topic",
+    "topic_count_other": "{{count}} topics",
+    "metaphor": "Vietnamese example",
+    "status": {
+      "planned": "In preparation",
+      "published": "Published"
+    },
+    "position_label": "Topic",
+    "status_label": "Status",
+    "planned_title": "This article is being written",
+    "planned_body": "The topic and its Vietnamese example are set; the full explanation is still being written. The other topics in this group are listed alongside.",
+    "in_group": "In this group",
+    "pager": "Topic navigation",
+    "previous": "Previous topic",
+    "next": "Next topic",
+    "groups": {
+      "foundations": {
+        "name": "Foundations",
+        "desc": "The vocabulary every design discussion uses: load, latency, availability, consistency and rough capacity numbers."
+      },
+      "networking": {
+        "name": "Networking & traffic",
+        "desc": "How requests find a server and arrive safely: names, edges, balancing, gateways, limits and protocols."
+      },
+      "data": {
+        "name": "Data & storage",
+        "desc": "Where data lives and how it grows: models, indexes, copies, partitions and caches."
+      },
+      "messaging": {
+        "name": "Messaging & coordination",
+        "desc": "Work that happens later or across machines: queues, logs, IDs, transactions and agreement."
+      },
+      "architecture": {
+        "name": "Architecture & operations",
+        "desc": "Splitting a system into services and keeping it healthy, observable and secure in production."
+      },
+      "case-studies": {
+        "name": "Case studies",
+        "desc": "Complete designs of familiar products that combine the building blocks above."
+      }
+    },
+    "article": {
+      "contents": "On this page",
+      "overview": "Overview",
+      "how_it_works": "How it works",
+      "example": "Vietnamese example",
+      "architecture": "Architecture",
+      "high_level_design": "High-level design",
+      "when_to_use": "When to use it",
+      "tradeoffs": "Trade-offs",
+      "figures": "Key numbers",
+      "pitfalls": "Common pitfalls",
+      "code": "Code example",
+      "requirements": "Requirements",
+      "functional": "Functional",
+      "non_functional": "Non-functional",
+      "estimation": "Estimation",
+      "api": "API",
+      "data_model": "Data model",
+      "deep_dives": "Deep dives",
+      "keep_reading": "Keep reading",
+      "related": "Related topics",
+      "loading": "Loading the article",
+      "load_error": "The article could not be loaded.",
+      "retry": "Try again"
+    },
+    "diagram": {
+      "label": "Architecture diagram",
+      "legend": "Arrow key",
+      "edges": {
+        "request": "Request",
+        "response": "Response",
+        "async": "Asynchronous message",
+        "data": "Reads and writes",
+        "replicates": "Replication"
+      }
+    }
+  },
   "common": {
-    "archive": "Design pattern archive",
+    "archive": "Software design archive",
     "skip": "Skip to content",
     "loading": "Loading the archive",
     "empty_title": "No patterns yet",
@@ -110,14 +222,14 @@
   },
   "not_found": {
     "title": "This page is not in the archive",
-    "body": "The collection or pattern may have moved, or the address may be incomplete.",
+    "body": "The collection, pattern or topic may have moved, or the address may be incomplete.",
     "back": "Return to the archive"
   },
   "footer": {
     "label": "Site information",
     "collections": "Collections",
-    "note": "A bilingual reference connecting software design patterns with carefully scoped Vietnamese examples.",
+    "note": "A bilingual reference connecting design patterns and system design with carefully scoped Vietnamese examples.",
     "tagline": "Examples from Vietnamese crafts, food, music, and everyday life",
-    "credit": "Patterns by the Gang of Four"
+    "credit": "Design patterns by the Gang of Four"
   }
 }

@@ -68,6 +68,18 @@ describe('editorial navigation', () => {
     expect(trigger).toHaveFocus()
   })
 
+  it('offers the two collections, with their groups in the mobile menu', async () => {
+    const user = userEvent.setup()
+    renderWithApp(<Navbar />)
+    const primary = screen.getByRole('navigation', { name: /primary/i })
+    expect(Array.from(primary.querySelectorAll('a')).map(link => link.getAttribute('href'))).toEqual(['/design-patterns', '/system-design'])
+
+    await user.click(screen.getByRole('button', { name: /open navigation/i }))
+    const mobile = screen.getByRole('navigation', { name: /mobile collection/i })
+    expect(mobile.querySelector('a[href="/design-patterns/creational"]')).toHaveTextContent('Creational')
+    expect(mobile.querySelector('a[href="/system-design/case-studies"]')).toHaveTextContent('Case studies')
+  })
+
   it('switches language and persists the choice', async () => {
     const user = userEvent.setup()
     renderWithApp(<Navbar />)
@@ -148,8 +160,8 @@ describe('structured prose', () => {
   it('renders structured applicability as a list on the detail page', () => {
     render(
       <I18nextProvider i18n={makeI18n('en')}>
-        <MemoryRouter initialEntries={['/pattern/fixture-prose']}>
-          <Routes><Route path="/pattern/:slug" element={<PatternDetail />} /></Routes>
+        <MemoryRouter initialEntries={['/design-patterns/creational/fixture-prose']}>
+          <Routes><Route path="/design-patterns/:category/:slug" element={<PatternDetail />} /></Routes>
         </MemoryRouter>
       </I18nextProvider>,
     )

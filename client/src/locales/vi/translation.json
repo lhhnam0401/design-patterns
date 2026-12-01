@@ -1,10 +1,10 @@
 {
   "site": {
-    "title": "Mẫu thiết kế",
-    "subtitle": "Các mẫu thiết kế Gang of Four qua những ví dụ gần gũi với Việt Nam",
-    "description": "Khám phá 23 mẫu thiết kế Gang of Four qua mã nguồn có chú giải, sơ đồ UML và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
-    "brand_top": "GoF",
-    "brand_bottom": "Kho mẫu"
+    "title": "Thiết kế phần mềm",
+    "subtitle": "Mẫu thiết kế và thiết kế hệ thống qua những ví dụ gần gũi với Việt Nam",
+    "description": "Khám phá 23 mẫu thiết kế Gang of Four và các chủ đề cốt lõi của thiết kế hệ thống qua mã nguồn có chú giải, sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
+    "brand_top": "Kho tư liệu",
+    "brand_bottom": "minh họa"
   },
   "nav": {
     "home": "Trang chủ",
@@ -12,12 +12,24 @@
     "creational": "Khởi tạo",
     "structural": "Cấu trúc",
     "behavioral": "Hành vi",
-    "all_patterns": "Tất cả mẫu",
     "primary": "Điều hướng chính",
     "mobile": "Menu bộ sưu tập trên di động",
     "open": "Mở điều hướng",
     "close": "Đóng điều hướng",
     "switch_to": "{{code}} — Chuyển ngôn ngữ sang {{language}}"
+  },
+  "tracks": {
+    "design-patterns": {
+      "name": "Mẫu thiết kế",
+      "desc": "23 mẫu thiết kế Gang of Four để tổ chức lớp và đối tượng, mỗi mẫu có mã nguồn, sơ đồ UML và một ví dụ Việt Nam có minh họa."
+    },
+    "system-design": {
+      "name": "Thiết kế hệ thống",
+      "desc": "Các khối nền tảng của hệ thống lớn — lưu lượng, dữ liệu, bất đồng bộ, độ tin cậy — và thiết kế trọn vẹn những sản phẩm quen thuộc."
+    },
+    "group_count_one": "{{count}} nhóm",
+    "group_count_other": "{{count}} nhóm",
+    "groups_in": "Các nhóm trong {{name}}"
   },
   "categories": {
     "creational": "Mẫu khởi tạo",
@@ -91,18 +103,118 @@
     "code_en": "EN",
     "code_vi": "VI"
   },
-  "home": {
-    "archive": "Kho tư liệu minh họa về thiết kế phần mềm",
-    "intro": "Tìm hiểu {{count}} mẫu trong kho tư liệu qua mã nguồn, sơ đồ cấu trúc và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
-    "catalogue_note": "Tài liệu song ngữ dành cho sinh viên và lập trình viên.",
-    "collections": "Khám phá các bộ sưu tập",
+  "landing": {
+    "eyebrow": "Kho tư liệu minh họa về thiết kế phần mềm",
+    "intro": "Hai bộ sưu tập trong một kho tư liệu: {{patterns}} mẫu thiết kế Gang of Four và {{topics}} chủ đề cốt lõi của thiết kế hệ thống. Mỗi phần được giải thích qua sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
+    "note": "Tài liệu song ngữ dành cho sinh viên và lập trình viên.",
+    "collections": "Hai bộ sưu tập",
+    "open": "Mở bộ sưu tập",
+    "outline_only": "Đã có dàn ý · bài viết đang biên soạn"
+  },
+  "patterns_home": {
+    "eyebrow": "Bộ sưu tập 01 · Gang of Four",
+    "intro": "Tìm hiểu {{count}} mẫu trong bộ sưu tập qua mã nguồn, sơ đồ cấu trúc và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
+    "note": "Mỗi mẫu có mục đích, một ví dụ Việt Nam, sơ đồ UML và mã nguồn bằng nhiều ngôn ngữ.",
+    "collections": "Khám phá các nhóm",
     "selected": "Mẫu tiêu biểu",
-    "view_collection": "Xem bộ sưu tập",
+    "view_collection": "Xem nhóm",
     "view_all": "Xem tất cả mẫu",
     "patterns": "mẫu"
   },
+  "system_design": {
+    "eyebrow": "Bộ sưu tập 02 · Xây dựng hệ thống lớn",
+    "intro": "{{count}} chủ đề về cách xây dựng hệ thống lớn: {{concepts}} khối nền tảng chia thành năm nhóm, tiếp theo là {{cases}} bài thiết kế trọn vẹn những sản phẩm quen thuộc. Mỗi chủ đề đi kèm một ví dụ từ đời sống Việt Nam.",
+    "status_note": "Chủ đề nào cũng có bài viết đầy đủ: cách hoạt động, ví dụ Việt Nam, sơ đồ kiến trúc tương tác, các đánh đổi và sai lầm thường gặp. Mười sáu chủ đề còn có mã Python và TypeScript chạy được.",
+    "stats": {
+      "label": "Tổng quan bộ sưu tập",
+      "topics": "Chủ đề",
+      "concepts": "Khối nền tảng",
+      "cases": "Bài thiết kế",
+      "published": "Bài đã xuất bản"
+    },
+    "index_title": "Mục lục chủ đề",
+    "view_group": "Xem nhóm",
+    "back": "Quay lại Thiết kế hệ thống",
+    "topic_count_one": "{{count}} chủ đề",
+    "topic_count_other": "{{count}} chủ đề",
+    "metaphor": "Ví dụ từ Việt Nam",
+    "status": {
+      "planned": "Đang biên soạn",
+      "published": "Đã xuất bản"
+    },
+    "position_label": "Chủ đề",
+    "status_label": "Trạng thái",
+    "planned_title": "Bài viết đang được biên soạn",
+    "planned_body": "Chủ đề và ví dụ Việt Nam đã được chọn; phần giải thích đầy đủ vẫn đang được viết. Các chủ đề khác trong nhóm được liệt kê bên cạnh.",
+    "in_group": "Trong nhóm này",
+    "pager": "Điều hướng chủ đề",
+    "previous": "Chủ đề trước",
+    "next": "Chủ đề tiếp theo",
+    "groups": {
+      "foundations": {
+        "name": "Nền tảng",
+        "desc": "Bộ từ vựng mà mọi buổi thảo luận thiết kế đều dùng: tải, độ trễ, tính sẵn sàng, tính nhất quán và các con số ước lượng."
+      },
+      "networking": {
+        "name": "Mạng và lưu lượng",
+        "desc": "Cách yêu cầu tìm được máy chủ và đến nơi an toàn: tên miền, điểm biên, cân bằng tải, cổng vào, giới hạn và giao thức."
+      },
+      "data": {
+        "name": "Dữ liệu và lưu trữ",
+        "desc": "Dữ liệu nằm ở đâu và lớn lên thế nào: mô hình, chỉ mục, bản sao, phân mảnh và bộ nhớ đệm."
+      },
+      "messaging": {
+        "name": "Bất đồng bộ và phối hợp",
+        "desc": "Những việc diễn ra sau hoặc trải trên nhiều máy: hàng đợi, log, ID, giao dịch và đồng thuận."
+      },
+      "architecture": {
+        "name": "Kiến trúc và vận hành",
+        "desc": "Tách hệ thống thành các dịch vụ và giữ cho nó ổn định, quan sát được và an toàn khi vận hành."
+      },
+      "case-studies": {
+        "name": "Bài thiết kế",
+        "desc": "Thiết kế trọn vẹn những sản phẩm quen thuộc, kết hợp các khối nền tảng ở trên."
+      }
+    },
+    "article": {
+      "contents": "Trong trang này",
+      "overview": "Tổng quan",
+      "how_it_works": "Cách hoạt động",
+      "example": "Ví dụ từ Việt Nam",
+      "architecture": "Kiến trúc",
+      "high_level_design": "Thiết kế tổng thể",
+      "when_to_use": "Khi nào nên dùng",
+      "tradeoffs": "Đánh đổi",
+      "figures": "Con số chính",
+      "pitfalls": "Sai lầm thường gặp",
+      "code": "Ví dụ mã nguồn",
+      "requirements": "Yêu cầu",
+      "functional": "Chức năng",
+      "non_functional": "Phi chức năng",
+      "estimation": "Ước lượng",
+      "api": "API",
+      "data_model": "Mô hình dữ liệu",
+      "deep_dives": "Phân tích sâu",
+      "keep_reading": "Đọc tiếp",
+      "related": "Chủ đề liên quan",
+      "loading": "Đang tải bài viết",
+      "load_error": "Không tải được bài viết.",
+      "retry": "Thử lại"
+    },
+    "diagram": {
+      "label": "Sơ đồ kiến trúc",
+      "legend": "Chú giải mũi tên",
+      "edges": {
+        "request": "Yêu cầu",
+        "response": "Phản hồi",
+        "async": "Thông điệp bất đồng bộ",
+        "data": "Đọc và ghi",
+        "replicates": "Nhân bản"
+      }
+    }
+  },
   "common": {
-    "archive": "Kho mẫu thiết kế",
+    "archive": "Kho tư liệu thiết kế phần mềm",
     "skip": "Chuyển đến nội dung",
     "loading": "Đang tải kho tư liệu",
     "empty_title": "Chưa có mẫu thiết kế",
@@ -110,14 +222,14 @@
   },
   "not_found": {
     "title": "Trang này không có trong kho tư liệu",
-    "body": "Bộ sưu tập hoặc mẫu thiết kế có thể đã được chuyển đi, hoặc địa chỉ chưa đầy đủ.",
+    "body": "Bộ sưu tập, mẫu thiết kế hoặc chủ đề có thể đã được chuyển đi, hoặc địa chỉ chưa đầy đủ.",
     "back": "Quay về kho tư liệu"
   },
   "footer": {
     "label": "Thông tin trang web",
     "collections": "Bộ sưu tập",
-    "note": "Tài liệu song ngữ kết nối các mẫu thiết kế phần mềm với những ví dụ Việt Nam được trình bày trong phạm vi rõ ràng.",
+    "note": "Tài liệu song ngữ kết nối mẫu thiết kế và thiết kế hệ thống với những ví dụ Việt Nam được trình bày trong phạm vi rõ ràng.",
     "tagline": "Ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam",
-    "credit": "Các mẫu thiết kế của Gang of Four"
+    "credit": "Mẫu thiết kế của Gang of Four"
   }
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../data'
 import type { LocalizedProse, LocalizedText, Pattern } from '../types/pattern'
 import { flattenProse, invalidProseBlocks } from '../utils/prose'
+import { OUTSIDE_REFERENCES } from './contentRules'
 
 /** Every localized prose field of a pattern, labelled for readable failures. */
 function proseOf(pattern: Pattern): [string, string][] {
@@ -19,7 +20,6 @@ function proseOf(pattern: Pattern): [string, string][] {
   return fields.flatMap(([label, text]) => [[`${label} (en)`, flattenProse(text.en)], [`${label} (vi)`, flattenProse(text.vi)]] as [string, string][])
 }
 
-const OUTSIDE_REFERENCES = [/\bthe page\b/i, /trang gốc/i, /refactoring\.guru/i]
 
 describe.each(allPatterns.map(p => [p.slug, p] as const))('%s content', (_slug, pattern) => {
   it('never refers to an outside page', () => {

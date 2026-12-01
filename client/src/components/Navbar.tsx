@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Globe, Menu, X } from 'lucide-react'
-import { CATEGORY_ORDER, categoryFolio } from '../utils/presentation'
+import { GROUP_ORDER } from '../data/systemDesign'
+import { CATEGORY_ORDER } from '../utils/presentation'
+import { categoryPath, groupPath, trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
+
+const isWithin = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`)
 
 export default function Navbar() {
   const { t, i18n } = useTranslation()
@@ -34,10 +38,13 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
 
-  const navItems = CATEGORY_ORDER.map(category => ({
-    to: `/category/${category}`,
-    label: t(`nav.${category}`),
-    folio: categoryFolio(category),
+  const navItems = TRACK_ORDER.map(track => ({
+    to: trackPath(track),
+    label: t(`tracks.${track}.name`),
+    folio: trackFolio(track),
+    children: track === 'design-patterns'
+      ? CATEGORY_ORDER.map(category => ({ to: categoryPath(category), label: t(`nav.${category}`) }))
+      : GROUP_ORDER.map(group => ({ to: groupPath(group), label: t(`system_design.groups.${group}.name`) })),
   }))
 
   return (
@@ -52,12 +59,12 @@ export default function Navbar() {
 
         <nav className="hidden items-stretch self-stretch md:flex" aria-label={t('nav.primary')}>
           {navItems.map(item => {
-            const active = location.pathname.startsWith(item.to)
+            const active = isWithin(location.pathname, item.to)
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                aria-current={active ? 'page' : undefined}
+                aria-current={location.pathname === item.to ? 'page' : undefined}
                 className={`flex min-w-28 items-center gap-2 border-x border-transparent px-4 text-sm transition-colors duration-200 ease-out hover:border-line hover:bg-surface ${
                   active ? 'border-line bg-surface text-accent' : 'text-ink-muted hover:text-ink'
                 }`}
@@ -94,16 +101,36 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-navigation" className="border-t border-line bg-surface px-5 py-3 md:hidden" aria-label={t('nav.mobile')}>
+        <nav id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-surface px-5 py-3 md:hidden" aria-label={t('nav.mobile')}>
           <Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined} className="flex min-h-12 items-center justify-between border-b border-line py-2 text-ink">
             <span className="text-xs tabular-nums text-ink-muted">00</span>
             <span>{t('nav.home')}</span>
           </Link>
           {navItems.map(item => (
-            <Link key={item.to} to={item.to} aria-current={location.pathname.startsWith(item.to) ? 'page' : undefined} className="flex min-h-12 items-center justify-between border-b border-line py-2 text-ink">
-              <span className="text-xs tabular-nums text-ink-muted">{item.folio}</span>
-              <span>{item.label}</span>
-            </Link>
+            <div key={item.to} className="border-b border-line">
+              <Link to={item.to} aria-current={location.pathname === item.to ? 'page' : undefined} className="flex min-h-12 items-center justify-between py-2 font-semibold text-ink">
+                <span className="text-xs tabular-nums text-ink-muted">{item.folio}</span>
+                <span>{item.label}</span>
+              </Link>
+              <ul className="pb-2">
+                {item.children.map(child => {
+                  const within = isWithin(location.pathname, child.to)
+                  return (
+                    <li key={child.to}>
+                      <Link
+                        to={child.to}
+                        aria-current={location.pathname === child.to ? 'page' : within ? 'true' : undefined}
+                        className={`flex min-h-11 items-center justify-end py-1 text-sm transition-colors duration-200 ease-out hover:text-accent ${
+                          within ? 'text-accent' : 'text-ink-muted'
+                        }`}
+                      >
+                        {child.label}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           ))}
         </nav>
       )}

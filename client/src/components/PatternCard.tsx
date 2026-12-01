@@ -4,6 +4,7 @@ import type { Pattern } from '../types/pattern'
 import PatternScene from '../scenes/PatternScene'
 import { patternFolio } from '../utils/presentation'
 import { summarizeProse } from '../utils/prose'
+import { patternPath } from '../utils/routes'
 
 interface Props {
   pattern: Pattern
@@ -16,7 +17,7 @@ export default function PatternCard({ pattern, compact = false }: Props) {
 
   return (
     <article className="group h-full bg-surface transition-colors duration-200 ease-out hover:bg-surface-shift">
-      <Link to={`/pattern/${pattern.slug}`} className="flex h-full flex-col text-ink">
+      <Link to={patternPath(pattern)} className="flex h-full flex-col text-ink">
         <div className={`${compact ? 'aspect-[12/5]' : 'aspect-[16/7]'} overflow-hidden border-b border-line bg-scene-paper`}>
           <PatternScene pattern={pattern} lang={lang} variant="thumbnail" />
         </div>

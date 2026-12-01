@@ -1,15 +1,32 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const routes = ['/', '/category/creational', '/pattern/singleton', '/missing']
+const routes = [
+  '/',
+  '/design-patterns',
+  '/design-patterns/creational',
+  '/design-patterns/creational/singleton',
+  '/system-design',
+  '/system-design/data',
+  '/system-design/data/caching',
+  '/missing',
+]
 
 /** Every pattern has a Đông Hồ plate with pins, a step player and a legend. */
-const plateSlugs = [
-  'factory-method', 'abstract-factory', 'builder', 'prototype', 'singleton',
-  'adapter', 'bridge', 'composite', 'decorator', 'facade', 'flyweight', 'proxy',
-  'chain-of-responsibility', 'command', 'interpreter', 'iterator', 'mediator', 'memento',
-  'observer', 'state', 'strategy', 'template-method', 'visitor',
-]
+const platesByCategory: Record<string, string[]> = {
+  creational: ['factory-method', 'abstract-factory', 'builder', 'prototype', 'singleton'],
+  structural: ['adapter', 'bridge', 'composite', 'decorator', 'facade', 'flyweight', 'proxy'],
+  behavioral: [
+    'chain-of-responsibility', 'command', 'interpreter', 'iterator', 'mediator', 'memento',
+    'observer', 'state', 'strategy', 'template-method', 'visitor',
+  ],
+}
+const plateSlugs = Object.values(platesByCategory).flat()
+
+function patternUrl(slug: string) {
+  const category = Object.keys(platesByCategory).find(key => platesByCategory[key].includes(slug))
+  return `/design-patterns/${category}/${slug}`
+}
 
 /** Plates whose look is pinned by screenshots: the three pilots and the six that had screenshots before the redesign. */
 const screenshotSlugs = ['observer', 'abstract-factory', 'decorator', 'adapter', 'iterator', 'flyweight', 'state', 'memento', 'interpreter']
@@ -27,6 +44,13 @@ for (const route of routes) {
     expect(width).toBe(true)
   })
 }
+
+test('links from before the two collections still land on the right page', async ({ page }) => {
+  await page.goto('/pattern/observer')
+  await expect(page).toHaveURL(/\/design-patterns\/behavioral\/observer$/)
+  await page.goto('/category/structural')
+  await expect(page).toHaveURL(/\/design-patterns\/structural$/)
+})
 
 test('mobile navigation and Vietnamese labels work', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile-360', 'mobile-only navigation check')
@@ -66,7 +90,7 @@ async function seriousViolations(page: Page) {
 
 test('primary routes have no serious automated accessibility violations', async ({ page }, testInfo) => {
   test.skip(!reviewWidths.includes(testInfo.project.name), 'mobile and desktop accessibility audit')
-  for (const route of routes.slice(0, 3)) {
+  for (const route of routes.filter(route => route !== '/missing')) {
     await page.goto(route)
     expect(await seriousViolations(page), `${route} accessibility violations`).toEqual([])
   }
@@ -74,7 +98,7 @@ test('primary routes have no serious automated accessibility violations', async 
 
 test('pattern prose uses semantic blocks in both languages', async ({ page }, testInfo) => {
   test.skip(!reviewWidths.includes(testInfo.project.name), 'mobile and desktop prose checks')
-  await page.goto('/pattern/factory-method')
+  await page.goto(patternUrl('factory-method'))
 
   const applicability = page.locator('#applicability')
   await expect(applicability.locator('p')).toContainText('Use Factory Method when:')
@@ -98,7 +122,7 @@ for (const slug of plateSlugs) {
     page.on('pageerror', error => errors.push(error.message))
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
 
-    await page.goto(`/pattern/${slug}`)
+    await page.goto(patternUrl(slug))
     const explorer = page.locator(`[data-scene-explorer="${slug}"]`)
     await expect(explorer).toBeVisible()
 
@@ -128,7 +152,7 @@ for (const slug of plateSlugs) {
 for (const slug of screenshotSlugs) {
   test(`${slug} plate holds together in overview and mid-walkthrough`, async ({ page }, testInfo) => {
     test.skip(!reviewWidths.includes(testInfo.project.name), 'representative plate review widths')
-    await page.goto(`/pattern/${slug}`)
+    await page.goto(patternUrl(slug))
     const plate = page.locator('[data-scene-explorer] > div').first()
     await expect(plate).toHaveScreenshot(`plate-${slug}.png`, { animations: 'disabled' })
 
@@ -141,7 +165,7 @@ for (const slug of screenshotSlugs) {
 
 test('the plate legend reads well on a phone', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile-360', 'mobile legend layout')
-  await page.goto('/pattern/observer')
+  await page.goto(patternUrl('observer'))
   await expect(page.locator('[data-scene-legend]')).toHaveScreenshot('plate-observer-legend.png', { animations: 'disabled' })
 })
 
@@ -153,15 +177,15 @@ const cards = [
 for (const { slug, category } of cards) {
   test(`${slug} card crops its plate to the key objects`, async ({ page }, testInfo) => {
     test.skip(!reviewWidths.includes(testInfo.project.name), 'representative card widths')
-    await page.goto(`/category/${category}`)
-    const card = page.locator(`a[href="/pattern/${slug}"] [data-scene-variant="thumbnail"]`)
+    await page.goto(`/design-patterns/${category}`)
+    const card = page.locator(`a[href="/design-patterns/${category}/${slug}"] [data-scene-variant="thumbnail"]`)
     await expect(card).toHaveScreenshot(`plate-${slug}-card.png`, { animations: 'disabled' })
   })
 }
 
 test('plate pins and legend rows light the same object', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-1280', 'desktop pointer check')
-  await page.goto('/pattern/observer')
+  await page.goto(patternUrl('observer'))
   await page.locator('[data-legend-row="F"]').hover()
   await expect(page.locator('[data-part="o3"]')).toHaveAttribute('data-lit', 'true')
   await expect(page.locator('[data-part="pub"]')).toHaveAttribute('data-dimmed', 'true')

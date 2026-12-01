@@ -20,9 +20,12 @@ export function runTypeScript(code: string): string[] {
   return lines
 }
 
-/** Runs a Python sample with the local interpreter. Returns null when Python is not installed. */
+/**
+ * Runs a Python sample with the local interpreter (`$PYTHON`, default `python`).
+ * Returns null when that interpreter is not installed.
+ */
 export function runPython(code: string): string[] | null {
-  const result = spawnSync('python', ['-X', 'utf8', '-'], {
+  const result = spawnSync(process.env.PYTHON ?? 'python', ['-X', 'utf8', '-'], {
     input: code,
     encoding: 'utf8',
     timeout: 30000,

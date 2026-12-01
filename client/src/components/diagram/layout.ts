@@ -2,7 +2,7 @@ import type { Diagram, DiagramEdge, DiagramNode } from '../../types/pattern'
 
 /** Rough text widths; SVG has no layout engine, so boxes are sized from character counts. */
 const monoWidth = (text: string, size: number) => text.length * size * 0.61
-const sansWidth = (text: string, size: number) => text.length * size * 0.56
+export const sansWidth = (text: string, size: number) => text.length * size * 0.56
 
 // ── Typography (shared with DiagramCanvas so measuring matches drawing) ──
 export const FONT = {
@@ -36,6 +36,8 @@ const PARALLEL_EDGE_GAP = 14    // spacing between edges joining the same pair
 
 const EDGE_LABEL_PAD_X = 5
 const EDGE_LABEL_H = 16
+/** Space kept clear on each side of an edge label when `reserveEdgeLabels` is on. */
+const LABEL_CLEARANCE = 8
 
 export interface Rect { x: number; y: number; width: number; height: number }
 export interface Point { x: number; y: number }
@@ -51,22 +53,35 @@ export interface NodeMetrics {
   footerH: number
 }
 
-export interface PlacedNode { node: DiagramNode; rect: Rect; metrics: NodeMetrics }
+/** The parts of a node or edge the grid layout needs; UML and architecture diagrams both satisfy them. */
+export interface GridNode { id: string; x: number; y: number }
+export interface GridEdge { from: string; to: string; label?: string }
+export interface BoxSize { width: number; height: number }
 
-export interface PlacedEdge {
-  edge: DiagramEdge
+export interface PlacedNode<N extends GridNode = DiagramNode, M extends BoxSize = NodeMetrics> { node: N; rect: Rect; metrics: M }
+
+export interface PlacedEdge<E extends GridEdge = DiagramEdge> {
+  edge: E
   x1: number; y1: number; x2: number; y2: number
   /** Background rect for the edge label, centred on the line. */
   label?: Rect
 }
 
-export interface DiagramLayout {
-  nodes: PlacedNode[]
-  edges: PlacedEdge[]
+export interface DiagramLayout<N extends GridNode = DiagramNode, E extends GridEdge = DiagramEdge, M extends BoxSize = NodeMetrics> {
+  nodes: PlacedNode<N, M>[]
+  edges: PlacedEdge<E>[]
   rects: Map<string, Rect>
   bounds: Rect
   pitch: { col: number; row: number }
 }
+
+export interface LayoutOptions {
+  /** Widen the grid so every edge label fits in the gap between its two boxes. */
+  reserveEdgeLabels?: boolean
+}
+
+/** An edge label that needs room between nodes `a` and `b` (indexes into the node list). */
+interface LabelGap { a: number; b: number; width: number }
 
 export const stereotypeText = (node: DiagramNode) => `«${node.kind}»`
 export const hasStereotype = (node: DiagramNode) => node.kind !== 'class'
@@ -95,11 +110,28 @@ export function measureNode(node: DiagramNode): NodeMetrics {
  * grows whichever axis needs the smaller relative increase, so wide boxes
  * spread the columns and tall boxes spread the rows.
  */
-function solvePitch(nodes: DiagramNode[], sizes: NodeMetrics[]): { col: number; row: number } {
+function solvePitch(nodes: GridNode[], sizes: BoxSize[], labels: LabelGap[] = []): { col: number; row: number } {
   let col = MIN_COL_PITCH
   let row = MIN_ROW_PITCH
   for (let iter = 0; iter < 100; iter++) {
     let changed = false
+    // A label sits at the middle of its edge, so the gap along the edge must hold it.
+    for (const { a: i, b: j, width } of labels) {
+      const [a, b] = [nodes[i], nodes[j]]
+      const dx = Math.abs(a.x - b.x)
+      const dy = Math.abs(a.y - b.y)
+      if (dx === 0 && dy === 0) continue
+      const gapX = (sizes[i].width + sizes[j].width) / 2 + width + LABEL_CLEARANCE * 2
+      const gapY = (a.y <= b.y ? sizes[i] : sizes[j]).height + EDGE_LABEL_H + LABEL_CLEARANCE * 2
+      const fitsX = dx > 0 && dx * col >= gapX - 1e-6
+      const fitsY = dy > 0 && dy * row >= gapY - 1e-6
+      if (fitsX || fitsY) continue
+      const needCol = dx > 0 ? gapX / dx : Infinity
+      const needRow = dy > 0 ? gapY / dy : Infinity
+      if (needCol / col <= needRow / row) col = needCol
+      else row = needRow
+      changed = true
+    }
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const [a, b] = [nodes[i], nodes[j]]
@@ -170,7 +202,7 @@ function union(rects: Rect[]): Rect {
 }
 
 /** Sideways offset for each edge, spreading edges that join the same pair. */
-function parallelOffsets(edges: DiagramEdge[]): number[] {
+function parallelOffsets(edges: GridEdge[]): number[] {
   const groups = new Map<string, number[]>()
   edges.forEach((e, i) => {
     const key = [e.from, e.to].sort().join('\u0000')
@@ -193,10 +225,30 @@ function parallelOffsets(edges: DiagramEdge[]): number[] {
  * top sits on its grid row; `offsets` move individual boxes (from dragging).
  */
 export function layoutDiagram(diagram: Diagram, offsets: NodeOffsets = {}): DiagramLayout {
-  const sizes = diagram.nodes.map(measureNode)
-  const pitch = solvePitch(diagram.nodes, sizes)
+  return layoutGraph(diagram, measureNode, offsets)
+}
 
-  const nodes: PlacedNode[] = diagram.nodes.map((node, i) => {
+/** Grid layout for any boxes-and-arrows diagram; `measure` sizes each box. */
+export function layoutGraph<N extends GridNode, E extends GridEdge, M extends BoxSize>(
+  graph: { nodes: N[]; edges: E[] },
+  measure: (node: N) => M,
+  offsets: NodeOffsets = {},
+  options: LayoutOptions = {},
+): DiagramLayout<N, E, M> {
+  const sizes = graph.nodes.map(measure)
+  const index = new Map(graph.nodes.map((node, i) => [node.id, i]))
+  const labels: LabelGap[] = options.reserveEdgeLabels
+    ? graph.edges.flatMap(edge => {
+        const a = index.get(edge.from)
+        const b = index.get(edge.to)
+        return edge.label && a !== undefined && b !== undefined
+          ? [{ a, b, width: edgeLabelRect(edge.label, { x: 0, y: 0 }).width }]
+          : []
+      })
+    : []
+  const pitch = solvePitch(graph.nodes, sizes, labels)
+
+  const nodes: PlacedNode<N, M>[] = graph.nodes.map((node, i) => {
     const m = sizes[i]
     const off = offsets[node.id] ?? { dx: 0, dy: 0 }
     return {
@@ -207,9 +259,9 @@ export function layoutDiagram(diagram: Diagram, offsets: NodeOffsets = {}): Diag
   })
   const rects = new Map(nodes.map(n => [n.node.id, n.rect]))
 
-  const offsetsByEdge = parallelOffsets(diagram.edges)
-  const edges: PlacedEdge[] = []
-  diagram.edges.forEach((edge, i) => {
+  const offsetsByEdge = parallelOffsets(graph.edges)
+  const edges: PlacedEdge<E>[] = []
+  graph.edges.forEach((edge, i) => {
     const from = rects.get(edge.from)
     const to = rects.get(edge.to)
     if (!from || !to) return

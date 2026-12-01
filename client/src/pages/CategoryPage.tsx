@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import PatternCollection from '../components/PatternCollection'
 import { patternsByCategory } from '../data'
 import { categoryFolio, isCategory } from '../utils/presentation'
+import { trackPath } from '../utils/routes'
 import NotFound from './NotFound'
 
 export default function CategoryPage() {
@@ -17,7 +18,7 @@ export default function CategoryPage() {
     <div>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto max-w-[100rem] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
-          <Link to="/" className="text-link inline-flex min-h-11 items-center text-sm font-semibold text-ink">
+          <Link to={trackPath('design-patterns')} className="text-link inline-flex min-h-11 items-center text-sm font-semibold text-ink">
             {t('pattern.back')}
           </Link>
           <div className="mt-8 grid gap-8 border-t border-line pt-8 lg:grid-cols-12">
@@ -25,7 +26,7 @@ export default function CategoryPage() {
               {categoryFolio(category)}
             </p>
             <div className="lg:col-span-7 lg:col-start-5">
-              <p className="eyebrow text-ink-muted">{t('common.archive')}</p>
+              <p className="eyebrow text-ink-muted">{t('tracks.design-patterns.name')}</p>
               <h1 className="page-title mt-4 text-ink">{t(`categories.${category}`)}</h1>
               <p className="prose-copy mt-5 text-ink-muted">{t(`categories.${category}_desc`)}</p>
               <p className="mt-5 text-sm font-semibold tabular-nums text-support">
