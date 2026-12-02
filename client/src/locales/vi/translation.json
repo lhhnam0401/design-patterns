@@ -6,6 +6,19 @@
     "brand_top": "Kho tư liệu",
     "brand_bottom": "minh họa"
   },
+  "seo": {
+    "home_title": "Thiết kế phần mềm – Mẫu thiết kế và thiết kế hệ thống",
+    "home_description": "{{patterns}} mẫu thiết kế Gang of Four và {{topics}} chủ đề thiết kế hệ thống, mỗi bài có mã nguồn, sơ đồ và một ví dụ Việt Nam có tranh minh họa.",
+    "track_title": {
+      "design-patterns": "23 mẫu thiết kế Gang of Four",
+      "system-design": "Thiết kế hệ thống: khái niệm và bài toán thực tế"
+    },
+    "category_title": "{{name}} – Mẫu thiết kế",
+    "pattern_title": "{{name}} – Mẫu thiết kế",
+    "group_title": "{{name}} – Thiết kế hệ thống",
+    "topic_title": "{{name}} – Thiết kế hệ thống",
+    "image_alt": "Tranh minh họa kiểu Đông Hồ: {{title}}"
+  },
   "nav": {
     "home": "Trang chủ",
     "breadcrumb": "Đường dẫn điều hướng",
@@ -67,6 +80,7 @@
     "copy_error": "Không thể sao chép mã",
     "diagram": {
       "label": "Sơ đồ lớp UML",
+      "label_for": "Sơ đồ lớp UML: {{name}}",
       "instructions": "Kéo nền để di chuyển sơ đồ, hoặc kéo một hộp để dời hộp đó. Nhấn + hoặc - để phóng to, thu nhỏ; nhấn 0 để vừa khung nhìn; dùng phím mũi tên để di chuyển.",
       "zoom_in": "Phóng to",
       "zoom_out": "Thu nhỏ",
@@ -203,6 +217,7 @@
     },
     "diagram": {
       "label": "Sơ đồ kiến trúc",
+      "label_for": "Sơ đồ kiến trúc: {{name}}",
       "legend": "Chú giải mũi tên",
       "edges": {
         "request": "Yêu cầu",

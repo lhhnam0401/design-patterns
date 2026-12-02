@@ -23,7 +23,7 @@ function EdgeSample({ kind }: { kind: ArchEdgeKind }) {
 }
 
 /** The interactive architecture diagram on a system design article, with a key to the arrows it uses. */
-export default function ArchitectureDiagram({ diagram }: { diagram: Diagram }) {
+export default function ArchitectureDiagram({ diagram, name }: { diagram: Diagram; name?: string }) {
   const { t } = useTranslation()
   const layoutFor = useCallback((offsets: NodeOffsets) => layoutArchitecture(diagram, offsets), [diagram])
   const used = ARCH_EDGE_KINDS.filter(kind => diagram.edges.some(edge => edge.kind === kind))
@@ -31,7 +31,7 @@ export default function ArchitectureDiagram({ diagram }: { diagram: Diagram }) {
   return (
     <figure>
       <DiagramViewer
-        label={t('system_design.diagram.label')}
+        label={name ? t('system_design.diagram.label_for', { name }) : t('system_design.diagram.label')}
         layoutFor={layoutFor}
         renderMarkers={prefix => <ArchMarkers prefix={prefix} />}
         renderContent={(layout, prefix, activeNodeId) => (

@@ -1,16 +1,12 @@
-import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import Navbar from './Navbar'
 import SiteFooter from './SiteFooter'
+import { useDocumentHead } from '../seo/useDocumentHead'
 
 export default function SiteShell({ children }: { children: ReactNode }) {
-  const { t, i18n } = useTranslation()
-
-  useEffect(() => {
-    document.title = t('site.title')
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t('site.description'))
-  }, [t, i18n.language])
+  const { t } = useTranslation()
+  useDocumentHead()
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">

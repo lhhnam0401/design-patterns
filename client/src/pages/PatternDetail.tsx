@@ -97,7 +97,7 @@ export default function PatternDetail() {
           </FeatureSection>
 
           <FeatureSection id="structure" eyebrow="06" title={t('pattern.structure')}>
-            <div className="mt-6"><PatternDiagram key={pattern.slug} diagram={pattern.diagram} /></div>
+            <div className="mt-6"><PatternDiagram key={pattern.slug} diagram={pattern.diagram} name={pattern.name[lang]} /></div>
             <PatternProse className="prose-copy mt-4 text-sm text-ink-muted" value={pattern.structure_notes[lang]} />
           </FeatureSection>
 

@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
+    "build:local": "node scripts/build-local.mjs",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "npm run build && playwright test",
+    "og": "npm run build:local && node scripts/og-images.mjs",
+    "test:e2e": "npm run build:local && playwright test",
     "preview": "vite preview"
   },
   "dependencies": {

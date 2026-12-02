@@ -5,7 +5,8 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    channel: 'msedge',
+    // Edge by default; PLAYWRIGHT_CHANNEL=chrome runs the suite where Edge is not installed.
+    channel: process.env.PLAYWRIGHT_CHANNEL ?? 'msedge',
     trace: 'on-first-retry',
   },
   webServer: {

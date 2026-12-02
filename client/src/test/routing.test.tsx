@@ -126,7 +126,7 @@ describe('system design pages', () => {
       expect(document.getElementById(link.getAttribute('href')!.slice(1)), link.textContent!).not.toBeNull()
     }
 
-    expect(screen.getByRole('group', { name: 'Architecture diagram' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Architecture diagram: Caching' })).toBeInTheDocument()
     expect(screen.getByRole('table', { name: 'Write strategies' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'In this group' }).querySelector('[aria-current="page"]')).toHaveTextContent('Caching')
     expect(screen.getByRole('navigation', { name: 'Related topics' })).toHaveTextContent('Consistent Hashing')
@@ -139,6 +139,6 @@ describe('system design pages', () => {
     expect(await heading('Cân bằng tải')).toBeVisible()
     expect(screen.getByText('Load Balancer', { selector: 'p' })).toBeVisible()
     expect(await screen.findByText('Người điều đò chia khách xuống những con đò còn chỗ', { selector: 'h2' })).toBeVisible()
-    expect(screen.getByRole('group', { name: 'Sơ đồ kiến trúc' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Sơ đồ kiến trúc: Cân bằng tải' })).toBeInTheDocument()
   })
 })

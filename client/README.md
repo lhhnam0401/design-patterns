@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# Software Design: client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A bilingual archive of the 23 Gang of Four design patterns and 42 system design topics. Each page has code, a diagram and an illustrated Đông Hồ plate. Built with React 19, Vite and TypeScript.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on http://localhost:5173 (client-side rendering only) |
+| `npm test` | Unit tests (vitest) |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build. Needs `VITE_SITE_URL` (see below) |
+| `npm run build:local` | The same build, pointing at http://127.0.0.1:4173 for `npm run preview` and e2e tests |
+| `npm run og` | Reprints the link-preview images, `favicon.svg` and `apple-touch-icon.png` into `public/` |
+| `npm run test:e2e` | Playwright tests against a local build |
 
-## React Compiler
+## How pages are built (SEO)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Language lives in the URL.** Vietnamese is the default, at `/…`; English is at `/en/…`. Each page links to its twin with `hreflang` (`x-default` is the Vietnamese page), and the language button goes to the twin URL.
+- **Every page is prerendered.**
+  - `npm run build` builds the browser app, then a server bundle from `src/entry-server.tsx`.
+  - `scripts/prerender.mjs` then writes one HTML file per URL: `dist/<path>.html`, 154 pages. Each file contains the full article, its title, description, canonical link, hreflang links, Open Graph/Twitter tags and JSON-LD.
+  - React hydrates that HTML in the browser.
+- **Head tags come from one function.** `src/seo/pageMeta.ts` serves both the prerenderer and client-side navigation. Title and description templates are under `seo.*` in the locale files.
+- **The prerenderer also writes** `sitemap.xml`, `robots.txt`, `404.html` (served with a real 404 status) and `_headers` (cache rules).
+- **Link previews are committed images.** They live in `public/og/<lang>/…jpg`, one per pattern and topic plate plus a site card. After changing a plate, run `npm run og` (it uses the locally installed Google Chrome; set `OG_BROWSER_CHANNEL=msedge` to use Edge) and commit the results. A unit test fails if an image is missing.
 
-## Expanding the ESLint configuration
+## Deploying to Cloudflare Pages
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Create a Pages project from this repository with these settings:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   | Setting | Value |
+   | --- | --- |
+   | Root directory | `client` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. Under **Environment variables**, set `VITE_SITE_URL` to the public origin with no trailing slash, e.g. `https://example.com`. The build stops if it is missing, so localhost URLs never go live.
+3. If you change the domain later, update `VITE_SITE_URL` and redeploy. Canonical links, the sitemap and preview images all follow it.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Pages are served without a trailing slash (`/design-patterns/creational`), which matches the canonical links.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## After launch
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Add the site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters). DNS verification works with Cloudflare.
+2. Submit `https://<your-domain>/sitemap.xml` in both.
+3. Check a few pages with Google's Rich Results Test (breadcrumbs, article) and a link-preview debugger (Facebook Sharing Debugger, or paste a link into Zalo or Slack).

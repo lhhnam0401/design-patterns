@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter'
+import python from 'react-syntax-highlighter/dist/esm/languages/prism/python'
+import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typescript'
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { Check, Copy, TriangleAlert } from 'lucide-react'
 import type { CodeExample } from '../types/pattern'
@@ -10,6 +12,10 @@ interface Props {
 }
 
 type CopyStatus = 'success' | 'error' | null
+
+// Only the languages the examples use, instead of every Prism grammar: keeps pattern pages light.
+SyntaxHighlighter.registerLanguage('python', python)
+SyntaxHighlighter.registerLanguage('typescript', typescript)
 
 export default function CodeBlock({ examples }: Props) {
   const { t } = useTranslation()

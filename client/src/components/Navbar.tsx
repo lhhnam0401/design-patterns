@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Globe, Menu, X } from 'lucide-react'
 import { GROUP_ORDER } from '../data/systemDesign'
 import { CATEGORY_ORDER } from '../utils/presentation'
 import { categoryPath, groupPath, trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
+import { localizedPath, useLangSwitch } from '../seo/lang'
 
 const isWithin = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`)
 
@@ -16,15 +17,16 @@ export default function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const languageTarget = i18n.language === 'en' ? 'vi' : 'en'
   const languageCode = t(`language.code_${languageTarget}`)
+  const langSwitch = useLangSwitch()
+  // The same page in the other language: a real link, so crawlers can follow it too.
+  const languageHref = localizedPath(location.pathname, languageTarget)
 
-  const toggleLang = () => {
-    void i18n.changeLanguage(languageTarget)
-    localStorage.setItem('lang', languageTarget)
+  const toggleLang = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (langSwitch) langSwitch.switchLang(languageTarget, languageHref)
+    else void i18n.changeLanguage(languageTarget)
   }
-
-  useEffect(() => {
-    document.documentElement.lang = i18n.language === 'vi' ? 'vi' : 'en'
-  }, [i18n.language])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -77,15 +79,16 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <button
-            type="button"
+          <a
+            href={languageHref}
+            hrefLang={languageTarget}
             onClick={toggleLang}
             aria-label={t('nav.switch_to', { language: t(`language.${languageTarget}`), code: languageCode })}
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 text-sm font-semibold text-ink transition-colors duration-200 ease-out hover:bg-surface hover:text-accent"
           >
             <Globe className="h-4 w-4" aria-hidden="true" />
             <span>{languageCode}</span>
-          </button>
+          </a>
           <button
             ref={menuButtonRef}
             type="button"

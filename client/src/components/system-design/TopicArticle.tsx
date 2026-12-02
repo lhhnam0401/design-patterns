@@ -78,7 +78,7 @@ export default function TopicArticle({ topic, article }: { topic: SystemDesignTo
     title: architectureTitle,
     render: number => (
       <FeatureSection id="architecture" eyebrow={number} title={architectureTitle}>
-        <div className="mt-6"><ArchitectureDiagram key={topic.slug} diagram={article.diagram} /></div>
+        <div className="mt-6"><ArchitectureDiagram key={topic.slug} diagram={article.diagram} name={topic.name[lang]} /></div>
         <PatternProse className={BODY} value={article.architecture[lang]} />
       </FeatureSection>
     ),

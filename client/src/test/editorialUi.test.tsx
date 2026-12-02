@@ -5,13 +5,15 @@ import userEvent from '@testing-library/user-event'
 import i18next from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import CodeBlock from '../components/CodeBlock'
 import Navbar from '../components/Navbar'
 import PatternCollection from '../components/PatternCollection'
 import SiteShell from '../components/SiteShell'
 import { allPatterns } from '../data'
 import PatternDetail from '../pages/PatternDetail'
+import { LangSwitchContext } from '../seo/lang'
+import { pageMeta } from '../seo/pageMeta'
 import type { Pattern } from '../types/pattern'
 import en from '../locales/en/translation.json'
 import viLocale from '../locales/vi/translation.json'
@@ -53,8 +55,6 @@ function renderWithApp(ui: React.ReactNode, language: 'en' | 'vi' = 'en') {
 afterEach(cleanup)
 
 describe('editorial navigation', () => {
-  beforeEach(() => localStorage.clear())
-
   it('opens and closes the mobile collection menu with Escape', async () => {
     const user = userEvent.setup()
     renderWithApp(<Navbar />)
@@ -80,27 +80,55 @@ describe('editorial navigation', () => {
     expect(mobile.querySelector('a[href="/system-design/case-studies"]')).toHaveTextContent('Case studies')
   })
 
-  it('switches language and persists the choice', async () => {
+  it('links to the same page in the other language and switches to it', async () => {
     const user = userEvent.setup()
-    renderWithApp(<Navbar />)
-    await user.click(screen.getByRole('button', { name: /switch language/i }))
-    expect(localStorage.getItem('lang')).toBe('vi')
+    const i18n = makeI18n('en')
+    render(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter initialEntries={['/design-patterns/creational']}><Navbar /></MemoryRouter>
+      </I18nextProvider>,
+    )
+    // English lives under /en; its Vietnamese twin is the unprefixed path.
+    const link = screen.getByRole('link', { name: /switch language/i })
+    expect(link).toHaveAttribute('href', '/design-patterns/creational')
+    expect(link).toHaveAttribute('hreflang', 'vi')
+
+    await user.click(link)
+    expect(i18n.language).toBe('vi')
+    expect(screen.getByRole('link', { name: /chuyển ngôn ngữ/i })).toHaveAttribute('href', '/en/design-patterns/creational')
   })
 
-  it('updates document metadata when the language changes', async () => {
-    const meta = document.createElement('meta')
-    meta.name = 'description'
-    document.head.append(meta)
+  it('hands the switch to the app, which moves to the twin URL', async () => {
     const user = userEvent.setup()
+    const switchLang = vi.fn()
+    render(
+      <I18nextProvider i18n={makeI18n('en')}>
+        <LangSwitchContext value={{ switchLang }}>
+          <MemoryRouter initialEntries={['/system-design/data/caching']}><Navbar /></MemoryRouter>
+        </LangSwitchContext>
+      </I18nextProvider>,
+    )
+    await user.click(screen.getByRole('link', { name: /switch language/i }))
+    expect(switchLang).toHaveBeenCalledWith('vi', '/system-design/data/caching')
+  })
 
+  it('writes the page head and follows the language', async () => {
+    const user = userEvent.setup()
     renderWithApp(<SiteShell><div>Page content</div></SiteShell>)
-    expect(document.title).toBe(en.site.title)
-    expect(meta.content).toBe(en.site.description)
+    const description = () => document.querySelector('meta[name="description"][data-seo]')
 
-    await user.click(screen.getByRole('button', { name: /switch language/i }))
-    expect(document.title).toBe(viLocale.site.title)
-    expect(meta.content).toBe(viLocale.site.description)
-    meta.remove()
+    expect(document.title).toBe(pageMeta('/', 'en').title)
+    expect(description()).toHaveAttribute('content', pageMeta('/', 'en').description)
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', pageMeta('/', 'en').canonical)
+    expect(document.querySelector('link[rel="alternate"][hreflang="vi"]')).toHaveAttribute('href', pageMeta('/', 'vi').canonical)
+    expect(document.documentElement.lang).toBe('en')
+
+    await user.click(screen.getByRole('link', { name: /switch language/i }))
+    expect(document.title).toBe(pageMeta('/', 'vi').title)
+    expect(description()).toHaveAttribute('content', pageMeta('/', 'vi').description)
+    expect(document.documentElement.lang).toBe('vi')
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
+    expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1)
   })
 })
 

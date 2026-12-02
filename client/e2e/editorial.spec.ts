@@ -1,15 +1,18 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+/** Vietnamese is served at the root; these checks read English text, so they use the /en pages. */
+const EN = '/en'
+
 const routes = [
-  '/',
-  '/design-patterns',
-  '/design-patterns/creational',
-  '/design-patterns/creational/singleton',
-  '/system-design',
-  '/system-design/data',
-  '/system-design/data/caching',
-  '/missing',
+  EN,
+  `${EN}/design-patterns`,
+  `${EN}/design-patterns/creational`,
+  `${EN}/design-patterns/creational/singleton`,
+  `${EN}/system-design`,
+  `${EN}/system-design/data`,
+  `${EN}/system-design/data/caching`,
+  `${EN}/missing`,
 ]
 
 /** Every pattern has a Đông Hồ plate with pins, a step player and a legend. */
@@ -25,7 +28,7 @@ const plateSlugs = Object.values(platesByCategory).flat()
 
 function patternUrl(slug: string) {
   const category = Object.keys(platesByCategory).find(key => platesByCategory[key].includes(slug))
-  return `/design-patterns/${category}/${slug}`
+  return `${EN}/design-patterns/${category}/${slug}`
 }
 
 /** Plates whose look is pinned by screenshots: the three pilots and the six that had screenshots before the redesign. */
@@ -36,7 +39,8 @@ const reviewWidths = ['mobile-360', 'desktop-1280']
 for (const route of routes) {
   test(`${route} has a coherent responsive shell`, async ({ page }) => {
     await page.goto(route)
-    await expect(page.locator('header')).toBeVisible()
+    // The site header; article pages have their own <header> too.
+    await expect(page.getByRole('banner')).toBeVisible()
     await expect(page.locator('main')).toBeVisible()
     await expect(page.locator('footer')).toBeVisible()
     await expect(page.locator('body')).not.toHaveCSS('overflow-x', 'scroll')
@@ -54,17 +58,20 @@ test('links from before the two collections still land on the right page', async
 
 test('mobile navigation and Vietnamese labels work', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile-360', 'mobile-only navigation check')
-  await page.goto('/')
+  await page.goto(EN)
   await page.getByRole('button', { name: /open navigation/i }).click()
   const mobileMenu = page.locator('#mobile-navigation')
   await expect(mobileMenu).toBeVisible()
-  await page.getByRole('button', { name: /switch language/i }).click()
+  // Switching language moves to the Vietnamese twin at the root, which starts with the menu closed.
+  await page.getByRole('link', { name: /switch language/i }).click()
+  await expect(page).toHaveURL(/:4173\/$/)
+  await page.getByRole('button', { name: /mở điều hướng/i }).click()
   await expect(mobileMenu.getByRole('link', { name: /Khởi tạo/ })).toBeVisible()
 })
 
 /** The home page loads its sections lazily; wait until the hero plate and the collections have rendered. */
 async function openSettledHome(page: Page) {
-  await page.goto('/')
+  await page.goto(EN)
   await page.waitForLoadState('networkidle')
   await expect(page.locator('[data-scene-variant="feature"]')).toBeVisible()
   await expect(page.locator('#collections-title')).toBeVisible()
@@ -77,7 +84,7 @@ test('home page English visual baseline', async ({ page }) => {
 
 test('home page Vietnamese visual baseline', async ({ page }) => {
   await openSettledHome(page)
-  await page.getByRole('button', { name: /switch language/i }).click()
+  await page.getByRole('link', { name: /switch language/i }).click()
   await expect(page).toHaveScreenshot('home-vi.png', { animations: 'disabled' })
 })
 
@@ -90,7 +97,7 @@ async function seriousViolations(page: Page) {
 
 test('primary routes have no serious automated accessibility violations', async ({ page }, testInfo) => {
   test.skip(!reviewWidths.includes(testInfo.project.name), 'mobile and desktop accessibility audit')
-  for (const route of routes.filter(route => route !== '/missing')) {
+  for (const route of routes.filter(route => !route.endsWith('/missing'))) {
     await page.goto(route)
     expect(await seriousViolations(page), `${route} accessibility violations`).toEqual([])
   }
@@ -104,7 +111,7 @@ test('pattern prose uses semantic blocks in both languages', async ({ page }, te
   await expect(applicability.locator('p')).toContainText('Use Factory Method when:')
   await expect(applicability.locator('li')).toHaveCount(3)
 
-  await page.getByRole('button', { name: /switch language/i }).click()
+  await page.getByRole('link', { name: /switch language/i }).click()
   await expect(applicability.locator('p')).toContainText('Dùng Factory Method khi:')
   await expect(applicability.locator('li')).toHaveCount(3)
 
@@ -177,8 +184,8 @@ const cards = [
 for (const { slug, category } of cards) {
   test(`${slug} card crops its plate to the key objects`, async ({ page }, testInfo) => {
     test.skip(!reviewWidths.includes(testInfo.project.name), 'representative card widths')
-    await page.goto(`/design-patterns/${category}`)
-    const card = page.locator(`a[href="/design-patterns/${category}/${slug}"] [data-scene-variant="thumbnail"]`)
+    await page.goto(`${EN}/design-patterns/${category}`)
+    const card = page.locator(`a[href="${EN}/design-patterns/${category}/${slug}"] [data-scene-variant="thumbnail"]`)
     await expect(card).toHaveScreenshot(`plate-${slug}-card.png`, { animations: 'disabled' })
   })
 }

@@ -6,6 +6,19 @@
     "brand_top": "Illustrated",
     "brand_bottom": "Archive"
   },
+  "seo": {
+    "home_title": "Software Design – Design Patterns & System Design Explained",
+    "home_description": "The {{patterns}} Gang of Four design patterns and {{topics}} system design topics, each with code, diagrams and an illustrated Vietnamese example.",
+    "track_title": {
+      "design-patterns": "The 23 Gang of Four Design Patterns",
+      "system-design": "System Design: Concepts and Case Studies"
+    },
+    "category_title": "{{name}} – Design Patterns",
+    "pattern_title": "{{name}} Design Pattern",
+    "group_title": "{{name}} – System Design",
+    "topic_title": "{{name}} – System Design",
+    "image_alt": "Đông Hồ-style illustration: {{title}}"
+  },
   "nav": {
     "home": "Home",
     "breadcrumb": "Breadcrumb",
@@ -67,6 +80,7 @@
     "copy_error": "Could not copy the code",
     "diagram": {
       "label": "UML class diagram",
+      "label_for": "UML class diagram: {{name}}",
       "instructions": "Drag the background to pan, or drag a box to move it. Press + or - to zoom, 0 to fit the diagram, and the arrow keys to pan.",
       "zoom_in": "Zoom in",
       "zoom_out": "Zoom out",
@@ -203,6 +217,7 @@
     },
     "diagram": {
       "label": "Architecture diagram",
+      "label_for": "Architecture diagram: {{name}}",
       "legend": "Arrow key",
       "edges": {
         "request": "Request",
