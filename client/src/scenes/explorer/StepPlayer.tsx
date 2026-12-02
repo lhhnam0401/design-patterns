@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { DiagramNode } from '../../types/pattern'
-import type { Lang, SceneDefinition } from '../types'
+import type { Lang, PlateDefinition } from '../types'
 import { stepChips } from './nodes'
+import { vocabularyKeys, type Vocabulary } from './subject'
 
 interface Props {
-  definition: SceneDefinition
-  nodes: Map<string, DiagramNode>
+  definition: PlateDefinition
+  nodes: ReadonlyMap<string, { label: string }>
+  vocabulary: Vocabulary
   lang: Lang
   step: number | null
   onStep: (index: number | null) => void
@@ -20,8 +21,9 @@ const PRIMARY = 'inline-flex min-h-11 items-center rounded-sm bg-ink px-4 text-s
  * stays in place (Start, then Next) so keyboard focus never jumps; on the last
  * step it is marked aria-disabled rather than disabled, which would drop focus.
  */
-export default function StepPlayer({ definition, nodes, lang, step, onStep }: Props) {
+export default function StepPlayer({ definition, nodes, vocabulary, lang, step, onStep }: Props) {
   const { t } = useTranslation()
+  const own = vocabularyKeys(vocabulary)
   const mainRef = useRef<HTMLButtonElement>(null)
   const returning = useRef(false)
   const total = definition.steps.length
@@ -54,7 +56,7 @@ export default function StepPlayer({ definition, nodes, lang, step, onStep }: Pr
     <div data-scene-steps="true" className="mt-4 border-y border-line bg-surface px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow text-ink-muted">{t('pattern.scene.walkthrough')}</p>
-        <div role="group" aria-label={t('pattern.scene.steps_label')} className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t(`${own}.steps_label`)} className="flex flex-wrap gap-2">
           {step !== null && (
             <button type="button" className={OUTLINE} onClick={previous}>{t('pattern.scene.previous')}</button>
           )}
@@ -89,7 +91,7 @@ export default function StepPlayer({ definition, nodes, lang, step, onStep }: Pr
         ) : (
           <>
             <p className="text-sm font-semibold text-ink">{t('pattern.scene.overview')}</p>
-            <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-ink-muted">{t('pattern.scene.overview_hint', { total })}</p>
+            <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-ink-muted">{t(`${own}.overview_hint`, { total })}</p>
           </>
         )}
       </div>

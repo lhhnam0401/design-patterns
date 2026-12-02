@@ -4,19 +4,14 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../data'
 import { flattenProse } from '../utils/prose'
 import { nodeMap } from '../scenes/explorer/nodes'
-import { badgeBoxes, overlaps, pinBoxes, type PxBox } from '../scenes/explorer/pinMetrics'
-import { H, MIN_CAPTION_SIZE, NAME_BREAKPOINT, W } from '../scenes/print/layout'
+import { badgeBoxes, overlaps, pinBoxes } from '../scenes/explorer/pinMetrics'
+import { H, MIN_CAPTION_SIZE, W } from '../scenes/print/layout'
 import { PAPER, PIGMENT, SETTINGS, TONES } from '../scenes/print/pigments'
 import { scenes } from '../scenes/registry'
 import ScenePlate from '../scenes/ScenePlate'
 import type { Lang, SceneDefinition, SceneVariant } from '../scenes/types'
 import { codeFor, isClientLabel, mentionsMethod, methodName } from './codeNames'
-
-const decode = (s: string) =>
-  s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
-
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const hasWord = (text: string, word: string) => new RegExp(`(^|[^\\w])${escape(word)}($|[^\\w])`).test(text)
+import { collisions, hasWord, inside, NAMED, SMALL, visibleText } from './plateChecks'
 
 const plates = Object.values(scenes)
 const patternOf = (slug: string) => {
@@ -30,27 +25,6 @@ function markup(definition: SceneDefinition, lang: Lang, variant: SceneVariant =
     <ScenePlate definition={definition} diagram={patternOf(definition.slug).diagram} lang={lang} variant={variant} />,
   )
 }
-
-/** Visible text of a rendered plate, without the accessible <title>. */
-function visibleText(html: string): string {
-  const body = html.replace(/<title>[\s\S]*?<\/title>/g, '')
-  return (body.match(/>([^<]+)</g) ?? []).map(s => decode(s.slice(1, -1))).join('\n')
-}
-
-const inside = (box: PxBox, width: number) =>
-  box.left >= 0 && box.top >= 0 && box.left + box.width <= width && box.top + box.height <= width * (H / W)
-
-function collisions(boxes: PxBox[]): string[] {
-  const problems: string[] = []
-  boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => {
-    if (overlaps(a, b)) problems.push(`${a.id} overlaps ${b.id}`)
-  }))
-  return problems
-}
-
-/** Narrowest plate (320px page minus padding) and the width where name chips first appear. */
-const SMALL = 280
-const NAMED = NAME_BREAKPOINT
 
 if (plates.length > 0) describe.each(plates.map(p => [p.slug, p] as const))('%s plate', (slug, definition) => {
   const pattern = patternOf(slug)

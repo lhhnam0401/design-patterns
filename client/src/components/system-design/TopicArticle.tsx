@@ -12,6 +12,7 @@ import PatternProse from '../PatternProse'
 import { ApiList, DataModel } from './CaseStudyBlocks'
 import ComparisonTable from './ComparisonTable'
 import FigureGrid from './FigureGrid'
+import TopicScene from './TopicScene'
 
 // Syntax highlighting is large; only articles with code load it.
 const CodeBlock = lazy(() => import('../CodeBlock'))
@@ -65,6 +66,7 @@ export default function TopicArticle({ topic, article }: { topic: SystemDesignTo
     title: a('example'),
     render: number => (
       <FeatureSection id="example" eyebrow={`${number} / ${a('example')}`} title={topic.metaphor[lang]}>
+        <TopicScene slug={topic.slug} diagram={article.diagram} lang={lang} />
         <PatternProse className={BODY} value={article.metaphor_explained[lang]} />
       </FeatureSection>
     ),

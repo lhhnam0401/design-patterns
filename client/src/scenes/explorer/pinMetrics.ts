@@ -1,6 +1,5 @@
-import type { DiagramNode } from '../../types/pattern'
 import { NAME_BREAKPOINT, W } from '../print/layout'
-import type { SceneDefinition } from '../types'
+import type { PlateDefinition, ScenePin } from '../types'
 import { pinLetter } from './nodes'
 
 /**
@@ -38,11 +37,11 @@ export const chipWidth = (label: string) =>
 const badgeSize = (plateWidth: number) => (plateWidth >= NAME_BREAKPOINT ? PIN.badge : PIN.badgeSmall)
 
 /** Whether a pin shows its name chip on a plate of this width. */
-export const showsName = (pin: SceneDefinition['pins'][number], plateWidth: number) =>
+export const showsName = (pin: ScenePin, plateWidth: number) =>
   plateWidth >= NAME_BREAKPOINT && pin.showName !== false
 
 /** The pixel box each pin (badge plus optional name chip) covers on a plate `plateWidth` px wide. */
-export function pinBoxes(definition: SceneDefinition, nodes: Map<string, DiagramNode>, plateWidth: number): PxBox[] {
+export function pinBoxes(definition: PlateDefinition, nodes: ReadonlyMap<string, { label: string }>, plateWidth: number): PxBox[] {
   const scale = plateWidth / W
   const badge = badgeSize(plateWidth)
   return definition.pins.map((pin, index) => {
@@ -58,7 +57,7 @@ export function pinBoxes(definition: SceneDefinition, nodes: Map<string, Diagram
 }
 
 /** The pixel box of each step badge on a plate `plateWidth` px wide. */
-export function badgeBoxes(definition: SceneDefinition, plateWidth: number): PxBox[] {
+export function badgeBoxes(definition: PlateDefinition, plateWidth: number): PxBox[] {
   const scale = plateWidth / W
   const badge = plateWidth >= NAME_BREAKPOINT ? PIN.step : PIN.stepSmall
   return definition.steps.map((step, index) => ({

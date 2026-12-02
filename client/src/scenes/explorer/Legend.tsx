@@ -1,14 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import type { DiagramNode } from '../../types/pattern'
 import type { Tone } from '../print/pigments'
-import type { Lang, SceneDefinition } from '../types'
+import type { Lang, PlateDefinition } from '../types'
 import type { Highlight } from './highlight'
-import { pinLetter, toneOf } from './nodes'
+import { pinLetter, type SubjectNode } from './nodes'
+import { vocabularyKeys, type Vocabulary } from './subject'
 import ToneMark from './ToneMark'
 
 interface Props {
-  definition: SceneDefinition
-  nodes: Map<string, DiagramNode>
+  definition: PlateDefinition
+  nodes: ReadonlyMap<string, SubjectNode>
+  vocabulary: Vocabulary
   lang: Lang
   highlight: Highlight | null
   pressed: string | null
@@ -19,8 +20,9 @@ interface Props {
 const KEY: Tone[] = ['client', 'class', 'abstract', 'interface']
 
 /** The accessible key to the plate: one row per pin, with the same letter, in the page language. */
-export default function Legend({ definition, nodes, lang, highlight, pressed, onHover, onToggle }: Props) {
+export default function Legend({ definition, nodes, vocabulary, lang, highlight, pressed, onHover, onToggle }: Props) {
   const { t } = useTranslation()
+  const kindName = (tone: Tone) => t(`${vocabularyKeys(vocabulary)}.kind.${tone}`)
   const heading = t('pattern.scene.legend')
 
   return (
@@ -29,7 +31,7 @@ export default function Legend({ definition, nodes, lang, highlight, pressed, on
       <ol className="mt-3 grid list-none gap-x-8 border-t border-line p-0 @min-[560px]:grid-cols-2">
         {definition.pins.map((pin, index) => {
           const node = nodes.get(pin.nodeId)
-          const tone = toneOf(node)
+          const tone = node?.tone ?? 'class'
           const letter = pinLetter(index)
           const isPressed = pressed === pin.nodeId
           const lit = highlight?.nodes.has(pin.nodeId)
@@ -60,7 +62,7 @@ export default function Legend({ definition, nodes, lang, highlight, pressed, on
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <ToneMark tone={tone} />
-                    <span className="sr-only">{letter}: {t(`pattern.scene.kind.${tone}`)}, </span>
+                    <span className="sr-only">{letter}: {kindName(tone)}, </span>
                     <code className="break-all font-mono text-sm font-semibold text-ink">{node?.label ?? pin.nodeId}</code>
                     {pin.methods?.map(method => (
                       <code key={method} className="font-mono text-[13px] text-ink-muted">.{method}()</code>
@@ -78,7 +80,7 @@ export default function Legend({ definition, nodes, lang, highlight, pressed, on
         {KEY.map(tone => (
           <span key={tone} className="inline-flex items-center gap-1.5">
             <ToneMark tone={tone} />
-            {t(`pattern.scene.kind.${tone}`)}
+            {kindName(tone)}
           </span>
         ))}
       </p>

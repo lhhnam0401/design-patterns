@@ -1,4 +1,5 @@
-import type { SceneDefinition } from '../types'
+import type { PlateDefinition } from '../types'
+import { callTouches } from './nodes'
 
 export interface HighlightState {
   /** Node under the pointer or keyboard focus, on a pin or a legend row. */
@@ -19,14 +20,14 @@ export const OVERVIEW: HighlightState = { hovered: null, pressed: null, step: nu
 /**
  * What the plate lights, in priority order: the hovered object, then the pressed
  * legend row, then the selected step. Null means the overview: nothing is dimmed.
- * An object's arrows are the calls to its own methods.
+ * An object's arrows are the calls to its own methods; a box's arrows are the edges it is on.
  */
-export function highlightFor(definition: SceneDefinition, state: HighlightState): Highlight | null {
+export function highlightFor(definition: PlateDefinition, state: HighlightState): Highlight | null {
   const node = state.hovered ?? state.pressed
   if (node) {
     return {
       nodes: new Set([node]),
-      calls: new Set(definition.calls.filter(call => call.nodeId === node).map(call => call.id)),
+      calls: new Set(definition.calls.filter(call => callTouches(call, node)).map(call => call.id)),
     }
   }
   if (state.step !== null) {

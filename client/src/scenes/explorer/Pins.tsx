@@ -1,13 +1,12 @@
-import type { DiagramNode } from '../../types/pattern'
 import { H, W } from '../print/layout'
-import type { SceneDefinition } from '../types'
+import type { PlateDefinition } from '../types'
 import type { Highlight } from './highlight'
-import { pinLetter, toneOf } from './nodes'
+import { pinLetter, type SubjectNode } from './nodes'
 import ToneMark from './ToneMark'
 
 interface Props {
-  definition: SceneDefinition
-  nodes: Map<string, DiagramNode>
+  definition: PlateDefinition
+  nodes: ReadonlyMap<string, SubjectNode>
   highlight: Highlight | null
   step: number | null
   onHover: (node: string | null) => void
@@ -59,7 +58,7 @@ export default function Pins({ definition, nodes, highlight, step, onHover, onTo
             </span>
             {pin.showName !== false && (
               <span className="hidden h-6 items-center gap-[5px] whitespace-nowrap rounded-sm border border-ink bg-surface px-2 font-mono text-[13px] leading-none text-ink @min-[560px]:inline-flex">
-                <ToneMark tone={toneOf(node)} />
+                <ToneMark tone={node?.tone ?? 'class'} />
                 {node?.label ?? pin.nodeId}
               </span>
             )}

@@ -211,6 +211,17 @@
         "data": "Đọc và ghi",
         "replicates": "Nhân bản"
       }
+    },
+    "scene": {
+      "kind": {
+        "client": "người dùng và hệ thống ngoài",
+        "class": "dịch vụ",
+        "abstract": "điều phối và hàng đợi",
+        "interface": "dữ liệu và lưu trữ"
+      },
+      "steps_label": "Xem lần lượt luồng yêu cầu",
+      "overview_hint": "Chỉ vào một chữ cái hoặc một dòng bên dưới để làm nổi bật thành phần đó cùng các yêu cầu đi qua nó, hoặc bắt đầu xem {{total}} bước.",
+      "load_error": "Không tải được tranh minh họa cho ví dụ này."
     }
   },
   "common": {

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { inkLine } from './ink'
 import { INK, PAPER_LIGHT, PAPER_SHADE, PIGMENT, TINT } from './pigments'
 
@@ -116,6 +117,69 @@ export function Wall({ x, y, w, h = 34, pale = false }: { x: number; y: number; 
         <line key={row} x1={x} y1={y - 9 * (row + 1)} x2={x + w} y2={y - 9 * (row + 1)} stroke={INK} strokeOpacity={pale ? 0.2 : 0.35} />
       ))}
       <path d={`M${x - 6},${y - h} L${x + w + 6},${y - h} L${x + w},${y - h - 8} L${x},${y - h - 8} Z`} fill={pale ? TINT.red : PIGMENT.tile} {...inkLine(pale, 2.4)} strokeLinejoin="round" />
+    </g>
+  )
+}
+
+/** A thatched hut or watch shelter (chòi) on four posts. `x` is its centre, `y` the ground; `stilts` raises the floor. */
+export function Hut({ cx, y, w = 110, h = 70, stilts = 0, wall, pale = false }: {
+  cx: number; y: number; w?: number; h?: number; stilts?: number; wall?: string; pale?: boolean
+}) {
+  const left = cx - w / 2
+  const floor = y - stilts
+  const roofH = h * 0.8
+  const eave = floor - h
+  return (
+    <g>
+      {stilts > 0 && [left + 8, left + w - 14, cx - 3].map(px => (
+        <rect key={px} x={px} y={floor} width={6} height={stilts} fill={pale ? TINT.ink : PIGMENT.woodDark} {...inkLine(pale, 1.8)} />
+      ))}
+      {stilts > 0 && <rect x={left - 4} y={floor - 4} width={w + 8} height={8} fill={pale ? TINT.amber : PIGMENT.wood} {...inkLine(pale, 2)} />}
+      <rect x={left + 4} y={eave} width={w - 8} height={h} fill={wall ?? (pale ? TINT.amber : PIGMENT.straw)} {...inkLine(pale, 2.6)} />
+      {Array.from({ length: Math.floor((w - 8) / 12) }, (_, i) => (
+        <line key={i} x1={left + 10 + i * 12} y1={eave + 4} x2={left + 10 + i * 12} y2={floor - 2} stroke={pale ? TINT.ink : PIGMENT.strawDark} strokeOpacity={0.7} strokeWidth={1.4} />
+      ))}
+      <rect x={cx - 14} y={floor - h * 0.62} width={28} height={h * 0.62} fill={pale ? TINT.ink : PIGMENT.woodDark} {...inkLine(pale, 2)} />
+      <path d={`M${left - 18},${eave + 6} L${cx},${eave - roofH} L${left + w + 18},${eave + 6} Z`} fill={pale ? TINT.yellow : PIGMENT.strawDark} {...inkLine(pale, 2.8)} strokeLinejoin="round" />
+      {[0.35, 0.65].map(t => (
+        <path key={t} d={`M${left - 18 + (cx - left + 18) * t},${eave + 6 - (roofH + 6) * t} L${left + w + 18 - (left + w + 18 - cx) * t},${eave + 6 - (roofH + 6) * t}`} stroke={pale ? TINT.ink : PIGMENT.amberDark} strokeWidth={1.6} />
+      ))}
+    </g>
+  )
+}
+
+/** A raised village granary with a thatched roof and a ladder. `x` is its centre, `y` the ground. */
+export function Granary({ cx, y, w = 150, h = 110, pale = false }: { cx: number; y: number; w?: number; h?: number; pale?: boolean }) {
+  const left = cx - w / 2
+  const floor = y - 26
+  const top = floor - h
+  return (
+    <g>
+      {[left + 10, cx - 4, left + w - 18].map(px => (
+        <rect key={px} x={px} y={floor} width={8} height={26} fill={pale ? TINT.ink : PIGMENT.stoneDark} {...inkLine(pale, 1.8)} />
+      ))}
+      <rect x={left} y={top} width={w} height={h} fill={pale ? TINT.amber : PIGMENT.wood} {...inkLine(pale, 2.8)} />
+      {Array.from({ length: Math.floor(h / 14) }, (_, i) => (
+        <line key={i} x1={left} y1={top + 14 * (i + 1)} x2={left + w} y2={top + 14 * (i + 1)} stroke={pale ? TINT.ink : PIGMENT.woodDark} strokeOpacity={0.6} strokeWidth={1.4} />
+      ))}
+      <rect x={cx - 22} y={top + h * 0.3} width={44} height={h * 0.7} fill={pale ? TINT.ink : PIGMENT.woodDark} {...inkLine(pale, 2.2)} />
+      <path d={`M${cx - 30},${y} L${cx - 14},${floor} M${cx - 18},${y} L${cx - 2},${floor}`} stroke={pale ? TINT.ink : PIGMENT.woodDark} strokeWidth={3} />
+      <path d={`M${left - 24},${top + 8} Q${cx},${top - h * 0.95} ${left + w + 24},${top + 8} Z`} fill={pale ? TINT.yellow : PIGMENT.strawDark} {...inkLine(pale, 2.8)} strokeLinejoin="round" />
+      <path d={`M${left - 6},${top - 6} Q${cx},${top - h * 0.7} ${left + w + 6},${top - 6}`} stroke={pale ? TINT.ink : PIGMENT.amberDark} strokeWidth={1.8} fill="none" />
+    </g>
+  )
+}
+
+/** A signpost: a pole with a board, children draw on the board (centred at `x, y - h + bh / 2`). `y` is the ground. */
+export function Signpost({ x, y, h = 120, bw = 110, bh = 34, color, pale = false, children }: {
+  x: number; y: number; h?: number; bw?: number; bh?: number; color?: string; pale?: boolean; children?: ReactNode
+}) {
+  const top = y - h
+  return (
+    <g>
+      <rect x={x - 4} y={top} width={8} height={h} fill={pale ? TINT.ink : PIGMENT.woodDark} {...inkLine(pale, 2)} />
+      <path d={`M${x - bw / 2},${top} L${x + bw / 2 - 10},${top} L${x + bw / 2},${top + bh / 2} L${x + bw / 2 - 10},${top + bh} L${x - bw / 2},${top + bh} Z`} fill={color ?? (pale ? TINT.ground : PAPER_LIGHT)} {...inkLine(pale, 2.6)} strokeLinejoin="round" />
+      {children}
     </g>
   )
 }

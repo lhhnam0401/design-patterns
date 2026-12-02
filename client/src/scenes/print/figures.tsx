@@ -151,3 +151,37 @@ function HatShape({ hat, color }: { hat: Hat; color?: string }) {
       return null
   }
 }
+
+const CROWD_ROBES = [PIGMENT.blue, PIGMENT.green, PIGMENT.amber, PIGMENT.red, PIGMENT.leaf, PIGMENT.blueDark]
+const CROWD_HATS: Hat[] = ['nonLa', 'bun', 'khanXep', 'topknot', 'nonLa', 'bun']
+
+/**
+ * A small crowd of villagers in varied robes and hats, `spacing` apart and centred on `x`.
+ * Every other figure stands a step back, a little smaller, so the group reads as a crowd.
+ */
+export function Crowd({ x, y, count = 3, s = 1, spacing = 30, seed = 0, flip = false, pose = 'stand' }: {
+  x: number; y: number; count?: number; s?: number; spacing?: number; seed?: number; flip?: boolean; pose?: Pose
+}) {
+  const people = Array.from({ length: count }, (_, i) => {
+    const k = (i + seed) % CROWD_ROBES.length
+    const back = i % 2 === 1
+    return { i, k, back, px: x + (i - (count - 1) / 2) * spacing }
+  }).sort((a, b) => Number(b.back) - Number(a.back))
+  return (
+    <g>
+      {people.map(({ i, k, back, px }) => (
+        <Person
+          key={i}
+          x={px}
+          y={y - (back ? 8 : 0)}
+          s={s * (back ? 0.9 : 1)}
+          robe={CROWD_ROBES[k]}
+          hat={CROWD_HATS[(i * 2 + seed) % CROWD_HATS.length]}
+          long={k % 2 === 0}
+          flip={flip}
+          pose={pose}
+        />
+      ))}
+    </g>
+  )
+}

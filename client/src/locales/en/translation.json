@@ -211,6 +211,17 @@
         "data": "Reads and writes",
         "replicates": "Replication"
       }
+    },
+    "scene": {
+      "kind": {
+        "client": "people and outside systems",
+        "class": "service",
+        "abstract": "traffic and messaging",
+        "interface": "data and storage"
+      },
+      "steps_label": "Step through the requests",
+      "overview_hint": "Point at a letter or a row below to highlight that part of the system and the requests it handles, or start the {{total}}-step walkthrough.",
+      "load_error": "The illustration for this example could not be loaded."
     }
   },
   "common": {

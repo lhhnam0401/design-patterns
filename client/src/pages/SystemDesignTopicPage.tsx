@@ -6,6 +6,7 @@ import PageLoader from '../components/PageLoader'
 import TopicArticle from '../components/system-design/TopicArticle'
 import { getTopic, systemDesignTopics, topicsByGroup } from '../data/systemDesign'
 import { loadArticle } from '../data/systemDesignArticles'
+import { preloadTopicPlate } from '../scenes/topicPlates'
 import type { SystemDesignTopic } from '../types/systemDesign'
 import { topicFolio } from '../utils/presentation'
 import { groupPath, topicPath, trackPath } from '../utils/routes'
@@ -30,6 +31,8 @@ function PagerLink({ topic, direction }: { topic: SystemDesignTopic; direction: 
 }
 
 function LoadedArticle({ topic }: { topic: SystemDesignTopic }) {
+  // Fetch the example plate's chunk alongside the article rather than after it.
+  preloadTopicPlate(topic.slug)
   const article = use(loadArticle(topic.slug))
   return <TopicArticle topic={topic} article={article} />
 }

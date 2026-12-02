@@ -19,4 +19,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // System Design plates are lazy-loaded definitions (a default-exported object) with small local
+    // drawing helpers beside them; they are data modules, so Fast Refresh boundaries do not apply.
+    files: ['src/scenes/system-design/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

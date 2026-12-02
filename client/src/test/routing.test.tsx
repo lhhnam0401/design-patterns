@@ -4,8 +4,18 @@ import { cleanup, render, screen } from '@testing-library/react'
 import i18next from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import AppRoutes from '../AppRoutes'
+
+// Routing is tested without the example plates: each suspends on its own chunk, and a plate left
+// suspended inside one test's act() scope keeps the next page's article from resolving in jsdom.
+// The plates have their own tests in topicPlates.test.tsx.
+vi.mock('../scenes/topicPlates', () => ({
+  hasTopicPlate: () => false,
+  topicPlateSlugs: () => [],
+  loadTopicPlate: () => new Promise(() => {}),
+  preloadTopicPlate: () => {},
+}))
 import { systemDesignTopics } from '../data/systemDesign'
 import { topicPath } from '../utils/routes'
 import en from '../locales/en/translation.json'

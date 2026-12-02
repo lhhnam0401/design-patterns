@@ -38,6 +38,30 @@ export interface SceneCall {
   kind?: 'call' | 'return'
 }
 
+/**
+ * An arrow along one edge of an architecture diagram: a request, or (dashed) its response.
+ * A request belongs to the node that receives it, a response to the node that sends it back,
+ * so both take that node's tone.
+ */
+export interface FlowCall {
+  /** Unique within the scene; steps refer to it. */
+  id: string
+  /** Architecture node the arrow leaves. */
+  from: string
+  /** Architecture node the arrow reaches. */
+  to: string
+  /** What travels along it, in technical words shared by both languages, e.g. "GET menu:42". */
+  label?: string
+  /** SVG path in scene coordinates; the arrowhead sits at its end. */
+  d: string
+  /** Requests are solid, responses are dashed. Defaults to 'call'. */
+  kind?: 'call' | 'return'
+}
+
+export type PlateCall = SceneCall | FlowCall
+
+export const isFlowCall = (call: PlateCall): call is FlowCall => 'from' in call
+
 /** One step of the walkthrough, in the order the TypeScript sample runs. */
 export interface SceneStep {
   /** Ids of the arrows this step draws. */
@@ -51,17 +75,27 @@ export interface SceneStep {
 
 export type SceneSetting = 'night' | 'dusk' | 'dawn' | 'interior'
 
-export interface SceneDefinition {
+/** A plate: the drawing, its pins, its arrows and the walkthrough over them. */
+export interface PlateDefinition<C extends PlateCall = PlateCall> {
   slug: string
   title: LocalizedText
   setting: SceneSetting
   pins: ScenePin[]
-  calls: SceneCall[]
+  calls: C[]
   steps: SceneStep[]
   /** Thumbnail crop as x, y, width, height in scene coordinates. */
-  focus: readonly [number, number, number, number]
+  focus?: readonly [number, number, number, number]
   /** Diagram nodes deliberately not drawn, with the reason. */
   untagged: { nodeId: string; reason: string }[]
   /** The illustration only: top-level children must be Parts or Backdrops, with no code names. */
   Art: ComponentType<SceneArtProps>
 }
+
+/** A pattern plate: pins and arrows name classes and methods of the pattern's UML diagram. */
+export interface SceneDefinition extends PlateDefinition<SceneCall> {
+  /** Thumbnail crop as x, y, width, height in scene coordinates. */
+  focus: readonly [number, number, number, number]
+}
+
+/** A system design plate: pins name boxes of the article's architecture diagram, arrows follow its edges. */
+export type TopicPlateDefinition = PlateDefinition<FlowCall>

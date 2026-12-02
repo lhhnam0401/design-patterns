@@ -1,33 +1,33 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Diagram } from '../../types/pattern'
-import ScenePlate from '../ScenePlate'
-import type { Lang, SceneDefinition } from '../types'
+import { PlatePrint } from '../ScenePlate'
+import type { Lang, PlateDefinition, SceneDefinition } from '../types'
 import { highlightFor, OVERVIEW, type HighlightState } from './highlight'
 import { HighlightContext } from './HighlightContext'
 import Legend from './Legend'
-import { nodeMap } from './nodes'
 import Pins from './Pins'
 import StepPlayer from './StepPlayer'
+import { patternSubject, type PlateSubject } from './subject'
 
-interface Props {
-  definition: SceneDefinition
-  diagram: Diagram
+interface ExplorerProps {
+  definition: PlateDefinition
+  subject: PlateSubject
   lang: Lang
 }
 
 /**
- * The example plate on a pattern page: the drawing with its lettered pins and
- * step badges, the step player, and the legend. Pointing at a pin or a row
- * lights that object and its arrows; the step player lights one call at a time.
+ * The example plate on a pattern or topic page: the drawing with its lettered pins and
+ * step badges, the step player, and the legend. Pointing at a pin or a row lights that
+ * object and its arrows; the step player lights one call at a time.
  */
-export default function SceneExplorer({ definition, diagram, lang }: Props) {
+export function PlateExplorer({ definition, subject, lang }: ExplorerProps) {
   const [state, setState] = useState<HighlightState>(OVERVIEW)
-  const nodes = useMemo(() => nodeMap(diagram), [diagram])
+  const { nodes, vocabulary } = subject
   const highlight = useMemo(() => highlightFor(definition, state), [definition, state])
   // The drawing never changes on hover; only Parts and arrows re-render through the context.
   const plate = useMemo(
-    () => <ScenePlate definition={definition} diagram={diagram} lang={lang} variant="detail" />,
-    [definition, diagram, lang],
+    () => <PlatePrint definition={definition} subject={subject} lang={lang} variant="detail" />,
+    [definition, subject, lang],
   )
 
   useEffect(() => {
@@ -59,10 +59,11 @@ export default function SceneExplorer({ definition, diagram, lang }: Props) {
           />
         </div>
       </div>
-      <StepPlayer definition={definition} nodes={nodes} lang={lang} step={state.step} onStep={onStep} />
+      <StepPlayer definition={definition} nodes={nodes} vocabulary={vocabulary} lang={lang} step={state.step} onStep={onStep} />
       <Legend
         definition={definition}
         nodes={nodes}
+        vocabulary={vocabulary}
         lang={lang}
         highlight={highlight}
         pressed={state.pressed}
@@ -71,4 +72,16 @@ export default function SceneExplorer({ definition, diagram, lang }: Props) {
       />
     </figure>
   )
+}
+
+interface Props {
+  definition: SceneDefinition
+  diagram: Diagram
+  lang: Lang
+}
+
+/** A pattern's example plate, annotated against its UML diagram. */
+export default function SceneExplorer({ definition, diagram, lang }: Props) {
+  const subject = useMemo(() => patternSubject(diagram), [diagram])
+  return <PlateExplorer definition={definition} subject={subject} lang={lang} />
 }
