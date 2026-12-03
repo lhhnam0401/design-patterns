@@ -12,4 +12,6 @@ export const CODE_TOPICS = [
   'estimation', 'load-balancer', 'rate-limiting', 'consistent-hashing', 'caching', 'unique-ids', 'idempotency',
   'distributed-transactions', 'consensus', 'resilience', 'url-shortener', 'key-value-store',
   'search-autocomplete', 'proximity-service', 'ticket-booking', 'payment-system',
+  'bloom-filter', 'cardinality-sketches', 'merkle-tree', 'logical-clocks', 'crdt', 'gossip', 'transactions-isolation',
+  'leaderboard',
 ]
