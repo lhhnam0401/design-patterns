@@ -2,10 +2,9 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Globe, Menu, X } from 'lucide-react'
-import { GROUP_ORDER } from '../data/systemDesign'
-import { CATEGORY_ORDER } from '../utils/presentation'
-import { categoryPath, groupPath, trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
+import { trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
 import { localizedPath, useLangSwitch } from '../seo/lang'
+import { trackGroups } from './trackGroups'
 
 const isWithin = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`)
 
@@ -43,10 +42,9 @@ export default function Navbar() {
   const navItems = TRACK_ORDER.map(track => ({
     to: trackPath(track),
     label: t(`tracks.${track}.name`),
+    short: t(`tracks.${track}.short`),
     folio: trackFolio(track),
-    children: track === 'design-patterns'
-      ? CATEGORY_ORDER.map(category => ({ to: categoryPath(category), label: t(`nav.${category}`) }))
-      : GROUP_ORDER.map(group => ({ to: groupPath(group), label: t(`system_design.groups.${group}.name`) })),
+    children: trackGroups(track, t).map(group => ({ to: group.to, label: group.short })),
   }))
 
   return (
@@ -54,7 +52,7 @@ export default function Navbar() {
       <div className="mx-auto flex min-h-16 max-w-[100rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined} className="flex min-h-11 items-center gap-3 text-ink">
           <span className="font-display text-xl font-semibold leading-none tracking-[-0.03em] sm:text-2xl">{t('site.title')}</span>
-          <span className="hidden border-l border-line pl-3 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-ink-muted sm:block">
+          <span className="hidden border-l border-line pl-3 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-ink-muted sm:block md:hidden xl:block">
             {t('site.brand_top')}<br />{t('site.brand_bottom')}
           </span>
         </Link>
@@ -67,12 +65,13 @@ export default function Navbar() {
                 key={item.to}
                 to={item.to}
                 aria-current={location.pathname === item.to ? 'page' : undefined}
-                className={`flex min-w-28 items-center gap-2 border-x border-transparent px-4 text-sm transition-colors duration-200 ease-out hover:border-line hover:bg-surface ${
+                title={item.label}
+                className={`flex items-center gap-2 whitespace-nowrap border-x border-transparent px-3 text-sm transition-colors duration-200 ease-out hover:border-line hover:bg-surface lg:px-4 ${
                   active ? 'border-line bg-surface text-accent' : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                <span className="text-xs tabular-nums">{item.folio}</span>
-                <span>{item.label}</span>
+                <span className="hidden text-xs tabular-nums lg:inline">{item.folio}</span>
+                <span>{item.short}</span>
               </Link>
             )
           })}

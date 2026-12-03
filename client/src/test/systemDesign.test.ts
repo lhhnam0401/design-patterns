@@ -3,15 +3,16 @@ import { caseStudyTopics, conceptTopics, getTopic, GROUP_ORDER, systemDesignTopi
 import { articleSlugs, hasArticle } from '../data/systemDesignArticles'
 import en from '../locales/en/translation.json'
 import vi from '../locales/vi/translation.json'
-import { groupFolio, isSystemDesignGroup, topicFolio } from '../utils/presentation'
+import { COLLECTIONS, isGroupOf } from '../data/collections'
+import { groupFolio, topicFolio } from '../utils/presentation'
 import { categoryPath, groupPath, patternPath, topicPath, trackFolio, trackPath } from '../utils/routes'
 
 describe('system design catalogue', () => {
-  it('has 42 topics: 30 building blocks in five groups and 12 case studies', () => {
-    expect(systemDesignTopics).toHaveLength(42)
-    expect(conceptTopics).toHaveLength(30)
-    expect(caseStudyTopics).toHaveLength(12)
-    expect(GROUP_ORDER.map(group => topicsByGroup[group].length)).toEqual([6, 7, 7, 6, 4, 12])
+  it('has 63 topics: 45 building blocks in seven groups and 18 case studies', () => {
+    expect(systemDesignTopics).toHaveLength(63)
+    expect(conceptTopics).toHaveLength(45)
+    expect(caseStudyTopics).toHaveLength(18)
+    expect(GROUP_ORDER.map(group => topicsByGroup[group].length)).toEqual([6, 7, 9, 6, 6, 5, 6, 18])
   })
 
   it('lists topics group by group, in the published group order', () => {
@@ -47,11 +48,14 @@ describe('system design catalogue', () => {
   })
 
   it('numbers groups and topics like the pattern collection does', () => {
-    expect(groupFolio('foundations')).toBe('01')
-    expect(groupFolio('case-studies')).toBe('06')
+    const collection = COLLECTIONS['system-design']
+    expect(groupFolio(collection, 'foundations')).toBe('01')
+    expect(groupFolio(collection, 'case-studies')).toBe('08')
     expect(topicFolio(systemDesignTopics[0])).toBe('F–01')
     expect(topicFolio(getTopic('caching')!)).toBe('D–06')
-    expect(topicFolio(systemDesignTopics.at(-1)!)).toBe('CS–12')
+    expect(topicFolio(getTopic('bloom-filter')!)).toBe('DS–01')
+    expect(topicFolio(getTopic('outbox-cdc')!)).toBe('MP–04')
+    expect(topicFolio(systemDesignTopics.at(-1)!)).toBe('CS–18')
   })
 
   it('publishes a topic exactly when its article file exists', () => {
@@ -60,19 +64,27 @@ describe('system design catalogue', () => {
   })
 
   it('validates route group parameters at runtime', () => {
-    expect(isSystemDesignGroup('data')).toBe(true)
-    expect(isSystemDesignGroup('creational')).toBe(false)
-    expect(isSystemDesignGroup(undefined)).toBe(false)
+    const collection = COLLECTIONS['system-design']
+    expect(isGroupOf(collection, 'data')).toBe(true)
+    expect(isGroupOf(collection, 'structures')).toBe(true)
+    expect(isGroupOf(collection, 'creational')).toBe(false)
+    expect(isGroupOf(collection, undefined)).toBe(false)
+    expect(isGroupOf(COLLECTIONS['design-principles'], 'data')).toBe(false)
   })
 })
 
 describe('collection paths', () => {
   it('nests every page under its collection', () => {
     expect(trackPath('design-patterns')).toBe('/design-patterns')
-    expect(trackFolio('system-design')).toBe('02')
+    expect(trackFolio('design-principles')).toBe('01')
+    expect(trackFolio('design-patterns')).toBe('02')
+    expect(trackFolio('software-architecture')).toBe('03')
+    expect(trackFolio('system-design')).toBe('04')
     expect(categoryPath('structural')).toBe('/design-patterns/structural')
     expect(patternPath({ category: 'creational', slug: 'singleton' })).toBe('/design-patterns/creational/singleton')
-    expect(groupPath('messaging')).toBe('/system-design/messaging')
+    expect(groupPath('system-design', 'messaging')).toBe('/system-design/messaging')
+    expect(groupPath('design-principles', 'solid')).toBe('/design-principles/solid')
+    expect(topicPath({ collection: 'software-architecture', group: 'ddd', slug: 'aggregate' })).toBe('/software-architecture/ddd/aggregate')
     expect(topicPath(getTopic('consensus')!)).toBe('/system-design/messaging/consensus')
   })
 })

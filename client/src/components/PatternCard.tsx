@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { Pattern } from '../types/pattern'
 import PatternScene from '../scenes/PatternScene'
+import { sceneFor } from '../scenes/registry'
+import PlatePlaceholder from './PlatePlaceholder'
 import { patternFolio } from '../utils/presentation'
 import { summarizeProse } from '../utils/prose'
 import { patternPath } from '../utils/routes'
@@ -19,7 +21,9 @@ export default function PatternCard({ pattern, compact = false }: Props) {
     <article className="group h-full bg-surface transition-colors duration-200 ease-out hover:bg-surface-shift">
       <Link to={patternPath(pattern)} className="flex h-full flex-col text-ink">
         <div className={`${compact ? 'aspect-[12/5]' : 'aspect-[16/7]'} overflow-hidden border-b border-line bg-scene-paper`}>
-          <PatternScene pattern={pattern} lang={lang} variant="thumbnail" />
+          {sceneFor(pattern.slug)
+            ? <PatternScene pattern={pattern} lang={lang} variant="thumbnail" />
+            : <PlatePlaceholder folio={patternFolio(pattern)} caption={pattern.vietnamese_example.title[lang]} />}
         </div>
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="mb-5 flex items-start justify-between gap-4">

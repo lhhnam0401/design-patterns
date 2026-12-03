@@ -1,6 +1,7 @@
 import { creationalPatterns } from './creational'
 import { structuralPatterns } from './structural'
 import { behavioralPatterns } from './behavioral'
+import { concurrencyPatterns } from './concurrency'
 import { patternDiagrams } from './diagrams'
 import type { Pattern, Category, Diagram } from '../types/pattern'
 
@@ -24,6 +25,7 @@ const rawPatterns = [
   ...creationalPatterns,
   ...structuralPatterns,
   ...behavioralPatterns,
+  ...concurrencyPatterns,
 ] as (Omit<Pattern, 'diagram'> & { diagram?: Diagram })[]
 
 export const allPatterns: Pattern[] = rawPatterns.map(withDiagram)
@@ -32,10 +34,11 @@ export const patternsByCategory: Record<Category, Pattern[]> = {
   creational: allPatterns.filter(p => p.category === 'creational'),
   structural: allPatterns.filter(p => p.category === 'structural'),
   behavioral: allPatterns.filter(p => p.category === 'behavioral'),
+  concurrency: allPatterns.filter(p => p.category === 'concurrency'),
 }
 
 export function getPattern(slug: string): Pattern | undefined {
   return allPatterns.find(p => p.slug === slug)
 }
 
-export { creationalPatterns, structuralPatterns, behavioralPatterns }
+export { creationalPatterns, structuralPatterns, behavioralPatterns, concurrencyPatterns }

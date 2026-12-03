@@ -31,7 +31,7 @@ export default function ArchitectureDiagram({ diagram, name }: { diagram: Diagra
   return (
     <figure>
       <DiagramViewer
-        label={name ? t('system_design.diagram.label_for', { name }) : t('system_design.diagram.label')}
+        label={name ? t('topic.diagram.label_for', { name }) : t('topic.diagram.label')}
         layoutFor={layoutFor}
         renderMarkers={prefix => <ArchMarkers prefix={prefix} />}
         renderContent={(layout, prefix, activeNodeId) => (
@@ -40,12 +40,12 @@ export default function ArchitectureDiagram({ diagram, name }: { diagram: Diagra
       />
       {used.length > 0 && (
         <figcaption className="mt-3">
-          <span className="sr-only">{t('system_design.diagram.legend')}: </span>
+          <span className="sr-only">{t('topic.diagram.legend')}: </span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-muted">
             {used.map(kind => (
               <li key={kind} className="flex items-center gap-2">
                 <EdgeSample kind={kind} />
-                <span>{t(`system_design.diagram.edges.${kind}`)}</span>
+                <span>{t(`topic.diagram.edges.${kind}`)}</span>
               </li>
             ))}
           </ul>

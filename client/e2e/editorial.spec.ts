@@ -12,6 +12,13 @@ const routes = [
   `${EN}/system-design`,
   `${EN}/system-design/data`,
   `${EN}/system-design/data/caching`,
+  `${EN}/design-principles`,
+  `${EN}/design-principles/solid`,
+  `${EN}/design-principles/solid/single-responsibility`,
+  `${EN}/software-architecture`,
+  `${EN}/software-architecture/styles/hexagonal`,
+  `${EN}/software-architecture/data-access/repository`,
+  `${EN}/design-patterns/concurrency/producer-consumer`,
   `${EN}/missing`,
 ]
 

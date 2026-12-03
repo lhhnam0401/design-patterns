@@ -6,6 +6,7 @@ import i18next from 'i18next'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import { afterEach, describe, expect, it } from 'vitest'
+import { COLLECTIONS } from '../data/collections'
 import { systemDesignTopics } from '../data/systemDesign'
 import en from '../locales/en/translation.json'
 import viLocale from '../locales/vi/translation.json'
@@ -52,9 +53,16 @@ function markup(slug: string, definition: TopicPlateDefinition, lang: Lang) {
 afterEach(cleanup)
 
 describe('topic plate registry', () => {
-  it('has a plate for every published topic, and only for topics', () => {
-    const published = systemDesignTopics.filter(t => t.status === 'published').map(t => t.slug).sort()
-    expect(plates.map(([slug]) => slug)).toEqual(published)
+  it('draws plates only for published topics; a topic may ship before its plate', () => {
+    const published = new Set(systemDesignTopics.filter(t => t.status === 'published').map(t => t.slug))
+    expect(plates.map(([slug]) => slug).filter(slug => !published.has(slug))).toEqual([])
+  })
+
+  it('draws plates for the other collections only for their published topics', () => {
+    for (const id of ['design-principles', 'software-architecture'] as const) {
+      const collection = COLLECTIONS[id]
+      expect(collection.plates.slugs().filter(slug => collection.get(slug)?.status !== 'published'), id).toEqual([])
+    }
   })
 
   it('names each plate after its file', () => {

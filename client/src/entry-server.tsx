@@ -8,20 +8,20 @@ import { prerender } from 'react-dom/static'
 import { I18nextProvider } from 'react-i18next'
 import { StaticRouter } from 'react-router-dom'
 import AppTree from './AppTree'
+import { plateSubject } from './components/collection/plateSubject'
 import { allPatterns, patternsByCategory } from './data'
-import { systemDesignTopics } from './data/systemDesign'
-import { loadArticle } from './data/systemDesignArticles'
+import { COLLECTIONS, isCollectionId } from './data/collections'
 import { createI18n } from './i18n'
-import { patternSubject, architectureSubject } from './scenes/explorer/subject'
+import { patternSubject } from './scenes/explorer/subject'
 import { PAPER } from './scenes/print/pigments'
 import { sceneFor } from './scenes/registry'
 import { PlatePrint } from './scenes/ScenePlate'
-import { loadTopicPlate } from './scenes/topicPlates'
-import OgCard, { Seal } from './seo/OgCard'
+import OgCard, { Seal, TitlePlate } from './seo/OgCard'
 import { basenameFor, LANGS, langFromPath, stripLang, type Lang } from './seo/lang'
-import { englishAside, ogImagePath, pageMeta, renderHeadTags } from './seo/pageMeta'
+import { collectionCardPath, englishAside, ogImagePath, pageMeta, renderHeadTags } from './seo/pageMeta'
+import { topicPath, trackFolio, TRACK_ORDER } from './utils/routes'
 
-export { allLocalizedPaths, allPaths, pageMeta, renderHeadTags, SITE_URL } from './seo/pageMeta'
+export { allLocalizedPaths, allPaths, indexablePaths, pageMeta, renderHeadTags, SITE_URL } from './seo/pageMeta'
 export { langFromPath, localizedPath, stripLang, LANGS } from './seo/lang'
 
 export interface RenderedPage {
@@ -33,6 +33,8 @@ export interface RenderedPage {
   /** `<title>` and every other head tag. */
   head: string
   noindex: boolean
+  /** The path matches no page; the prerenderer refuses to publish one. */
+  notFound: boolean
   /** Errors thrown while rendering; the prerenderer refuses to publish a page that has any. */
   errors: unknown[]
 }
@@ -59,7 +61,7 @@ export async function render(fullPath: string): Promise<RenderedPage> {
   )
   const html = await new Response(prelude).text()
   const meta = pageMeta(path, lang)
-  return { lang, path, html, head: renderHeadTags(meta), noindex: meta.noindex, errors }
+  return { lang, path, html, head: renderHeadTags(meta), noindex: meta.noindex, notFound: meta.notFound, errors }
 }
 
 /** The site mark as a standalone SVG file, for `public/favicon.svg`. */
@@ -82,23 +84,58 @@ function card(lang: Lang, node: ReactNode) {
   return renderToStaticMarkup(<I18nextProvider i18n={createI18n(lang)}>{node}</I18nextProvider>)
 }
 
-/** Every link-preview card: one per pattern and topic plate, and a site card, in each language. */
+/** The plate each collection's card shows: the featured pattern, and a well-known topic. */
+const FEATURED_TOPIC = 'caching'
+
+/**
+ * Every link-preview card, in each language: one per pattern and topic plate, one per collection
+ * (for its listing pages and for pages without a plate yet), and the site card.
+ */
 export function ogCards(): OgCardJob[] {
   return LANGS.flatMap(lang => {
     const t = createI18n(lang).t
     const site = t('site.title')
     const jobs: OgCardJob[] = []
 
-    // The site card shows the plate the home page leads with (see pages/Home.tsx).
+    // The site card and the Design Patterns card show the plate the home page leads with (see pages/Home.tsx).
     const featured = patternsByCategory.creational[1] ?? allPatterns[0]
+    const featuredPlate = () => <PlatePrint definition={sceneFor(featured.slug)!} subject={patternSubject(featured.diagram)} lang={lang} />
     jobs.push({
       file: ogImagePath('/', lang),
       html: async () => card(lang, (
-        <OgCard eyebrow={`${t('tracks.design-patterns.name')} · ${t('tracks.system-design.name')}`} title={site} site={t('common.archive')}>
-          <PlatePrint definition={sceneFor(featured.slug)!} subject={patternSubject(featured.diagram)} lang={lang} />
+        <OgCard eyebrow={TRACK_ORDER.map(track => t(`tracks.${track}.short`)).join(' · ')} title={site} site={t('common.archive')}>
+          {featuredPlate()}
         </OgCard>
       )),
     })
+
+    for (const track of TRACK_ORDER) {
+      const eyebrow = `${trackFolio(track)} · ${t('common.archive')}`
+      const title = t(`tracks.${track}.name`)
+      jobs.push({
+        file: collectionCardPath(track, lang),
+        html: async () => {
+          if (track === 'design-patterns') return card(lang, <OgCard eyebrow={eyebrow} title={title} site={site}>{featuredPlate()}</OgCard>)
+          const collection = COLLECTIONS[track]
+          const plated = collection.plates.has(FEATURED_TOPIC) ? collection.get(FEATURED_TOPIC) : undefined
+          if (plated) {
+            const [definition, article] = await Promise.all([collection.plates.load(plated.slug), collection.articles.load(plated.slug)])
+            return card(lang, (
+              <OgCard eyebrow={eyebrow} title={title} site={site}>
+                <PlatePrint definition={definition} subject={plateSubject(article)} lang={lang} />
+              </OgCard>
+            ))
+          }
+          // No plates drawn yet: the collection's name and groups, printed as a title page.
+          const groups = collection.groups.map(group => t(`${collection.ns}.groups.${group}.name`))
+          return card(lang, (
+            <OgCard eyebrow={eyebrow} title={title} site={site}>
+              <TitlePlate folio={trackFolio(track)} title={title} lines={groups} />
+            </OgCard>
+          ))
+        },
+      })
+    }
 
     for (const pattern of allPatterns) {
       const definition = sceneFor(pattern.slug)
@@ -118,23 +155,28 @@ export function ogCards(): OgCardJob[] {
       })
     }
 
-    for (const topic of systemDesignTopics) {
-      jobs.push({
-        file: ogImagePath(`/system-design/${topic.group}/${topic.slug}`, lang),
-        html: async () => {
-          const [definition, article] = await Promise.all([loadTopicPlate(topic.slug), loadArticle(topic.slug)])
-          return card(lang, (
-            <OgCard
-              eyebrow={t(`system_design.groups.${topic.group}.name`)}
-              title={topic.name[lang]}
-              aside={englishAside(topic.name, lang)}
-              site={site}
-            >
-              <PlatePrint definition={definition} subject={architectureSubject(article.diagram)} lang={lang} />
-            </OgCard>
-          ))
-        },
-      })
+    for (const track of TRACK_ORDER) {
+      if (!isCollectionId(track)) continue
+      const collection = COLLECTIONS[track]
+      for (const topic of collection.topics) {
+        if (!collection.plates.has(topic.slug)) continue
+        jobs.push({
+          file: ogImagePath(topicPath(topic), lang),
+          html: async () => {
+            const [definition, article] = await Promise.all([collection.plates.load(topic.slug), collection.articles.load(topic.slug)])
+            return card(lang, (
+              <OgCard
+                eyebrow={t(`${collection.ns}.groups.${topic.group}.name`)}
+                title={topic.name[lang]}
+                aside={englishAside(topic.name, lang)}
+                site={site}
+              >
+                <PlatePrint definition={definition} subject={plateSubject(article)} lang={lang} />
+              </OgCard>
+            ))
+          },
+        })
+      }
     }
     return jobs
   })

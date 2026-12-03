@@ -20,9 +20,9 @@ export default defineConfig([
     },
   },
   {
-    // System Design plates are lazy-loaded definitions (a default-exported object) with small local
+    // Topic plates are lazy-loaded definitions (a default-exported object) with small local
     // drawing helpers beside them; they are data modules, so Fast Refresh boundaries do not apply.
-    files: ['src/scenes/system-design/*.tsx'],
+    files: ['src/scenes/system-design/*.tsx', 'src/scenes/design-principles/*.tsx', 'src/scenes/software-architecture/*.tsx'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },

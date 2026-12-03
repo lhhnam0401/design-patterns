@@ -1,40 +1,27 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { trackGroups } from '../components/trackGroups'
 import { allPatterns, patternsByCategory } from '../data'
-import { GROUP_ORDER, systemDesignTopics } from '../data/systemDesign'
+import { COLLECTIONS } from '../data/collections'
+import { systemDesignTopics } from '../data/systemDesign'
 import PatternScene from '../scenes/PatternScene'
-import { CATEGORY_ORDER, categoryFolio, groupFolio } from '../utils/presentation'
-import { categoryPath, groupPath, patternPath, trackFolio, trackPath, TRACK_ORDER, type Track } from '../utils/routes'
-
-interface GroupLink {
-  to: string
-  folio: string
-  label: string
-}
+import type { Track } from '../types/collection'
+import { patternPath, trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
 
 export default function Home() {
   const { t, i18n } = useTranslation()
   const lang = i18n.language === 'vi' ? 'vi' : 'en'
   const featurePattern = patternsByCategory.creational[1] ?? allPatterns[0]
 
-  const collections: Record<Track, { count: string; groups: GroupLink[]; note?: string }> = {
-    'design-patterns': {
-      count: t('categories.pattern_count', { count: allPatterns.length }),
-      groups: CATEGORY_ORDER.map(category => ({
-        to: categoryPath(category),
-        folio: categoryFolio(category),
-        label: t(`categories.${category}`),
-      })),
-    },
-    'system-design': {
-      count: t('system_design.topic_count', { count: systemDesignTopics.length }),
-      groups: GROUP_ORDER.map(group => ({
-        to: groupPath(group),
-        folio: groupFolio(group),
-        label: t(`system_design.groups.${group}.name`),
-      })),
-      note: systemDesignTopics.some(topic => topic.status === 'published') ? undefined : t('landing.outline_only'),
-    },
+  /** How many pages each collection holds, and how many of its articles are written so far. */
+  const summary = (track: Track): { count: string; note?: string } => {
+    if (track === 'design-patterns') return { count: t('categories.pattern_count', { count: allPatterns.length }) }
+    const { topics } = COLLECTIONS[track]
+    const published = topics.filter(topic => topic.status === 'published').length
+    return {
+      count: t('topic.topic_count', { count: topics.length }),
+      note: published < topics.length ? t('landing.progress', { published, count: topics.length }) : undefined,
+    }
   }
 
   return (
@@ -45,7 +32,12 @@ export default function Home() {
             <p className="eyebrow text-accent">{t('landing.eyebrow')}</p>
             <h1 id="home-title" className="display-title mt-5 max-w-[10ch] text-ink">{t('site.title')}</h1>
             <p className="mt-7 max-w-[56ch] text-xl leading-[1.6] text-ink-muted">
-              {t('landing.intro', { patterns: allPatterns.length, topics: systemDesignTopics.length })}
+              {t('landing.intro', {
+                principles: COLLECTIONS['design-principles'].topics.length,
+                patterns: allPatterns.length,
+                architecture: COLLECTIONS['software-architecture'].topics.length,
+                topics: systemDesignTopics.length,
+              })}
             </p>
             <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink-muted">{t('landing.note')}</p>
           </div>
@@ -70,7 +62,7 @@ export default function Home() {
           </div>
           <ol className="border-t border-line lg:col-span-8">
             {TRACK_ORDER.map(track => {
-              const collection = collections[track]
+              const collection = { ...summary(track), groups: trackGroups(track, t) }
               const name = t(`tracks.${track}.name`)
               return (
                 <li key={track} className="grid gap-4 border-b border-line py-8 sm:grid-cols-[4rem_minmax(0,1fr)] sm:px-4">

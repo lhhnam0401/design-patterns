@@ -31,6 +31,10 @@ export const ARCH_CAPTION: Record<ArchNodeKind, string> = {
   queue: 'QUEUE',
   storage: 'OBJECT STORAGE',
   external: 'EXTERNAL',
+  component: 'COMPONENT',
+  domain: 'DOMAIN',
+  port: 'PORT',
+  adapter: 'ADAPTER',
 }
 
 export const isCylinder = (kind: ArchNodeKind) => kind === 'database' || kind === 'storage'

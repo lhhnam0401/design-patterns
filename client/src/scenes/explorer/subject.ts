@@ -35,6 +35,10 @@ export const ARCH_TONE: Record<ArchNodeKind, Tone> = {
   cache: 'interface',
   database: 'interface',
   storage: 'interface',
+  component: 'class',
+  domain: 'class',
+  adapter: 'abstract',
+  port: 'interface',
 }
 
 export function architectureSubject(diagram: ArchitectureDiagram): PlateSubject {
@@ -45,4 +49,4 @@ export function architectureSubject(diagram: ArchitectureDiagram): PlateSubject 
 }
 
 /** The i18n namespace for text that differs between the two vocabularies. */
-export const vocabularyKeys = (vocabulary: Vocabulary) => (vocabulary === 'architecture' ? 'system_design.scene' : 'pattern.scene')
+export const vocabularyKeys = (vocabulary: Vocabulary) => (vocabulary === 'architecture' ? 'topic.scene' : 'pattern.scene')

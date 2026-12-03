@@ -68,16 +68,21 @@ describe('editorial navigation', () => {
     expect(trigger).toHaveFocus()
   })
 
-  it('offers the two collections, with their groups in the mobile menu', async () => {
+  it('offers the four collections in learning order, with their groups in the mobile menu', async () => {
     const user = userEvent.setup()
     renderWithApp(<Navbar />)
     const primary = screen.getByRole('navigation', { name: /primary/i })
-    expect(Array.from(primary.querySelectorAll('a')).map(link => link.getAttribute('href'))).toEqual(['/design-patterns', '/system-design'])
+    expect(Array.from(primary.querySelectorAll('a')).map(link => link.getAttribute('href'))).toEqual([
+      '/design-principles', '/design-patterns', '/software-architecture', '/system-design',
+    ])
 
     await user.click(screen.getByRole('button', { name: /open navigation/i }))
     const mobile = screen.getByRole('navigation', { name: /mobile collection/i })
     expect(mobile.querySelector('a[href="/design-patterns/creational"]')).toHaveTextContent('Creational')
     expect(mobile.querySelector('a[href="/system-design/case-studies"]')).toHaveTextContent('Case studies')
+    expect(mobile.querySelector('a[href="/design-principles/solid"]')).toBeInTheDocument()
+    expect(mobile.querySelector('a[href="/software-architecture/ddd"]')).toBeInTheDocument()
+    expect(mobile.querySelector('a[href="/design-patterns/concurrency"]')).toBeInTheDocument()
   })
 
   it('links to the same page in the other language and switches to it', async () => {
@@ -151,7 +156,7 @@ describe('pattern collection', () => {
 
   it('renders a localized empty state', () => {
     renderWithApp(<PatternCollection ariaLabel="Empty collection" patterns={[]} />, 'vi')
-    expect(screen.getByText('Chưa có mẫu thiết kế')).toBeVisible()
+    expect(screen.getByText('Chưa có nội dung')).toBeVisible()
   })
 
   it('can render a large reference collection', () => {

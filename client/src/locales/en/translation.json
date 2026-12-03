@@ -1,22 +1,32 @@
 {
   "site": {
     "title": "Software Design",
-    "subtitle": "Design patterns and system design, explained through Vietnamese examples",
-    "description": "Explore the 23 Gang of Four design patterns and the core topics of system design through annotated code, diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
+    "subtitle": "Design principles, patterns, architecture and system design, explained through Vietnamese examples",
+    "description": "Explore design principles, the Gang of Four and concurrency patterns, software architecture and system design through annotated code, diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
     "brand_top": "Illustrated",
     "brand_bottom": "Archive"
   },
   "seo": {
-    "home_title": "Software Design – Design Patterns & System Design Explained",
-    "home_description": "The {{patterns}} Gang of Four design patterns and {{topics}} system design topics, each with code, diagrams and an illustrated Vietnamese example.",
+    "home_title": "Software Design – Principles, Patterns, Architecture & Systems",
+    "home_description": "{{principles}} design principles, {{patterns}} design patterns, {{architecture}} architecture topics and {{topics}} system design topics, each with diagrams and a Vietnamese example.",
     "track_title": {
-      "design-patterns": "The 23 Gang of Four Design Patterns",
+      "design-principles": "Design Principles: SOLID, DRY and Object Design",
+      "design-patterns": "Design Patterns: Gang of Four and Concurrency",
+      "software-architecture": "Software Architecture: Styles, DDD and Data Access",
       "system-design": "System Design: Concepts and Case Studies"
     },
     "category_title": "{{name}} – Design Patterns",
     "pattern_title": "{{name}} Design Pattern",
-    "group_title": "{{name}} – System Design",
-    "topic_title": "{{name}} – System Design",
+    "group_title": {
+      "design-principles": "{{name}} – Design Principles",
+      "software-architecture": "{{name}} – Software Architecture",
+      "system-design": "{{name}} – System Design"
+    },
+    "topic_title": {
+      "design-principles": "{{name}} – Design Principles",
+      "software-architecture": "{{name}} – Software Architecture",
+      "system-design": "{{name}} – System Design"
+    },
     "image_alt": "Đông Hồ-style illustration: {{title}}"
   },
   "nav": {
@@ -25,6 +35,7 @@
     "creational": "Creational",
     "structural": "Structural",
     "behavioral": "Behavioral",
+    "concurrency": "Concurrency",
     "primary": "Primary navigation",
     "mobile": "Mobile collection menu",
     "open": "Open navigation",
@@ -32,12 +43,24 @@
     "switch_to": "{{code}} — Switch language to {{language}}"
   },
   "tracks": {
+    "design-principles": {
+      "name": "Design Principles",
+      "short": "Principles",
+      "desc": "The principles that explain why a design stays easy to change: SOLID, DRY, KISS, YAGNI and how objects should depend on each other, each with code before and after."
+    },
     "design-patterns": {
       "name": "Design Patterns",
-      "desc": "The 23 Gang of Four patterns for organising classes and objects, each with code, a UML diagram and an illustrated Vietnamese example."
+      "short": "Patterns",
+      "desc": "The 23 Gang of Four patterns for organising classes and objects, plus patterns for concurrent work, each with code, a UML diagram and a Vietnamese example."
+    },
+    "software-architecture": {
+      "name": "Software Architecture",
+      "short": "Architecture",
+      "desc": "How one application is organised: architecture styles, Domain-Driven Design and data-access patterns, each with a diagram and a Vietnamese example."
     },
     "system-design": {
       "name": "System Design",
+      "short": "System Design",
       "desc": "The building blocks of large systems — traffic, data, messaging, reliability — and complete designs of familiar products."
     },
     "group_count_one": "{{count}} group",
@@ -51,6 +74,8 @@
     "structural_desc": "Patterns for composing classes and objects into larger structures.",
     "behavioral": "Behavioral patterns",
     "behavioral_desc": "Patterns for assigning responsibilities and coordinating communication between objects.",
+    "concurrency": "Concurrency patterns",
+    "concurrency_desc": "Patterns for work that runs at the same time: locks, queues, worker pools, futures and messages between threads.",
     "pattern_count_one": "{{count}} pattern",
     "pattern_count_other": "{{count}} patterns"
   },
@@ -71,6 +96,7 @@
     },
     "popularity": "Popularity",
     "also_known_as": "Also known as",
+    "principles": "Built on",
     "applicability": "When to use it",
     "contents": "On this page",
     "related": "Related patterns",
@@ -119,14 +145,14 @@
   },
   "landing": {
     "eyebrow": "An illustrated archive of software design",
-    "intro": "Two collections in one archive: the {{patterns}} Gang of Four design patterns, and {{topics}} core topics of system design. Each is explained through diagrams and examples from Vietnamese crafts, food, music, and everyday life.",
+    "intro": "Four collections that build on each other: {{principles}} design principles, {{patterns}} design patterns, {{architecture}} topics of software architecture and {{topics}} topics of system design. Each is explained through diagrams and examples from Vietnamese crafts, food, music, and everyday life.",
     "note": "A bilingual reference for students and working developers.",
-    "collections": "Two collections",
+    "collections": "A learning path in four collections",
     "open": "Open collection",
-    "outline_only": "Outline ready · articles in preparation"
+    "progress": "{{published}} of {{count}} articles written"
   },
   "patterns_home": {
-    "eyebrow": "Collection 01 · Gang of Four",
+    "eyebrow": "Collection 02 · Gang of Four and concurrency",
     "intro": "Study the {{count}} patterns in this collection through working code, structural diagrams, and examples from Vietnamese crafts, food, music, and everyday life.",
     "note": "Each pattern has an intent, a worked Vietnamese example, a UML diagram and code in several languages.",
     "collections": "Browse the groups",
@@ -136,9 +162,9 @@
     "patterns": "patterns"
   },
   "system_design": {
-    "eyebrow": "Collection 02 · Building large systems",
-    "intro": "{{count}} topics on how large systems are built: {{concepts}} building blocks in five groups, then {{cases}} complete designs of familiar products. Every topic is paired with an example from Vietnamese life.",
-    "status_note": "Every topic has a full article: how it works, a Vietnamese example, an interactive architecture diagram, trade-offs and common pitfalls. Sixteen topics also include runnable Python and TypeScript code.",
+    "eyebrow": "Collection 04 · Building large systems",
+    "intro": "{{count}} topics on how large systems are built: {{concepts}} building blocks in {{groups}} groups, then {{cases}} complete designs of familiar products. Every topic is paired with an example from Vietnamese life.",
+    "status_note": "Every published topic has a full article: how it works, a Vietnamese example, an interactive architecture diagram, trade-offs and common pitfalls. Topics with an algorithm to show also include runnable Python and TypeScript code.",
     "stats": {
       "label": "Collection at a glance",
       "topics": "Topics",
@@ -147,10 +173,102 @@
       "published": "Articles published"
     },
     "index_title": "Index of topics",
-    "view_group": "View group",
     "back": "Back to System Design",
+    "groups": {
+      "foundations": {
+        "name": "Foundations",
+        "desc": "The vocabulary every design discussion uses: load, latency, availability, consistency and rough capacity numbers."
+      },
+      "networking": {
+        "name": "Networking & traffic",
+        "desc": "How requests find a server and arrive safely: names, edges, balancing, gateways, limits and protocols."
+      },
+      "data": {
+        "name": "Data & storage",
+        "desc": "Where data lives and how it grows: models, indexes, copies, partitions, caches, transactions and processing."
+      },
+      "structures": {
+        "name": "Distributed data structures",
+        "desc": "Compact structures and algorithms that large systems lean on: filters, sketches, hash trees, logical clocks, CRDTs and gossip."
+      },
+      "messaging": {
+        "name": "Messaging & coordination",
+        "desc": "Work that happens later or across machines: queues, logs, IDs, transactions and agreement."
+      },
+      "architecture": {
+        "name": "Architecture & operations",
+        "desc": "Splitting a system into services and keeping it healthy, observable, secure and safe to release."
+      },
+      "microservice-patterns": {
+        "name": "Microservice patterns",
+        "desc": "Recurring solutions for systems split into services: gradual migration, sidecars, per-client backends, reliable events and owned data."
+      },
+      "case-studies": {
+        "name": "Case studies",
+        "desc": "Complete designs of familiar products that combine the building blocks above."
+      }
+    }
+  },
+  "principles": {
+    "eyebrow": "Collection 01 · Why designs hold up",
+    "intro": "{{count}} principles in {{groups}} groups that explain why good designs stay easy to change. Each one shows the code before and after, the patterns built on it, and an example from Vietnamese life.",
+    "status_note": "Each article shows what breaking the principle looks like, how applying it changes the code, and when applying it goes too far. Code comes in Python and TypeScript.",
+    "stats": {
+      "label": "Collection at a glance",
+      "topics": "Principles",
+      "groups": "Groups",
+      "patterns": "Patterns built on them",
+      "published": "Articles published"
+    },
+    "index_title": "Index of principles",
+    "back": "Back to Design Principles",
+    "groups": {
+      "solid": {
+        "name": "SOLID",
+        "desc": "Five principles for classes that are easy to extend, substitute and test, as Robert C. Martin grouped them."
+      },
+      "core": {
+        "name": "Core principles",
+        "desc": "Habits that keep any codebase small and clear: one source of truth, simplicity, no speculative features and clean boundaries."
+      },
+      "object-design": {
+        "name": "Object design",
+        "desc": "How objects should depend on and talk to each other: interfaces, composition, short reach and injected collaborators."
+      }
+    }
+  },
+  "architecture": {
+    "eyebrow": "Collection 03 · Shaping one application",
+    "intro": "{{count}} topics on how a single application is organised: architecture styles, Domain-Driven Design and data-access patterns, in {{groups}} groups. Each is paired with an example from Vietnamese life.",
+    "status_note": "Each article explains how the style or pattern works, draws its structure, weighs the trade-offs and lists common pitfalls. Topics with code to show include Python and TypeScript.",
+    "stats": {
+      "label": "Collection at a glance",
+      "topics": "Topics",
+      "styles": "Architecture styles",
+      "ddd": "DDD topics",
+      "published": "Articles published"
+    },
+    "index_title": "Index of topics",
+    "back": "Back to Software Architecture",
+    "groups": {
+      "styles": {
+        "name": "Architecture styles",
+        "desc": "The overall shapes an application can take, from layers and hexagons to events, pipelines and plugins."
+      },
+      "ddd": {
+        "name": "Domain-Driven Design",
+        "desc": "Modelling a complex business in code: a shared language, clear boundaries, and building blocks that protect the rules."
+      },
+      "data-access": {
+        "name": "Data access patterns",
+        "desc": "Getting domain objects in and out of storage without letting the database shape the whole design."
+      }
+    }
+  },
+  "topic": {
     "topic_count_one": "{{count}} topic",
     "topic_count_other": "{{count}} topics",
+    "view_group": "View group",
     "metaphor": "Vietnamese example",
     "status": {
       "planned": "In preparation",
@@ -164,32 +282,6 @@
     "pager": "Topic navigation",
     "previous": "Previous topic",
     "next": "Next topic",
-    "groups": {
-      "foundations": {
-        "name": "Foundations",
-        "desc": "The vocabulary every design discussion uses: load, latency, availability, consistency and rough capacity numbers."
-      },
-      "networking": {
-        "name": "Networking & traffic",
-        "desc": "How requests find a server and arrive safely: names, edges, balancing, gateways, limits and protocols."
-      },
-      "data": {
-        "name": "Data & storage",
-        "desc": "Where data lives and how it grows: models, indexes, copies, partitions and caches."
-      },
-      "messaging": {
-        "name": "Messaging & coordination",
-        "desc": "Work that happens later or across machines: queues, logs, IDs, transactions and agreement."
-      },
-      "architecture": {
-        "name": "Architecture & operations",
-        "desc": "Splitting a system into services and keeping it healthy, observable and secure in production."
-      },
-      "case-studies": {
-        "name": "Case studies",
-        "desc": "Complete designs of familiar products that combine the building blocks above."
-      }
-    },
     "article": {
       "contents": "On this page",
       "overview": "Overview",
@@ -213,7 +305,13 @@
       "related": "Related topics",
       "loading": "Loading the article",
       "load_error": "The article could not be loaded.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "violation": "When it is broken",
+      "applying": "Applying it",
+      "before_after": "Before and after",
+      "in_patterns": "In the design patterns",
+      "structure": "Structure",
+      "elsewhere": "In other collections"
     },
     "diagram": {
       "label": "Architecture diagram",
@@ -243,8 +341,8 @@
     "archive": "Software design archive",
     "skip": "Skip to content",
     "loading": "Loading the archive",
-    "empty_title": "No patterns yet",
-    "empty_body": "This collection has no patterns yet."
+    "empty_title": "Nothing here yet",
+    "empty_body": "This group has no entries yet."
   },
   "not_found": {
     "title": "This page is not in the archive",
@@ -254,7 +352,7 @@
   "footer": {
     "label": "Site information",
     "collections": "Collections",
-    "note": "A bilingual reference connecting design patterns and system design with carefully scoped Vietnamese examples.",
+    "note": "A bilingual reference connecting design principles, patterns, architecture and system design with carefully scoped Vietnamese examples.",
     "tagline": "Examples from Vietnamese crafts, food, music, and everyday life",
     "credit": "Design patterns by the Gang of Four"
   }

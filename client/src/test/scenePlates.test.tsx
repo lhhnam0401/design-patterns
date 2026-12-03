@@ -7,6 +7,7 @@ import { nodeMap } from '../scenes/explorer/nodes'
 import { badgeBoxes, overlaps, pinBoxes } from '../scenes/explorer/pinMetrics'
 import { H, MIN_CAPTION_SIZE, W } from '../scenes/print/layout'
 import { PAPER, PIGMENT, SETTINGS, TONES } from '../scenes/print/pigments'
+import { PATTERN_PLATE_SLUGS } from '../scenes/patternPlateSlugs'
 import { scenes } from '../scenes/registry'
 import ScenePlate from '../scenes/ScenePlate'
 import type { Lang, SceneDefinition, SceneVariant } from '../scenes/types'
@@ -174,8 +175,13 @@ describe('scene registry', () => {
     expect(Object.keys(scenes).filter(s => !slugs.has(s))).toEqual([])
   })
 
-  it('has a plate for every pattern', () => {
-    expect(allPatterns.filter(p => !scenes[p.slug]).map(p => p.slug)).toEqual([])
+  it('has a plate for every Gang of Four pattern; newer categories get theirs in a later pass', () => {
+    const gof = allPatterns.filter(p => p.category !== 'concurrency')
+    expect(gof.filter(p => !scenes[p.slug]).map(p => p.slug)).toEqual([])
+  })
+
+  it('lists exactly the registered plates in PATTERN_PLATE_SLUGS, which page metadata reads', () => {
+    expect([...PATTERN_PLATE_SLUGS].sort()).toEqual(Object.keys(scenes).sort())
   })
 
   it('registers each plate under its own slug', () => {

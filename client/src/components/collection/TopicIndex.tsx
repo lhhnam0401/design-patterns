@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { SystemDesignTopic } from '../types/systemDesign'
-import { topicFolio } from '../utils/presentation'
-import { topicPath } from '../utils/routes'
+import type { Topic } from '../../types/collection'
+import { topicFolio } from '../../utils/presentation'
+import { topicPath } from '../../utils/routes'
 
 interface Props {
-  topics: SystemDesignTopic[]
+  topics: readonly Topic[]
   ariaLabel: string
   /** Also show each topic's one-sentence summary. */
   detailed?: boolean
 }
 
-/** A table-of-contents list of system design topics: folio, name and the Vietnamese example. */
+/** A table-of-contents list of topics: folio, name and the Vietnamese example. */
 export default function TopicIndex({ topics, ariaLabel, detailed = false }: Props) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language === 'vi' ? 'vi' : 'en'
@@ -50,8 +50,9 @@ export default function TopicIndex({ topics, ariaLabel, detailed = false }: Prop
                 detailed ? 'xl:col-start-3 xl:pt-1 xl:text-right' : 'lg:col-start-3 lg:pt-1 lg:text-right'
               }`}
             >
-              <span className="sr-only">{t('system_design.metaphor')}: </span>
+              <span className="sr-only">{t('topic.metaphor')}: </span>
               {topic.metaphor[lang]}
+              {topic.status === 'planned' && <span className="mt-1 block text-xs text-ink-muted">{t('topic.status.planned')}</span>}
             </span>
           </Link>
         </li>

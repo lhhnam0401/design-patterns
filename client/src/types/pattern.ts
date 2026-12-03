@@ -1,4 +1,4 @@
-export type Category = 'creational' | 'structural' | 'behavioral'
+export type Category = 'creational' | 'structural' | 'behavioral' | 'concurrency'
 
 export interface LocalizedText {
   en: string

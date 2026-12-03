@@ -1,22 +1,21 @@
-import { Component, Suspense, use, useMemo, type ReactNode } from 'react'
+import { Component, Suspense, use, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { TopicArticleData, TopicCollection } from '../../data/collections'
 import { PlateExplorer } from '../../scenes/explorer/SceneExplorer'
-import { architectureSubject } from '../../scenes/explorer/subject'
 import { H, W } from '../../scenes/print/layout'
-import { hasTopicPlate, loadTopicPlate } from '../../scenes/topicPlates'
+import { plateSubject } from './plateSubject'
 import type { Lang } from '../../scenes/types'
-import type { ArchitectureDiagram } from '../../types/systemDesign'
 
 interface Props {
+  collection: TopicCollection
   slug: string
-  diagram: ArchitectureDiagram
+  article: TopicArticleData
   lang: Lang
 }
 
-function LoadedPlate({ slug, diagram, lang }: Props) {
-  const definition = use(loadTopicPlate(slug))
-  const subject = useMemo(() => architectureSubject(diagram), [diagram])
-  return <PlateExplorer definition={definition} subject={subject} lang={lang} />
+function LoadedPlate({ collection, slug, article, lang }: Props) {
+  const definition = use(collection.plates.load(slug))
+  return <PlateExplorer definition={definition} subject={plateSubject(article)} lang={lang} />
 }
 
 /** Paper of the plate's size while its chunk loads, so the text below does not jump. */
@@ -47,25 +46,28 @@ function PlateLoadError({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="mt-6 flex flex-wrap items-center gap-4 border-l-2 border-accent bg-surface px-5 py-4" role="alert">
-      <p className="text-sm text-ink">{t('system_design.scene.load_error')}</p>
+      <p className="text-sm text-ink">{t('topic.scene.load_error')}</p>
       <button
         type="button"
         onClick={onRetry}
         className="inline-flex min-h-11 items-center border border-ink px-4 text-sm font-semibold text-ink transition-colors duration-200 ease-out hover:bg-ink hover:text-surface"
       >
-        {t('system_design.article.retry')}
+        {t('topic.article.retry')}
       </button>
     </div>
   )
 }
 
-/** The Đông Hồ plate for a topic's Vietnamese example, annotated against the article's architecture diagram. */
-export default function TopicScene({ slug, diagram, lang }: Props) {
-  if (!hasTopicPlate(slug)) return null
+/**
+ * The Đông Hồ plate for a topic's Vietnamese example, annotated against the article's diagram.
+ * Plates are optional: without one, the example is told in words only.
+ */
+export default function TopicScene(props: Props) {
+  if (!props.collection.plates.has(props.slug)) return null
   return (
-    <PlateBoundary key={slug} fallback={retry => <PlateLoadError onRetry={retry} />}>
+    <PlateBoundary key={props.slug} fallback={retry => <PlateLoadError onRetry={retry} />}>
       <Suspense fallback={<PlateSkeleton />}>
-        <LoadedPlate slug={slug} diagram={diagram} lang={lang} />
+        <LoadedPlate {...props} />
       </Suspense>
     </PlateBoundary>
   )

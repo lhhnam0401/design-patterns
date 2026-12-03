@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../data'
 import type { LocalizedProse, LocalizedText, Pattern } from '../types/pattern'
 import { flattenProse, invalidProseBlocks } from '../utils/prose'
-import { OUTSIDE_REFERENCES } from './contentRules'
+import { OUTSIDE_REFERENCES, VIETNAMESE_LETTER, wordCount } from './contentRules'
 
 /** Every localized prose field of a pattern, labelled for readable failures. */
 function proseOf(pattern: Pattern): [string, string][] {
@@ -55,5 +55,28 @@ describe('creational examples', () => {
 
   it('keeps master prints, not woodblocks, in the Prototype registry', () => {
     expect(labelsOf('prototype')).toContain('MasterPrintRegistry')
+  })
+})
+
+const proseWords = (pattern: Pattern, lang: 'en' | 'vi') =>
+  proseOf(pattern).filter(([label]) => label.endsWith(`(${lang})`)).reduce((sum, [, text]) => sum + wordCount(text), 0)
+
+const concurrency = allPatterns.filter(p => p.category === 'concurrency')
+
+if (concurrency.length > 0) describe.each(concurrency.map(p => [p.slug, p] as const))('%s concurrency article', (_slug, pattern) => {
+  it('has the length of a pattern article, in both languages', () => {
+    const en = proseWords(pattern, 'en')
+    const vi = proseWords(pattern, 'vi')
+    expect(en, 'English words').toBeGreaterThanOrEqual(550)
+    expect(en, 'English words').toBeLessThanOrEqual(950)
+    expect(vi / en, 'Vietnamese/English word ratio').toBeGreaterThanOrEqual(0.9)
+    expect(vi / en, 'Vietnamese/English word ratio').toBeLessThanOrEqual(1.8)
+  })
+
+  it('translates every field into Vietnamese', () => {
+    const untranslated = proseOf(pattern)
+      .filter(([label, text]) => label.endsWith('(vi)') && wordCount(text) >= 4 && !VIETNAMESE_LETTER.test(text))
+      .map(([label]) => label)
+    expect(untranslated).toEqual([])
   })
 })

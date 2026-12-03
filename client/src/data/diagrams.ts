@@ -582,4 +582,23 @@ export const patternDiagrams: Record<string, Diagram> = {
     ],
   },
 
+  // ── Concurrency ──────────────────────────────────────────────
+
+  'producer-consumer': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'producer', label: 'TeaPicker', kind: 'class', x: 0, y: 2,
+        methods: ['+ name: string', '+ run()'], role: 'Producer' },
+      { id: 'buffer', label: 'TeaBasket', kind: 'class', x: 2, y: 2,
+        methods: ['- items: Bundle[]', '+ capacity: number', '+ put(bundle)', '+ take(): Bundle'], role: 'BoundedBuffer' },
+      { id: 'consumer', label: 'TeaRoaster', kind: 'class', x: 4, y: 2,
+        methods: ['+ roasted: string[]', '+ run()'], role: 'Consumer' },
+    ],
+    edges: [
+      { from: 'client', to: 'producer', kind: 'depends', label: 'starts' },
+      { from: 'client', to: 'consumer', kind: 'depends', label: 'starts' },
+      { from: 'producer', to: 'buffer', kind: 'associates', label: 'put' },
+      { from: 'consumer', to: 'buffer', kind: 'associates', label: 'take' },
+    ],
+  },
 }

@@ -1,10 +1,11 @@
 import { allPatterns, getPattern } from '../data'
-import { GROUP_ORDER, getTopic, systemDesignTopics } from '../data/systemDesign'
+import { COLLECTIONS, isCollectionId, isGroupOf, type TopicCollection } from '../data/collections'
 import en from '../locales/en/translation.json'
 import vi from '../locales/vi/translation.json'
+import { PATTERN_PLATE_SLUGS } from '../scenes/patternPlateSlugs'
+import type { Topic } from '../types/collection'
 import type { Category, Pattern } from '../types/pattern'
-import type { SystemDesignGroup, SystemDesignTopic } from '../types/systemDesign'
-import { CATEGORY_ORDER, isCategory, isSystemDesignGroup } from '../utils/presentation'
+import { CATEGORY_ORDER, isCategory } from '../utils/presentation'
 import { summarizeProse } from '../utils/prose'
 import { categoryPath, groupPath, patternPath, topicPath, trackPath, TRACK_ORDER, type Track } from '../utils/routes'
 import { LANGS, localizedPath, type Lang } from './lang'
@@ -40,7 +41,10 @@ export interface PageMeta {
   ogImage: string
   ogImageAlt: string
   jsonLd: object[]
+  /** Not-found pages, and topics whose article is still being written. */
   noindex: boolean
+  /** The path matches no page at all. */
+  notFound: boolean
 }
 
 type PageKind =
@@ -48,8 +52,8 @@ type PageKind =
   | { kind: 'track'; track: Track }
   | { kind: 'category'; category: Category }
   | { kind: 'pattern'; pattern: Pattern }
-  | { kind: 'group'; group: SystemDesignGroup }
-  | { kind: 'topic'; topic: SystemDesignTopic }
+  | { kind: 'group'; collection: TopicCollection; group: string }
+  | { kind: 'topic'; collection: TopicCollection; topic: Topic }
   | { kind: 'not-found' }
 
 /** What a router path shows, using the same rules as `AppRoutes` and the pages' own not-found checks. */
@@ -64,39 +68,63 @@ function classify(path: string): PageKind {
     const pattern = getPattern(slug)
     return pattern && pattern.category === section ? { kind: 'pattern', pattern } : { kind: 'not-found' }
   }
-  if (track === 'system-design') {
+  if (isCollectionId(track)) {
+    const collection = COLLECTIONS[track]
     if (!section) return { kind: 'track', track }
-    if (!isSystemDesignGroup(section)) return { kind: 'not-found' }
-    if (!slug) return { kind: 'group', group: section }
-    const topic = getTopic(slug)
-    return topic && topic.group === section ? { kind: 'topic', topic } : { kind: 'not-found' }
+    if (!isGroupOf(collection, section)) return { kind: 'not-found' }
+    if (!slug) return { kind: 'group', collection, group: section }
+    const topic = collection.get(slug)
+    return topic && topic.group === section ? { kind: 'topic', collection, topic } : { kind: 'not-found' }
   }
   return { kind: 'not-found' }
 }
 
-/** Every indexable router path, in reading order. */
+const topicCollections = TRACK_ORDER.filter(isCollectionId).map(id => COLLECTIONS[id])
+
+/** Every page the site serves, in reading order: what gets prerendered. */
 export function allPaths(): string[] {
   return [
     '/',
     ...TRACK_ORDER.map(trackPath),
     ...CATEGORY_ORDER.map(categoryPath),
     ...allPatterns.map(patternPath),
-    ...GROUP_ORDER.map(groupPath),
-    ...systemDesignTopics.map(topicPath),
+    ...topicCollections.flatMap(collection => [
+      ...collection.groups.map(group => groupPath(collection.id, group)),
+      ...collection.topics.map(topicPath),
+    ]),
   ]
 }
 
-/** Every indexable full URL path, in both languages. */
+/** Every full URL path the site serves, in both languages. */
 export const allLocalizedPaths = (): string[] => LANGS.flatMap(lang => allPaths().map(path => localizedPath(path, lang)))
+
+/** The pages search engines should index: everything but topics whose article is still being written. */
+export const indexablePaths = (): string[] => allPaths().filter(path => !pageMeta(path, 'vi').noindex)
 
 export const absoluteUrl = (fullPath: string) => `${SITE_URL}${fullPath === '/' ? '/' : fullPath}`
 
-/** Same-page link-preview image, or the site card for listing pages. */
+/** The card for a whole collection, used by its listing pages and by pages that have no plate yet. */
+export const collectionCardPath = (track: Track, lang: Lang) => `/og/${lang}/collections/${track}.jpg`
+
+/** The page's own plate as its link-preview image, else its collection's card; the site card for the rest. */
 export function ogImagePath(path: string, lang: Lang): string {
   const page = classify(path)
-  if (page.kind === 'pattern') return `/og/${lang}/patterns/${page.pattern.slug}.jpg`
-  if (page.kind === 'topic') return `/og/${lang}/topics/${page.topic.slug}.jpg`
-  return `/og/${lang}/site.jpg`
+  switch (page.kind) {
+    case 'pattern':
+      return PATTERN_PLATE_SLUGS.has(page.pattern.slug) ? `/og/${lang}/patterns/${page.pattern.slug}.jpg` : collectionCardPath('design-patterns', lang)
+    case 'topic':
+      return page.collection.plates.has(page.topic.slug)
+        ? `/og/${lang}/${page.collection.ogFolder}/${page.topic.slug}.jpg`
+        : collectionCardPath(page.collection.id, lang)
+    case 'track':
+      return collectionCardPath(page.track, lang)
+    case 'category':
+      return collectionCardPath('design-patterns', lang)
+    case 'group':
+      return collectionCardPath(page.collection.id, lang)
+    default:
+      return `/og/${lang}/site.jpg`
+  }
 }
 
 const stripTags = (text: string) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
@@ -137,6 +165,12 @@ const searchName = (name: { en: string; vi: string }, lang: Lang) => {
   return aside ? `${name[lang]} (${aside})` : name[lang]
 }
 
+type Locale = (typeof LOCALES)[Lang]
+
+/** A group's name and description, from the locale namespace of its collection. */
+const groupText = (t: Locale, collection: TopicCollection, group: string): { name: string; desc: string } =>
+  (t[collection.ns].groups as Record<string, { name: string; desc: string }>)[group]
+
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values[key] ?? ''))
 
@@ -154,7 +188,12 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
   switch (page.kind) {
     case 'home':
       cores = [t.seo.home_title]
-      description = fill(t.seo.home_description, { patterns: allPatterns.length, topics: systemDesignTopics.length })
+      description = fill(t.seo.home_description, {
+        principles: COLLECTIONS['design-principles'].topics.length,
+        patterns: allPatterns.length,
+        architecture: COLLECTIONS['software-architecture'].topics.length,
+        topics: COLLECTIONS['system-design'].topics.length,
+      })
       break
     case 'track':
       cores = [t.seo.track_title[page.track]]
@@ -181,33 +220,39 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
         { name: heading, path: patternPath(page.pattern) },
       ]
       break
-    case 'group':
-      cores = [fill(t.seo.group_title, { name: t.system_design.groups[page.group].name })]
-      description = t.system_design.groups[page.group].desc
+    case 'group': {
+      const id = page.collection.id
+      const group = groupText(t, page.collection, page.group)
+      cores = [fill(t.seo.group_title[id], { name: group.name })]
+      description = group.desc
       crumbs = [
         home,
-        { name: t.tracks['system-design'].name, path: trackPath('system-design') },
-        { name: t.system_design.groups[page.group].name, path: groupPath(page.group) },
+        { name: t.tracks[id].name, path: trackPath(id) },
+        { name: group.name, path: groupPath(id, page.group) },
       ]
       break
-    case 'topic':
+    }
+    case 'topic': {
+      const id = page.collection.id
       heading = page.topic.name[lang]
-      cores = namedTitles(t.seo.topic_title, page.topic.name, lang)
+      cores = namedTitles(t.seo.topic_title[id], page.topic.name, lang)
       description = page.topic.summary[lang]
       crumbs = [
         home,
-        { name: t.tracks['system-design'].name, path: trackPath('system-design') },
-        { name: t.system_design.groups[page.topic.group].name, path: groupPath(page.topic.group) },
+        { name: t.tracks[id].name, path: trackPath(id) },
+        { name: groupText(t, page.collection, page.topic.group).name, path: groupPath(id, page.topic.group) },
         { name: heading, path: topicPath(page.topic) },
       ]
       break
+    }
     case 'not-found':
       cores = [t.not_found.title]
       description = t.not_found.body
       break
   }
 
-  const noindex = page.kind === 'not-found'
+  const notFound = page.kind === 'not-found'
+  const noindex = notFound || (page.kind === 'topic' && page.topic.status === 'planned')
   const title = page.kind === 'home' ? cores[0] : fitTitle(cores, site)
   const canonical = absoluteUrl(localizedPath(path, lang))
   const ogImage = absoluteUrl(ogImagePath(path, lang))
@@ -215,8 +260,8 @@ export function pageMeta(path: string, lang: Lang): PageMeta {
     ...LANGS.map(hreflang => ({ hreflang, href: absoluteUrl(localizedPath(path, hreflang)) })),
     { hreflang: 'x-default' as const, href: absoluteUrl(path) },
   ]
-  const isArticle = page.kind === 'pattern' || page.kind === 'topic'
-  const meta = { path, lang, title, description: clampText(description), canonical, alternates, ogImage, noindex }
+  const isArticle = page.kind === 'pattern' || (page.kind === 'topic' && !noindex)
+  const meta = { path, lang, title, description: clampText(description), canonical, alternates, ogImage, noindex, notFound }
 
   const jsonLd: object[] = []
   if (page.kind === 'home') {

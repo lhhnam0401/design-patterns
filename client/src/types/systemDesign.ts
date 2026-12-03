@@ -1,31 +1,28 @@
+import type { CrossRef, Topic } from './collection'
 import type { CodeExample, LocalizedProse, LocalizedText } from './pattern'
+
+export type { TopicStatus } from './collection'
 
 export type SystemDesignGroup =
   | 'foundations'
   | 'networking'
   | 'data'
+  | 'structures'
   | 'messaging'
   | 'architecture'
+  | 'microservice-patterns'
   | 'case-studies'
 
-/** `planned` topics have an outline and a chosen Vietnamese example; `published` ones have a full article. */
-export type TopicStatus = 'planned' | 'published'
-
-export interface SystemDesignTopic {
-  slug: string
-  group: SystemDesignGroup
-  name: LocalizedText
-  /** One sentence on what the topic covers. */
-  summary: LocalizedText
-  /** The Vietnamese example the article is built around. */
-  metaphor: LocalizedText
-  status: TopicStatus
+export interface SystemDesignTopic extends Topic<SystemDesignGroup> {
+  collection: 'system-design'
 }
 
 // ── Articles ──────────────────────────────────────────────────
 
 export const ARCH_NODE_KINDS = [
   'client', 'cdn', 'gateway', 'balancer', 'service', 'cache', 'database', 'queue', 'storage', 'external',
+  // Inside one application, for Software Architecture: UI or application parts, the domain model, and its ports and adapters.
+  'component', 'domain', 'port', 'adapter',
 ] as const
 export type ArchNodeKind = (typeof ARCH_NODE_KINDS)[number]
 
@@ -82,6 +79,8 @@ interface ArticleBase {
   tradeoffs: ComparisonTable[]
   /** Slugs of other topics worth reading next. */
   related: string[]
+  /** Pages in other collections worth reading next. */
+  cross?: CrossRef[]
   code_examples?: CodeExample[]
 }
 
