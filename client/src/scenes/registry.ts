@@ -15,6 +15,7 @@ import iterator from './iterator'
 import mediator from './mediator'
 import memento from './memento'
 import observer from './observer'
+import producerConsumer from './producer-consumer'
 import prototype from './prototype'
 import proxy from './proxy'
 import singleton from './singleton'
@@ -47,6 +48,8 @@ const definitions: SceneDefinition[] = [
   strategy,
   templateMethod,
   visitor,
+  // Concurrency
+  producerConsumer,
 ]
 
 export const scenes: Record<string, SceneDefinition> = Object.fromEntries(definitions.map(d => [d.slug, d]))

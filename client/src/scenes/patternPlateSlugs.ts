@@ -8,4 +8,5 @@ export const PATTERN_PLATE_SLUGS: ReadonlySet<string> = new Set([
   'adapter', 'bridge', 'composite', 'decorator', 'facade', 'flyweight', 'proxy',
   'chain-of-responsibility', 'command', 'interpreter', 'iterator', 'mediator', 'memento', 'observer', 'state',
   'strategy', 'template-method', 'visitor',
+  'producer-consumer',
 ])

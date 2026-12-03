@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../data'
@@ -192,10 +192,15 @@ describe('scene registry', () => {
 describe('Đông Hồ pigments', () => {
   const scenesDir = new URL('../scenes/', import.meta.url)
   const printDir = new URL('../scenes/print/', import.meta.url)
+  const PARTS_DIRS = ['parts-concurrency', 'design-principles/parts', 'software-architecture/parts', 'system-design/parts']
   const sources = [
     ...plates.map(p => new URL(`${p.slug}.tsx`, scenesDir)),
     ...readdirSync(printDir).filter(f => f !== 'pigments.ts').map(f => new URL(f, printDir)),
     new URL('ScenePlate.tsx', scenesDir),
+    // Drawings shared by several plates of one area live in its parts folder.
+    ...PARTS_DIRS.map(dir => new URL(`${dir}/`, scenesDir))
+      .filter(dir => existsSync(dir))
+      .flatMap(dir => readdirSync(dir).filter(f => f.endsWith('.tsx') || f.endsWith('.ts')).map(f => new URL(f, dir))),
   ]
 
   it.each(sources.map(u => [u.pathname.split('/').slice(-2).join('/'), u] as const))('%s takes every colour from pigments.ts', (_name, url) => {

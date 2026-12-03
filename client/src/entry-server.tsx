@@ -84,9 +84,6 @@ function card(lang: Lang, node: ReactNode) {
   return renderToStaticMarkup(<I18nextProvider i18n={createI18n(lang)}>{node}</I18nextProvider>)
 }
 
-/** The plate each collection's card shows: the featured pattern, and a well-known topic. */
-const FEATURED_TOPIC = 'caching'
-
 /**
  * Every link-preview card, in each language: one per pattern and topic plate, one per collection
  * (for its listing pages and for pages without a plate yet), and the site card.
@@ -117,7 +114,7 @@ export function ogCards(): OgCardJob[] {
         html: async () => {
           if (track === 'design-patterns') return card(lang, <OgCard eyebrow={eyebrow} title={title} site={site}>{featuredPlate()}</OgCard>)
           const collection = COLLECTIONS[track]
-          const plated = collection.plates.has(FEATURED_TOPIC) ? collection.get(FEATURED_TOPIC) : undefined
+          const plated = collection.plates.has(collection.featured) ? collection.get(collection.featured) : undefined
           if (plated) {
             const [definition, article] = await Promise.all([collection.plates.load(plated.slug), collection.articles.load(plated.slug)])
             return card(lang, (

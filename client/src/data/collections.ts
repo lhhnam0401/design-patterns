@@ -32,6 +32,8 @@ export interface TopicCollection {
   plates: LazyModules<PlateDefinition>
   /** Folder under `public/og/<lang>/` for the cards of topics that have a plate. */
   ogFolder: string
+  /** The topic whose plate represents the collection on its preview card, once it is drawn. */
+  featured: string
   /** The four figures on the collection page, as `[locale key under <ns>.stats, value]`. */
   stats: () => [string, number][]
   /** Values for the `<ns>.intro` text. */
@@ -60,6 +62,7 @@ const systemDesign: TopicCollection = {
   articles: systemDesignArticles,
   plates: systemDesignPlates,
   ogFolder: 'topics',
+  featured: 'caching',
   stats: () => [
     ['topics', systemDesignTopics.length],
     ['concepts', conceptTopics.length],
@@ -85,6 +88,7 @@ const principles: TopicCollection = {
   articles: principleArticles,
   plates: principlePlates,
   ogFolder: 'principles',
+  featured: 'single-responsibility',
   stats: () => [
     ['topics', principleTopics.length],
     ['groups', PRINCIPLE_GROUPS.length],
@@ -105,6 +109,7 @@ const architecture: TopicCollection = {
   articles: architectureArticles,
   plates: architecturePlates,
   ogFolder: 'architecture',
+  featured: 'hexagonal',
   stats: () => [
     ['topics', architectureTopics.length],
     ['styles', architectureByGroup.styles.length],
