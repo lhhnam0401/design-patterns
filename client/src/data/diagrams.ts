@@ -601,4 +601,154 @@ export const patternDiagrams: Record<string, Diagram> = {
       { from: 'consumer', to: 'buffer', kind: 'associates', label: 'take' },
     ],
   },
+
+  'mutex-monitor': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'villager', label: 'Villager', kind: 'class', x: 0, y: 2,
+        methods: ['+ name: string', '+ run()'], role: 'Thread' },
+      { id: 'bridge', label: 'MonkeyBridge', kind: 'class', x: 2, y: 2,
+        methods: ['- crossings: number', '+ peak: number', '+ cross()', '+ totalCrossings(): number'], role: 'Monitor' },
+      { id: 'mutex', label: 'Mutex', kind: 'class', x: 4, y: 2,
+        methods: ['+ acquire()', '+ release()'], role: 'Mutex' },
+    ],
+    edges: [
+      { from: 'client', to: 'villager', kind: 'depends', label: 'starts' },
+      { from: 'villager', to: 'bridge', kind: 'associates', label: 'cross' },
+      { from: 'bridge', to: 'mutex', kind: 'composes', label: 'guards' },
+    ],
+  },
+
+  semaphore: {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'rider', label: 'Rider', kind: 'class', x: 0, y: 2,
+        methods: ['+ name: string', '+ run()'], role: 'Thread' },
+      { id: 'lot', label: 'ParkingLot', kind: 'class', x: 2, y: 2,
+        methods: ['+ spaces: number', '+ peak: number', '+ park()'], role: 'Limited resource' },
+      { id: 'semaphore', label: 'Semaphore', kind: 'class', x: 4, y: 2,
+        methods: ['- permits: number', '+ acquire()', '+ release()'], role: 'Semaphore' },
+    ],
+    edges: [
+      { from: 'client', to: 'rider', kind: 'depends', label: 'starts' },
+      { from: 'rider', to: 'lot', kind: 'associates', label: 'park' },
+      { from: 'lot', to: 'semaphore', kind: 'composes', label: 'tickets' },
+    ],
+  },
+
+  'read-write-lock': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'reader', label: 'Reader', kind: 'class', x: 0, y: 2,
+        methods: ['+ visits: number', '+ run()'], role: 'Reader' },
+      { id: 'scribe', label: 'Scribe', kind: 'class', x: 0, y: 4,
+        methods: ['+ names: string[]', '+ run()'], role: 'Writer' },
+      { id: 'register', label: 'VillageRegister', kind: 'class', x: 2, y: 3,
+        methods: ['- names: string[]', '+ read(): number', '+ record(name)'], role: 'Shared data' },
+      { id: 'lock', label: 'ReadWriteLock', kind: 'class', x: 4, y: 3,
+        methods: ['- readers: number', '- writing: boolean', '+ acquireRead()', '+ releaseRead()', '+ acquireWrite()', '+ releaseWrite()'], role: 'ReadWriteLock' },
+    ],
+    edges: [
+      { from: 'client', to: 'reader', kind: 'depends', label: 'starts' },
+      { from: 'reader', to: 'register', kind: 'associates', label: 'read' },
+      { from: 'scribe', to: 'register', kind: 'associates', label: 'record' },
+      { from: 'register', to: 'lock', kind: 'composes', label: 'guards' },
+    ],
+  },
+
+  'thread-pool': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'pool', label: 'ThreadPool', kind: 'class', x: 2, y: 0,
+        methods: ['+ size: number', '- tasks: queue', '- workers', '+ submit(task)', '+ shutdown()'], role: 'ThreadPool' },
+      { id: 'task', label: 'FieldTask', kind: 'class', x: 2, y: 2,
+        methods: ['- owner: string', '- area: number', '+ run()'], role: 'Task' },
+    ],
+    edges: [
+      { from: 'client', to: 'pool', kind: 'depends', label: 'submit' },
+      { from: 'client', to: 'task', kind: 'depends', label: 'creates' },
+      { from: 'pool', to: 'task', kind: 'aggregates', label: 'queues, runs' },
+    ],
+  },
+
+  'future-promise': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'shop', label: 'TailorShop', kind: 'class', x: 2, y: 0,
+        methods: ['+ tickets: number', '+ order(customer, fabric): Future'], role: 'Async service' },
+      { id: 'future', label: 'Future', kind: 'class', x: 2, y: 2,
+        methods: ['+ complete(value)', '+ fail(error)', '+ isDone(): boolean', '+ result()'], role: 'Future' },
+    ],
+    edges: [
+      { from: 'client', to: 'shop', kind: 'depends', label: 'order' },
+      { from: 'shop', to: 'future', kind: 'depends', label: 'returns, completes' },
+      { from: 'client', to: 'future', kind: 'associates', label: 'result' },
+    ],
+  },
+
+  'event-loop-reactor': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'customer', label: 'Customer', kind: 'class', x: 0, y: 2,
+        methods: ['+ run()'], role: 'Event source' },
+      { id: 'reactor', label: 'Reactor', kind: 'class', x: 2, y: 2,
+        methods: ['- events: queue', '+ register(kind, handler)', '+ post(event)', '+ run()'], role: 'Reactor' },
+      { id: 'stall', label: 'TeaStall', kind: 'class', x: 4, y: 2,
+        methods: ['+ serveTea()', '+ serveCandy()', '+ takePayment(amount)'], role: 'Handlers' },
+    ],
+    edges: [
+      { from: 'client', to: 'reactor', kind: 'depends', label: 'runs' },
+      { from: 'customer', to: 'reactor', kind: 'associates', label: 'post' },
+      { from: 'stall', to: 'reactor', kind: 'associates', label: 'register' },
+    ],
+  },
+
+  actor: {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'actor', label: 'Actor', kind: 'abstract', x: 2, y: 0,
+        methods: ['- mailbox: queue', '+ start()', '+ send(message)', '+ stop()', '# receive(message)'], role: 'Actor' },
+      { id: 'household', label: 'Household', kind: 'class', x: 1, y: 2,
+        methods: ['- stored: number', '# receive(message)'], role: 'ConcreteActor' },
+      { id: 'granary', label: 'Granary', kind: 'class', x: 3, y: 2,
+        methods: ['- rice: number', '# receive(message)'], role: 'ConcreteActor' },
+    ],
+    edges: [
+      { from: 'household', to: 'actor', kind: 'inherits' },
+      { from: 'granary', to: 'actor', kind: 'inherits' },
+      { from: 'client', to: 'household', kind: 'depends', label: 'send harvest' },
+      { from: 'household', to: 'granary', kind: 'associates', label: 'send deposit' },
+    ],
+  },
+
+  barrier: {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'guest', label: 'Guest', kind: 'class', x: 0, y: 2,
+        methods: ['+ name: string', '+ run()'], role: 'Party' },
+      { id: 'feast', label: 'Feast', kind: 'class', x: 2, y: 2,
+        methods: ['+ sitDown(course)', '+ takeBite(course)'], role: 'Phased work' },
+      { id: 'barrier', label: 'Barrier', kind: 'class', x: 4, y: 2,
+        methods: ['+ parties: number', '- arrived: number', '+ wait()'], role: 'Barrier' },
+    ],
+    edges: [
+      { from: 'client', to: 'guest', kind: 'depends', label: 'starts' },
+      { from: 'guest', to: 'feast', kind: 'associates', label: 'sit down' },
+      { from: 'feast', to: 'barrier', kind: 'composes', label: 'wait' },
+    ],
+  },
+
+  'double-checked-locking': {
+    nodes: [
+      { id: 'client', label: 'Client', kind: 'class', x: 0, y: 0, role: 'Client' },
+      { id: 'keeper', label: 'TempleKeeper', kind: 'class', x: 2, y: 0,
+        methods: ['- gate: Gate | null', '- key: Lock', '+ openGate(): Gate'], role: 'Lazy holder' },
+      { id: 'gate', label: 'Gate', kind: 'class', x: 2, y: 2,
+        methods: ['+ openings: number'], role: 'Expensive object' },
+    ],
+    edges: [
+      { from: 'client', to: 'keeper', kind: 'depends', label: 'openGate' },
+      { from: 'keeper', to: 'gate', kind: 'composes', label: 'creates once' },
+    ],
+  },
 }
