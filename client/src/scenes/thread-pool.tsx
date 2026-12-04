@@ -84,7 +84,7 @@ const threadPool: SceneDefinition = {
         {/* The fields: three being planted, one still waiting */}
         <Part node="task">
           {FIELDS.map(f => (
-            <Paddy key={f.x} x={f.x} y={344} w={f.w} h={34} rows={f.rows} height={9} />
+            <Paddy key={f.x} x={f.x} y={346} w={f.w} h={32} rows={f.rows} height={15} />
           ))}
         </Part>
 

@@ -69,7 +69,7 @@ const mutexMonitor: SceneDefinition = {
           <Grass x0={690} x1={950} seed={8} count={7} />
           <Hut cx={850} y={380} w={120} h={66} pale />
           <Tree x={730} y={380} s={0.9} pale />
-          <Caption x={490} y={428}>{vi ? 'Con kênh' : 'The canal'}</Caption>
+          <Caption x={180} y={424}>{vi ? 'Con kênh' : 'The canal'}</Caption>
         </Backdrop>
 
         {/* The elder who sends everyone across */}

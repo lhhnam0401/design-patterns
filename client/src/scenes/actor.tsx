@@ -18,7 +18,7 @@ const actor: SceneDefinition = {
   setting: 'dawn',
   pins: [
     { nodeId: 'client', caption: { en: 'sends the harvests, then asks for the total', vi: 'gửi lúa thu hoạch, rồi hỏi tổng số' }, at: [60, 330] },
-    { nodeId: 'actor', methods: ['start', 'send', 'stop'], caption: { en: 'a mailbox and its own pair of hands', vi: 'một hòm thư và đôi tay riêng' }, at: [400, 44] },
+    { nodeId: 'actor', methods: ['start', 'send', 'stop'], caption: { en: 'a mailbox and its own pair of hands', vi: 'một hòm thư và đôi tay riêng' }, at: [370, 44], side: 'left' },
     { nodeId: 'household', methods: ['receive'], caption: { en: 'keeps half, sends half on to the granary', vi: 'giữ một nửa, gửi nửa kia tới kho' }, at: [300, 222] },
     { nodeId: 'granary', methods: ['receive'], caption: { en: 'records each deposit slip in turn', vi: 'ghi sổ lần lượt từng phiếu gửi thóc' }, at: [GRANARY, 190], side: 'left' },
   ],

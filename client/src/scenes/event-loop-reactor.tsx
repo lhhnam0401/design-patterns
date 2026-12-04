@@ -62,7 +62,7 @@ const eventLoopReactor: SceneDefinition = {
       caption: { en: 'A customer stands up and takePayment() drops the money in the tin. Only she touches it, so it needs no lock.', vi: 'Một khách đứng dậy và takePayment() bỏ tiền vào hộp. Chỉ mình bà chạm vào hộp, nên không cần khóa.' },
     },
   ],
-  focus: [180, 140, 600, 260],
+  focus: [300, 140, 600, 260],
   untagged: [],
   Art: function EventLoopReactorArt({ lang }: SceneArtProps) {
     const vi = lang === 'vi'

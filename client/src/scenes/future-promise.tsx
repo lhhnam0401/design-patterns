@@ -61,7 +61,7 @@ const futurePromise: SceneDefinition = {
       caption: { en: 'Mai orders silk after the last bolt is gone: the shop calls fail(), and her result() brings the error, not a dress.', vi: 'Mai đặt áo lụa khi xấp cuối đã hết: tiệm gọi fail(), và result() của cô trả về lỗi chứ không phải chiếc áo.' },
     },
   ],
-  focus: [150, 140, 600, 250],
+  focus: [260, 140, 600, 250],
   untagged: [],
   Art: function FuturePromiseArt({ lang }: SceneArtProps) {
     const vi = lang === 'vi'

@@ -66,7 +66,7 @@ const readWriteLock: SceneDefinition = {
       caption: { en: 'Name and count both written, releaseWrite() hangs the brush up and the readers lean in again.', vi: 'Tên và số đếm đã ghi xong, releaseWrite() treo bút lại và mọi người lại cúi vào đọc.' },
     },
   ],
-  focus: [200, 150, 600, 260],
+  focus: [260, 150, 600, 260],
   untagged: [],
   Art: function ReadWriteLockArt({ lang }: SceneArtProps) {
     const vi = lang === 'vi'
