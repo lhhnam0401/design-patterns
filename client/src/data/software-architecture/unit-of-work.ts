@@ -62,10 +62,10 @@ const article: ArchitectureArticle = {
 
   structure_notes: prose(
     [
-      'The client never calls the database. It asks the unit of work for objects, changes them and registers them, and the unit of work alone talks to storage, exactly once per operation, through execute. The open diamonds show that the unit of work tracks entities without owning them: once committed or discarded, it lets them go.',
+      'The client never calls the database. It asks the unit of work for objects, changes them and registers them, and the unit of work alone talks to storage, exactly once per operation, through execute. The open diamonds show that the unit of work tracks entities without owning them: once committed or discarded, it lets them go. In the code, UnitOfWork tracks a StockItem and a new Sale, and only it calls the Database.',
     ],
     [
-      'Client không bao giờ gọi cơ sở dữ liệu. Nó xin đối tượng từ unit of work, thay đổi chúng rồi ghi nhận lại, và chỉ riêng unit of work làm việc với kho lưu trữ, đúng một lần cho mỗi thao tác, qua execute. Hình thoi rỗng cho thấy unit of work theo dõi entity mà không sở hữu chúng: một khi đã commit hoặc bỏ đi, nó buông chúng ra.',
+      'Client không bao giờ gọi cơ sở dữ liệu. Nó xin đối tượng từ unit of work, thay đổi chúng rồi ghi nhận lại, và chỉ riêng unit of work làm việc với kho lưu trữ, đúng một lần cho mỗi thao tác, qua execute. Hình thoi rỗng cho thấy unit of work theo dõi entity mà không sở hữu chúng: một khi đã commit hoặc bỏ đi, nó buông chúng ra. Trong đoạn mã, UnitOfWork theo dõi một StockItem và một Sale mới, và chỉ nó gọi tới Database.',
     ],
   ),
 

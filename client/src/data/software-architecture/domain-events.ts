@@ -64,10 +64,10 @@ const article: ArchitectureArticle = {
 
   structure_notes: prose(
     [
-      'Household has no arrow to the dispatcher: an entity records facts but never delivers them, which keeps it free of infrastructure. The client, usually an application service, pulls the events and hands them to the dispatcher after saving. WeddingDateService depends on households but holds none; it is pure decision logic.',
+      'Household has no arrow to the dispatcher: an entity records facts but never delivers them, which keeps it free of infrastructure. The client, usually an application service, pulls the events and hands them to the EventDispatcher after saving. WeddingDateService depends on households but holds none; it is pure decision logic.',
     ],
     [
-      'Household không có mũi tên nào tới dispatcher: entity ghi lại sự việc nhưng không bao giờ tự đi phân phát, nhờ vậy nó không dính tới hạ tầng. Client, thường là một application service, lấy các sự kiện ra và trao cho dispatcher sau khi đã lưu. WeddingDateService phụ thuộc vào các hộ gia đình nhưng không giữ hộ nào; nó thuần túy là logic ra quyết định.',
+      'Household không có mũi tên nào tới dispatcher: entity ghi lại sự việc nhưng không bao giờ tự đi phân phát, nhờ vậy nó không dính tới hạ tầng. Client, thường là một application service, lấy các sự kiện ra và trao cho EventDispatcher sau khi đã lưu. WeddingDateService phụ thuộc vào các hộ gia đình nhưng không giữ hộ nào; nó thuần túy là logic ra quyết định.',
     ],
   ),
 
