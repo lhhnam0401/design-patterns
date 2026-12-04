@@ -175,9 +175,8 @@ describe('scene registry', () => {
     expect(Object.keys(scenes).filter(s => !slugs.has(s))).toEqual([])
   })
 
-  it('has a plate for every Gang of Four pattern; newer categories get theirs in a later pass', () => {
-    const gof = allPatterns.filter(p => p.category !== 'concurrency')
-    expect(gof.filter(p => !scenes[p.slug]).map(p => p.slug)).toEqual([])
+  it('has a plate for every pattern', () => {
+    expect(allPatterns.filter(p => !scenes[p.slug]).map(p => p.slug)).toEqual([])
   })
 
   it('lists exactly the registered plates in PATTERN_PLATE_SLUGS, which page metadata reads', () => {

@@ -56,6 +56,15 @@ describe('topic plate registry', () => {
     expect(plates.map(([slug]) => slug).filter(slug => !published.has(slug))).toEqual([])
   })
 
+  it('has a plate for every published topic in every collection', () => {
+    for (const id of ['system-design', 'design-principles', 'software-architecture'] as const) {
+      const collection = COLLECTIONS[id]
+      const drawn = new Set(collection.plates.slugs())
+      const missing = collection.topics.filter(t => t.status === 'published' && !drawn.has(t.slug)).map(t => t.slug)
+      expect(missing, id).toEqual([])
+    }
+  })
+
   it('draws plates for the other collections only for their published topics', () => {
     for (const id of ['design-principles', 'software-architecture'] as const) {
       const collection = COLLECTIONS[id]

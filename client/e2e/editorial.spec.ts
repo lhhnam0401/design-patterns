@@ -30,6 +30,10 @@ const platesByCategory: Record<string, string[]> = {
     'chain-of-responsibility', 'command', 'interpreter', 'iterator', 'mediator', 'memento',
     'observer', 'state', 'strategy', 'template-method', 'visitor',
   ],
+  concurrency: [
+    'producer-consumer', 'mutex-monitor', 'semaphore', 'read-write-lock', 'thread-pool',
+    'future-promise', 'event-loop-reactor', 'actor', 'barrier', 'double-checked-locking',
+  ],
 }
 const plateSlugs = Object.values(platesByCategory).flat()
 

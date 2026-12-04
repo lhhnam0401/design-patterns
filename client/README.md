@@ -9,7 +9,9 @@ A bilingual archive of software design in four collections, read in order:
 | 03 | Software Architecture | 21 (styles, DDD, data access) | `src/data/software-architecture/` |
 | 04 | System Design | 63 (45 building blocks + 18 case studies) | `src/data/system-design/` |
 
-Every page is built around a Vietnamese example and has a diagram; most have runnable Python and TypeScript code. The 23 GoF patterns and the first 42 System Design topics also have an illustrated Đông Hồ plate; the newer pages show their example in words until their plate is drawn. Built with React 19, Vite and TypeScript.
+Every page is built around a Vietnamese example, has a diagram and an illustrated Đông Hồ plate (pins, arrows and a step-by-step walkthrough); most have runnable Python and TypeScript code. Built with React 19, Vite and TypeScript.
+
+Plates live in `src/scenes/`: pattern plates at `src/scenes/<slug>.tsx` (listed in `registry.ts` and `patternPlateSlugs.ts`), topic plates in `src/scenes/{design-principles,software-architecture,system-design}/`. Their rules are in `src/test/scenePlates.test.tsx` and `src/test/topicPlateRules.tsx`; a test fails if a published page has no plate.
 
 Principles, Architecture and System Design share one set of pages (`src/pages/Collection*.tsx`, configured in `src/data/collections.ts`). A topic is published as soon as its article file exists; until then it shows a short placeholder and is kept out of search (`noindex`, not in the sitemap). Content rules (length, translation, links, code) live in `src/test/topicContentRules.ts`.
 

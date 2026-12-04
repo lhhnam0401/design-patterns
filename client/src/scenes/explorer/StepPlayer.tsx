@@ -83,7 +83,7 @@ export default function StepPlayer({ definition, nodes, vocabulary, lang, step, 
             <p className="text-sm font-semibold tabular-nums text-accent">{t('pattern.scene.step_of', { n: step + 1, total })}</p>
             <p className="mt-2 flex flex-wrap gap-1.5">
               {stepChips(definition, step, nodes).map(chip => (
-                <code key={chip} className="rounded-sm border border-line bg-bg px-1.5 py-0.5 font-mono text-[13px] text-ink">{chip}</code>
+                <code key={chip} className="max-w-full rounded-sm border border-line bg-bg px-1.5 py-0.5 font-mono text-[13px] text-ink [overflow-wrap:anywhere]">{chip}</code>
               ))}
             </p>
             <p lang={lang} className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink">{current.caption[lang]}</p>
