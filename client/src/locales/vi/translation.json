@@ -2,7 +2,7 @@
   "site": {
     "title": "Thiết kế phần mềm",
     "subtitle": "Nguyên lý, mẫu thiết kế, kiến trúc và thiết kế hệ thống qua những ví dụ gần gũi với Việt Nam",
-    "description": "Khám phá các nguyên lý thiết kế, mẫu thiết kế Gang of Four và mẫu xử lý đồng thời, kiến trúc phần mềm và thiết kế hệ thống qua mã nguồn có chú giải, sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
+    "description": "Khám phá các nguyên lý thiết kế, 23 mẫu thiết kế kinh điển (Gang of Four) và mẫu xử lý đồng thời, kiến trúc phần mềm và thiết kế hệ thống qua mã nguồn có chú giải, sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
     "brand_top": "Kho tư liệu",
     "brand_bottom": "minh họa"
   },
@@ -11,7 +11,7 @@
     "home_description": "{{principles}} nguyên lý thiết kế, {{patterns}} mẫu thiết kế, {{architecture}} chủ đề kiến trúc và {{topics}} chủ đề thiết kế hệ thống, mỗi bài có sơ đồ và một ví dụ Việt Nam.",
     "track_title": {
       "design-principles": "Nguyên lý thiết kế: SOLID, DRY và thiết kế đối tượng",
-      "design-patterns": "Mẫu thiết kế: Gang of Four và xử lý đồng thời",
+      "design-patterns": "Mẫu thiết kế: 23 mẫu kinh điển và xử lý đồng thời",
       "software-architecture": "Kiến trúc phần mềm: phong cách, DDD và truy cập dữ liệu",
       "system-design": "Thiết kế hệ thống: khái niệm và bài toán thực tế"
     },
@@ -51,7 +51,7 @@
     "design-patterns": {
       "name": "Mẫu thiết kế",
       "short": "Mẫu thiết kế",
-      "desc": "23 mẫu thiết kế Gang of Four để tổ chức lớp và đối tượng, cùng các mẫu cho công việc chạy đồng thời, mỗi mẫu có mã nguồn, sơ đồ UML và một ví dụ Việt Nam."
+      "desc": "23 mẫu kinh điển từ cuốn Design Patterns (1994) của bốn tác giả thường gọi là Gang of Four, dùng để tổ chức lớp và đối tượng, cùng các mẫu cho công việc chạy đồng thời, mỗi mẫu có mã nguồn, sơ đồ UML và một ví dụ Việt Nam."
     },
     "software-architecture": {
       "name": "Kiến trúc phần mềm",
@@ -155,7 +155,7 @@
     "plate_caption": "Đồ bên án thư; bốn bức tranh trên tường là bốn bộ sưu tập."
   },
   "patterns_home": {
-    "eyebrow": "Bộ sưu tập 02 · Gang of Four và xử lý đồng thời",
+    "eyebrow": "Bộ sưu tập 02 · 23 mẫu kinh điển và xử lý đồng thời",
     "intro": "Tìm hiểu {{count}} mẫu trong bộ sưu tập qua mã nguồn, sơ đồ cấu trúc và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
     "note": "Mỗi mẫu có mục đích, một ví dụ Việt Nam, sơ đồ UML và mã nguồn bằng nhiều ngôn ngữ.",
     "collections": "Khám phá các nhóm",
@@ -358,6 +358,6 @@
     "collections": "Bộ sưu tập",
     "note": "Tài liệu song ngữ kết nối nguyên lý, mẫu thiết kế, kiến trúc và thiết kế hệ thống với những ví dụ Việt Nam được trình bày trong phạm vi rõ ràng.",
     "tagline": "Ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam",
-    "credit": "Mẫu thiết kế của Gang of Four"
+    "credit": "23 mẫu kinh điển theo sách Design Patterns (1994) của nhóm Gang of Four"
   }
 }

@@ -2,7 +2,7 @@
   "site": {
     "title": "Software Design",
     "subtitle": "Design principles, patterns, architecture and system design, explained through Vietnamese examples",
-    "description": "Explore design principles, the Gang of Four and concurrency patterns, software architecture and system design through annotated code, diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
+    "description": "Explore design principles, the 23 classic (Gang of Four) and concurrency patterns, software architecture and system design through annotated code, diagrams, and examples based on Vietnamese crafts, food, music, history, and everyday life.",
     "brand_top": "Illustrated",
     "brand_bottom": "Archive"
   },
@@ -11,7 +11,7 @@
     "home_description": "{{principles}} design principles, {{patterns}} design patterns, {{architecture}} architecture topics and {{topics}} system design topics, each with diagrams and a Vietnamese example.",
     "track_title": {
       "design-principles": "Design Principles: SOLID, DRY and Object Design",
-      "design-patterns": "Design Patterns: Gang of Four and Concurrency",
+      "design-patterns": "Design Patterns: The 23 Classics and Concurrency",
       "software-architecture": "Software Architecture: Styles, DDD and Data Access",
       "system-design": "System Design: Concepts and Case Studies"
     },
@@ -51,7 +51,7 @@
     "design-patterns": {
       "name": "Design Patterns",
       "short": "Patterns",
-      "desc": "The 23 Gang of Four patterns for organising classes and objects, plus patterns for concurrent work, each with code, a UML diagram and a Vietnamese example."
+      "desc": "The 23 classic patterns from Design Patterns (1994), whose four authors are known as the Gang of Four, for organising classes and objects, plus patterns for concurrent work, each with code, a UML diagram and a Vietnamese example."
     },
     "software-architecture": {
       "name": "Software Architecture",
@@ -155,7 +155,7 @@
     "plate_caption": "Đồ at the desk; the four prints on the wall are the four collections."
   },
   "patterns_home": {
-    "eyebrow": "Collection 02 · Gang of Four and concurrency",
+    "eyebrow": "Collection 02 · The 23 classics and concurrency",
     "intro": "Study the {{count}} patterns in this collection through working code, structural diagrams, and examples from Vietnamese crafts, food, music, and everyday life.",
     "note": "Each pattern has an intent, a worked Vietnamese example, a UML diagram and code in several languages.",
     "collections": "Browse the groups",
@@ -358,6 +358,6 @@
     "collections": "Collections",
     "note": "A bilingual reference connecting design principles, patterns, architecture and system design with carefully scoped Vietnamese examples.",
     "tagline": "Examples from Vietnamese crafts, food, music, and everyday life",
-    "credit": "Design patterns by the Gang of Four"
+    "credit": "The 23 classic patterns follow Design Patterns (1994) by the Gang of Four"
   }
 }
