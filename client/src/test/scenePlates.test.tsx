@@ -191,7 +191,7 @@ describe('scene registry', () => {
 describe('Đông Hồ pigments', () => {
   const scenesDir = new URL('../scenes/', import.meta.url)
   const printDir = new URL('../scenes/print/', import.meta.url)
-  const PARTS_DIRS = ['parts-concurrency', 'design-principles/parts', 'software-architecture/parts', 'system-design/parts']
+  const PARTS_DIRS = ['site', 'parts-concurrency', 'design-principles/parts', 'software-architecture/parts', 'system-design/parts']
   const sources = [
     ...plates.map(p => new URL(`${p.slug}.tsx`, scenesDir)),
     ...readdirSync(printDir).filter(f => f !== 'pigments.ts').map(f => new URL(f, printDir)),

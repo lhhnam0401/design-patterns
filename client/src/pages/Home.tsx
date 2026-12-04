@@ -1,17 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { trackGroups } from '../components/trackGroups'
-import { allPatterns, patternsByCategory } from '../data'
+import { allPatterns } from '../data'
 import { COLLECTIONS } from '../data/collections'
 import { systemDesignTopics } from '../data/systemDesign'
-import PatternScene from '../scenes/PatternScene'
+import HomeScene from '../scenes/site/HomeScene'
 import type { Track } from '../types/collection'
-import { patternPath, trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
+import { trackFolio, trackPath, TRACK_ORDER } from '../utils/routes'
 
 export default function Home() {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language === 'vi' ? 'vi' : 'en'
-  const featurePattern = patternsByCategory.creational[1] ?? allPatterns[0]
+  const { t } = useTranslation()
 
   /** How many pages each collection holds, and how many of its articles are written so far. */
   const summary = (track: Track): { count: string; note?: string } => {
@@ -50,12 +48,9 @@ export default function Home() {
 
           <figure className="lg:col-span-5">
             <div className="@container overflow-hidden rounded-lg border border-line bg-scene-paper">
-              <PatternScene pattern={featurePattern} lang={lang} variant="feature" />
+              <HomeScene />
             </div>
-            <figcaption className="mt-3 flex items-start justify-between gap-4 text-xs text-ink-muted">
-              <span>{featurePattern.vietnamese_example.title[lang]}</span>
-              <Link to={patternPath(featurePattern)} className="text-link shrink-0">{featurePattern.name[lang]}</Link>
-            </figcaption>
+            <figcaption className="mt-3 text-xs text-ink-muted">{t('landing.plate_caption')}</figcaption>
           </figure>
         </div>
       </section>

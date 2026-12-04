@@ -150,7 +150,9 @@
     "collections": "Lộ trình học qua bốn bộ sưu tập",
     "start": "Bắt đầu từ {{folio}} · {{name}}",
     "open": "Mở bộ sưu tập",
-    "progress": "Đã viết {{published}}/{{count}} bài"
+    "progress": "Đã viết {{published}}/{{count}} bài",
+    "plate_title": "Đồ ngồi bên án thư gõ máy tính, dưới bốn bức tranh đánh số 01 đến 04",
+    "plate_caption": "Đồ bên án thư; bốn bức tranh trên tường là bốn bộ sưu tập."
   },
   "patterns_home": {
     "eyebrow": "Bộ sưu tập 02 · Gang of Four và xử lý đồng thời",
@@ -348,7 +350,8 @@
   "not_found": {
     "title": "Trang này không có trong kho tư liệu",
     "body": "Bộ sưu tập, mẫu thiết kế hoặc chủ đề có thể đã được chuyển đi, hoặc địa chỉ chưa đầy đủ.",
-    "back": "Quay về kho tư liệu"
+    "back": "Quay về kho tư liệu",
+    "plate_title": "Đồ cầm lồng đèn đứng trước một khung tranh còn trống, ghi số 404"
   },
   "footer": {
     "label": "Thông tin trang web",

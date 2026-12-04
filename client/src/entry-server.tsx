@@ -16,6 +16,7 @@ import { patternSubject } from './scenes/explorer/subject'
 import { PAPER } from './scenes/print/pigments'
 import { sceneFor } from './scenes/registry'
 import { PlatePrint } from './scenes/ScenePlate'
+import HomeScene from './scenes/site/HomeScene'
 import OgCard, { Seal, TitlePlate } from './seo/OgCard'
 import { basenameFor, LANGS, langFromPath, stripLang, type Lang } from './seo/lang'
 import { collectionCardPath, englishAside, ogImagePath, pageMeta, renderHeadTags } from './seo/pageMeta'
@@ -94,14 +95,14 @@ export function ogCards(): OgCardJob[] {
     const site = t('site.title')
     const jobs: OgCardJob[] = []
 
-    // The site card and the Design Patterns card show the plate the home page leads with (see pages/Home.tsx).
+    // The site card shows Đồ's desk, the home page's plate; the Design Patterns card leads with Abstract Factory.
     const featured = patternsByCategory.creational[1] ?? allPatterns[0]
     const featuredPlate = () => <PlatePrint definition={sceneFor(featured.slug)!} subject={patternSubject(featured.diagram)} lang={lang} />
     jobs.push({
       file: ogImagePath('/', lang),
       html: async () => card(lang, (
         <OgCard eyebrow={TRACK_ORDER.map(track => t(`tracks.${track}.short`)).join(' · ')} title={site} site={t('common.archive')}>
-          {featuredPlate()}
+          <HomeScene variant="detail" />
         </OgCard>
       )),
     })

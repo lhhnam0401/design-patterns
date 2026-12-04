@@ -150,7 +150,9 @@
     "collections": "A learning path in four collections",
     "start": "Start with {{folio}} · {{name}}",
     "open": "Open collection",
-    "progress": "{{published}} of {{count}} articles written"
+    "progress": "{{published}} of {{count}} articles written",
+    "plate_title": "Đồ at a low desk, typing on a laptop beneath four prints numbered 01 to 04",
+    "plate_caption": "Đồ at the desk; the four prints on the wall are the four collections."
   },
   "patterns_home": {
     "eyebrow": "Collection 02 · Gang of Four and concurrency",
@@ -348,7 +350,8 @@
   "not_found": {
     "title": "This page is not in the archive",
     "body": "The collection, pattern or topic may have moved, or the address may be incomplete.",
-    "back": "Return to the archive"
+    "back": "Return to the archive",
+    "plate_title": "Đồ holds up a lantern beside an empty print frame marked 404"
   },
   "footer": {
     "label": "Site information",
