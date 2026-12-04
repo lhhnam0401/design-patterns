@@ -64,10 +64,10 @@ const article: ArchitectureArticle = {
 
   structure_notes: prose(
     [
-      'The client touches only the left side of the diagram: the service and the two DTOs. Everything on the right, the registry and the Resident entity, is reached only through the service. That is the line where data changes form: plain fields on the left, objects with rules on the right.',
+      'The client touches only the left side of the diagram: the service and the two DTOs. Everything on the right, the registry and the Resident entity, is reached only through the service. That is the line where data changes form: plain fields on the left, objects with rules on the right. In the code, RegistrationService takes a ResidenceRequest and returns a ResidenceReceipt, and only it talks to the ResidentRegistry.',
     ],
     [
-      'Client chỉ chạm vào phía bên trái của sơ đồ: service và hai DTO. Mọi thứ bên phải, registry và entity Resident, chỉ được với tới qua service. Đó là đường ranh nơi dữ liệu đổi dạng: các trường thuần ở bên trái, các đối tượng mang quy tắc ở bên phải.',
+      'Client chỉ chạm vào phía bên trái của sơ đồ: service và hai DTO. Mọi thứ bên phải, registry và entity Resident, chỉ được với tới qua service. Đó là đường ranh nơi dữ liệu đổi dạng: các trường thuần ở bên trái, các đối tượng mang quy tắc ở bên phải. Trong đoạn mã, RegistrationService nhận một ResidenceRequest, trả về một ResidenceReceipt, và chỉ nó làm việc với ResidentRegistry.',
     ],
   ),
 

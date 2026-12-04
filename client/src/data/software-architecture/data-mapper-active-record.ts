@@ -63,10 +63,10 @@ const article: ArchitectureArticle = {
 
   structure_notes: prose(
     [
-      'The top half is Active Record: one class that holds data and talks to the table. The bottom half is Data Mapper: Villager has no arrow to the table at all, and the mapper sits between the two. Both halves end up issuing the same SQL, as the output shows; the difference is which class has to know about it.',
+      'The top half is Active Record: ActiveVillager is one class that holds data and talks to the Table itself. The bottom half is Data Mapper: Villager has no arrow to the table at all, and the mapper sits between the two. Both halves end up issuing the same SQL, as the output shows; the difference is which class has to know about it.',
     ],
     [
-      'Nửa trên là Active Record: một lớp vừa giữ dữ liệu vừa nói chuyện với bảng. Nửa dưới là Data Mapper: Villager hoàn toàn không có mũi tên nào tới bảng, và mapper đứng giữa hai bên. Cả hai nửa rốt cuộc đều phát ra cùng những câu SQL, như kết quả in ra cho thấy; khác biệt nằm ở chỗ lớp nào phải biết về chúng.',
+      'Nửa trên là Active Record: ActiveVillager là một lớp vừa giữ dữ liệu vừa tự nói chuyện với bảng Table. Nửa dưới là Data Mapper: Villager hoàn toàn không có mũi tên nào tới bảng, và mapper đứng giữa hai bên. Cả hai nửa rốt cuộc đều phát ra cùng những câu SQL, như kết quả in ra cho thấy; khác biệt nằm ở chỗ lớp nào phải biết về chúng.',
     ],
   ),
 

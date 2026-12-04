@@ -66,10 +66,10 @@ const article: ArchitectureArticle = {
 
   structure_notes: prose(
     [
-      'The shape is the Composite pattern applied to rules: leaves and combinators share one abstract parent, so the client never cares whether it holds a single rule or a tree of twenty. Only the leaves know about buffalo fields; the composites know only other specifications. Adding a new rule, such as HornsAre, is one more leaf beside ChestAtLeast.',
+      'The shape is the Composite pattern applied to rules: leaves and combinators share one abstract parent, so the client never cares whether it holds a single rule or a tree of twenty. Only the leaves know about the fields of a Buffalo; the composites know only other specifications. Adding a new rule, such as HornsAre, is one more leaf beside ChestAtLeast.',
     ],
     [
-      'Hình dạng này chính là mẫu Composite áp dụng cho quy tắc: lá và các bộ kết hợp có chung một lớp cha trừu tượng, nên client chẳng bận tâm mình đang giữ một quy tắc đơn hay cả một cây hai mươi quy tắc. Chỉ các lá biết về các trường của con trâu; các nút ghép chỉ biết tới những specification khác. Thêm một quy tắc mới, như HornsAre, chỉ là thêm một lá nữa cạnh ChestAtLeast.',
+      'Hình dạng này chính là mẫu Composite áp dụng cho quy tắc: lá và các bộ kết hợp có chung một lớp cha trừu tượng, nên client chẳng bận tâm mình đang giữ một quy tắc đơn hay cả một cây hai mươi quy tắc. Chỉ các lá biết về các trường của con trâu (Buffalo); các nút ghép chỉ biết tới những specification khác. Thêm một quy tắc mới, như HornsAre, chỉ là thêm một lá nữa cạnh ChestAtLeast.',
     ],
   ),
 
