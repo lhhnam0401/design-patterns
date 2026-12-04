@@ -8,6 +8,7 @@ import type { Rect } from '../components/diagram/layout'
 import en from '../locales/en/translation.json'
 import vi from '../locales/vi/translation.json'
 import { ARCH_EDGE_KINDS, ARCH_NODE_KINDS, type ArchitectureDiagram as Diagram } from '../types/systemDesign'
+import { architectureArticles } from './architectureArticles'
 import { articles } from './systemDesignArticles'
 
 const EPS = 1e-6
@@ -42,9 +43,33 @@ const FIXTURE: Diagram = {
   ],
 }
 
+/** The kinds application-architecture diagrams use: the inside of one program rather than many machines. */
+const APP_FIXTURE: Diagram = {
+  nodes: [
+    { id: 'web', label: 'Web controller', kind: 'adapter', x: 0, y: 1, detail: ['HTTP in'] },
+    { id: 'in', label: 'PlaceOrder', kind: 'port', x: 1, y: 1 },
+    { id: 'app', label: 'Order service', kind: 'component', x: 2, y: 1 },
+    { id: 'domain', label: 'Order', kind: 'domain', x: 2, y: 0, detail: ['invariants'] },
+    { id: 'out', label: 'OrderStore', kind: 'port', x: 3, y: 1 },
+    { id: 'sql', label: 'SQL adapter', kind: 'adapter', x: 4, y: 1 },
+    { id: 'db', label: 'Orders DB', kind: 'database', x: 4, y: 2 },
+  ],
+  edges: [
+    { from: 'web', to: 'in', kind: 'request' },
+    { from: 'in', to: 'app', kind: 'request' },
+    { from: 'app', to: 'domain', kind: 'data' },
+    { from: 'app', to: 'out', kind: 'request' },
+    { from: 'sql', to: 'out', kind: 'request', label: 'implements' },
+    { from: 'sql', to: 'db', kind: 'data' },
+  ],
+}
+
 const cases: [string, Diagram][] = [
   ['fixture', FIXTURE],
+  ['application fixture', APP_FIXTURE],
   ...articles.map(([slug, article]) => [slug, article.diagram] as [string, Diagram]),
+  ...architectureArticles.flatMap(([slug, article]): [string, Diagram][] =>
+    article.structure.kind === 'boxes' ? [[slug, article.structure.diagram]] : []),
 ]
 
 const intersects = (a: Rect, b: Rect) =>
@@ -204,7 +229,7 @@ describe.each(cases)('%s architecture markup', (_slug, diagram) => {
 
   it('explains each kind of arrow it uses', () => {
     const used = [...new Set(diagram.edges.map(edge => edge.kind))]
-    for (const kind of used) expect(text).toContain(en.system_design.diagram.edges[kind])
+    for (const kind of used) expect(text).toContain(en.topic.diagram.edges[kind])
   })
 })
 
@@ -215,14 +240,15 @@ describe('architecture diagram labels', () => {
   })
 
   it('covers every node kind and arrow kind in the fixture', () => {
-    expect([...new Set(FIXTURE.nodes.map(node => node.kind))].sort()).toEqual([...ARCH_NODE_KINDS].sort())
+    const nodes = [...FIXTURE.nodes, ...APP_FIXTURE.nodes]
+    expect([...new Set(nodes.map(node => node.kind))].sort()).toEqual([...ARCH_NODE_KINDS].sort())
     expect([...new Set(FIXTURE.edges.map(edge => edge.kind))].sort()).toEqual([...ARCH_EDGE_KINDS].sort())
   })
 
   it('has a legend entry for every arrow kind in both languages', () => {
     for (const kind of ARCH_EDGE_KINDS) {
-      expect(en.system_design.diagram.edges[kind]).toBeTruthy()
-      expect(vi.system_design.diagram.edges[kind]).toBeTruthy()
+      expect(en.topic.diagram.edges[kind]).toBeTruthy()
+      expect(vi.topic.diagram.edges[kind]).toBeTruthy()
     }
   })
 })

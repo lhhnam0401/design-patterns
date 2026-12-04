@@ -1,10 +1,10 @@
+import type { CollectionId, Topic, Track } from '../types/collection'
 import type { Category, Pattern } from '../types/pattern'
-import type { SystemDesignGroup, SystemDesignTopic } from '../types/systemDesign'
 
-/** The two top-level collections of the archive, in published order. */
-export type Track = 'design-patterns' | 'system-design'
+export type { Track } from '../types/collection'
 
-export const TRACK_ORDER: Track[] = ['design-patterns', 'system-design']
+/** The four top-level collections, in the order of the learning path. */
+export const TRACK_ORDER: Track[] = ['design-principles', 'design-patterns', 'software-architecture', 'system-design']
 
 export function trackFolio(track: Track): string {
   return String(TRACK_ORDER.indexOf(track) + 1).padStart(2, '0')
@@ -17,7 +17,7 @@ export const categoryPath = (category: Category) => `/design-patterns/${category
 export const patternPath = (pattern: Pick<Pattern, 'category' | 'slug'>) =>
   `/design-patterns/${pattern.category}/${pattern.slug}`
 
-export const groupPath = (group: SystemDesignGroup) => `/system-design/${group}`
+export const groupPath = (collection: CollectionId, group: string) => `/${collection}/${group}`
 
-export const topicPath = (topic: Pick<SystemDesignTopic, 'group' | 'slug'>) =>
-  `/system-design/${topic.group}/${topic.slug}`
+export const topicPath = (topic: Pick<Topic, 'collection' | 'group' | 'slug'>) =>
+  `/${topic.collection}/${topic.group}/${topic.slug}`

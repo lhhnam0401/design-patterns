@@ -15,6 +15,16 @@ import iterator from './iterator'
 import mediator from './mediator'
 import memento from './memento'
 import observer from './observer'
+import producerConsumer from './producer-consumer'
+import mutexMonitor from './mutex-monitor'
+import semaphore from './semaphore'
+import readWriteLock from './read-write-lock'
+import threadPool from './thread-pool'
+import futurePromise from './future-promise'
+import eventLoopReactor from './event-loop-reactor'
+import actor from './actor'
+import barrier from './barrier'
+import doubleCheckedLocking from './double-checked-locking'
 import prototype from './prototype'
 import proxy from './proxy'
 import singleton from './singleton'
@@ -47,6 +57,17 @@ const definitions: SceneDefinition[] = [
   strategy,
   templateMethod,
   visitor,
+  // Concurrency
+  producerConsumer,
+  mutexMonitor,
+  semaphore,
+  readWriteLock,
+  threadPool,
+  futurePromise,
+  eventLoopReactor,
+  actor,
+  barrier,
+  doubleCheckedLocking,
 ]
 
 export const scenes: Record<string, SceneDefinition> = Object.fromEntries(definitions.map(d => [d.slug, d]))

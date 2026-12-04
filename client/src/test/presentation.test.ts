@@ -5,19 +5,22 @@ import { allPatterns, patternsByCategory } from '../data'
 import { categoryFolio, isCategory, patternFolio } from '../utils/presentation'
 
 describe('editorial folios', () => {
-  it('numbers the three collections in their published order', () => {
+  it('numbers the four categories in their published order', () => {
     expect(categoryFolio('creational')).toBe('01')
     expect(categoryFolio('structural')).toBe('02')
     expect(categoryFolio('behavioral')).toBe('03')
+    expect(categoryFolio('concurrency')).toBe('04')
   })
 
   it('creates stable category-prefixed pattern numbers', () => {
     expect(patternFolio(allPatterns[0])).toBe('C–01')
-    expect(patternFolio(allPatterns.at(-1)!)).toMatch(/^B–\d{2}$/)
+    expect(patternFolio(allPatterns.at(-1)!)).toMatch(/^CC–\d{2}$/)
+    expect(patternFolio(allPatterns.find(p => p.slug === 'producer-consumer')!)).toMatch(/^CC–\d{2}$/)
   })
 
   it('covers all 23 Gang of Four patterns, with Interpreter right after Command', () => {
-    expect(allPatterns).toHaveLength(23)
+    const gof = allPatterns.filter(p => p.category !== 'concurrency')
+    expect(gof).toHaveLength(23)
     expect(patternsByCategory.behavioral).toHaveLength(11)
     const behavioral = patternsByCategory.behavioral.map(p => p.slug)
     expect(behavioral.indexOf('interpreter')).toBe(behavioral.indexOf('command') + 1)

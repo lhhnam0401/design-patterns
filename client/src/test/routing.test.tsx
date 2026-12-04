@@ -10,12 +10,18 @@ import AppRoutes from '../AppRoutes'
 // Routing is tested without the example plates: each suspends on its own chunk, and a plate left
 // suspended inside one test's act() scope keeps the next page's article from resolving in jsdom.
 // The plates have their own tests in topicPlates.test.tsx.
-vi.mock('../scenes/topicPlates', () => ({
-  hasTopicPlate: () => false,
-  topicPlateSlugs: () => [],
-  loadTopicPlate: () => new Promise(() => {}),
-  preloadTopicPlate: () => {},
-}))
+vi.mock('../scenes/topicPlates', () => {
+  const none = { has: () => false, slugs: () => [], load: () => new Promise(() => {}), preload: () => {} }
+  return {
+    systemDesignPlates: none,
+    principlePlates: none,
+    architecturePlates: none,
+    hasTopicPlate: none.has,
+    topicPlateSlugs: none.slugs,
+    loadTopicPlate: none.load,
+    preloadTopicPlate: none.preload,
+  }
+})
 import { systemDesignTopics } from '../data/systemDesign'
 import { topicPath } from '../utils/routes'
 import en from '../locales/en/translation.json'
@@ -52,11 +58,12 @@ const heading = (name: string | RegExp) => screen.findByRole('heading', { level:
 afterEach(cleanup)
 
 describe('collection routes', () => {
-  it('opens the landing page with both collections', async () => {
+  it('opens the landing page with all four collections', async () => {
     renderAt('/')
     expect(await heading('Software Design')).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Design Patterns' })).toHaveAttribute('href', '/design-patterns')
-    expect(screen.getByRole('link', { name: 'System Design' })).toHaveAttribute('href', '/system-design')
+    for (const href of ['/design-principles', '/design-patterns', '/software-architecture', '/system-design']) {
+      expect(document.querySelector(`a[href="${href}"]`), href).toBeInTheDocument()
+    }
   })
 
   it('keeps the pattern overview at /design-patterns', async () => {
@@ -85,12 +92,12 @@ describe('collection routes', () => {
 })
 
 describe('system design pages', () => {
-  it('indexes all 42 topics on the collection page', async () => {
+  it('indexes all 63 topics on the collection page', async () => {
     renderAt('/system-design')
     expect(await heading('System Design')).toBeVisible()
     const topicLinks = Array.from(document.querySelectorAll('a')).filter(link =>
       /^\/system-design\/[^/]+\/[^/]+$/.test(link.getAttribute('href') ?? ''))
-    expect(topicLinks).toHaveLength(42)
+    expect(topicLinks).toHaveLength(63)
   })
 
   it('lists a group with its summaries', async () => {

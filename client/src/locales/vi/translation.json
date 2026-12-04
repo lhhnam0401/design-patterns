@@ -1,22 +1,32 @@
 {
   "site": {
     "title": "Thiết kế phần mềm",
-    "subtitle": "Mẫu thiết kế và thiết kế hệ thống qua những ví dụ gần gũi với Việt Nam",
-    "description": "Khám phá 23 mẫu thiết kế Gang of Four và các chủ đề cốt lõi của thiết kế hệ thống qua mã nguồn có chú giải, sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
+    "subtitle": "Nguyên lý, mẫu thiết kế, kiến trúc và thiết kế hệ thống qua những ví dụ gần gũi với Việt Nam",
+    "description": "Khám phá các nguyên lý thiết kế, mẫu thiết kế Gang of Four và mẫu xử lý đồng thời, kiến trúc phần mềm và thiết kế hệ thống qua mã nguồn có chú giải, sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc, lịch sử và đời sống Việt Nam.",
     "brand_top": "Kho tư liệu",
     "brand_bottom": "minh họa"
   },
   "seo": {
-    "home_title": "Thiết kế phần mềm – Mẫu thiết kế và thiết kế hệ thống",
-    "home_description": "{{patterns}} mẫu thiết kế Gang of Four và {{topics}} chủ đề thiết kế hệ thống, mỗi bài có mã nguồn, sơ đồ và một ví dụ Việt Nam có tranh minh họa.",
+    "home_title": "Thiết kế phần mềm – Nguyên lý, mẫu, kiến trúc và hệ thống",
+    "home_description": "{{principles}} nguyên lý thiết kế, {{patterns}} mẫu thiết kế, {{architecture}} chủ đề kiến trúc và {{topics}} chủ đề thiết kế hệ thống, mỗi bài có sơ đồ và một ví dụ Việt Nam.",
     "track_title": {
-      "design-patterns": "23 mẫu thiết kế Gang of Four",
+      "design-principles": "Nguyên lý thiết kế: SOLID, DRY và thiết kế đối tượng",
+      "design-patterns": "Mẫu thiết kế: Gang of Four và xử lý đồng thời",
+      "software-architecture": "Kiến trúc phần mềm: phong cách, DDD và truy cập dữ liệu",
       "system-design": "Thiết kế hệ thống: khái niệm và bài toán thực tế"
     },
     "category_title": "{{name}} – Mẫu thiết kế",
     "pattern_title": "{{name}} – Mẫu thiết kế",
-    "group_title": "{{name}} – Thiết kế hệ thống",
-    "topic_title": "{{name}} – Thiết kế hệ thống",
+    "group_title": {
+      "design-principles": "{{name}} – Nguyên lý thiết kế",
+      "software-architecture": "{{name}} – Kiến trúc phần mềm",
+      "system-design": "{{name}} – Thiết kế hệ thống"
+    },
+    "topic_title": {
+      "design-principles": "{{name}} – Nguyên lý thiết kế",
+      "software-architecture": "{{name}} – Kiến trúc phần mềm",
+      "system-design": "{{name}} – Thiết kế hệ thống"
+    },
     "image_alt": "Tranh minh họa kiểu Đông Hồ: {{title}}"
   },
   "nav": {
@@ -25,6 +35,7 @@
     "creational": "Khởi tạo",
     "structural": "Cấu trúc",
     "behavioral": "Hành vi",
+    "concurrency": "Đồng thời",
     "primary": "Điều hướng chính",
     "mobile": "Menu bộ sưu tập trên di động",
     "open": "Mở điều hướng",
@@ -32,12 +43,24 @@
     "switch_to": "{{code}} — Chuyển ngôn ngữ sang {{language}}"
   },
   "tracks": {
+    "design-principles": {
+      "name": "Nguyên lý thiết kế",
+      "short": "Nguyên lý",
+      "desc": "Những nguyên lý giải thích vì sao một thiết kế vẫn dễ thay đổi: SOLID, DRY, KISS, YAGNI và cách các đối tượng nên phụ thuộc vào nhau, mỗi nguyên lý có mã trước và sau."
+    },
     "design-patterns": {
       "name": "Mẫu thiết kế",
-      "desc": "23 mẫu thiết kế Gang of Four để tổ chức lớp và đối tượng, mỗi mẫu có mã nguồn, sơ đồ UML và một ví dụ Việt Nam có minh họa."
+      "short": "Mẫu thiết kế",
+      "desc": "23 mẫu thiết kế Gang of Four để tổ chức lớp và đối tượng, cùng các mẫu cho công việc chạy đồng thời, mỗi mẫu có mã nguồn, sơ đồ UML và một ví dụ Việt Nam."
+    },
+    "software-architecture": {
+      "name": "Kiến trúc phần mềm",
+      "short": "Kiến trúc",
+      "desc": "Cách tổ chức một ứng dụng: các phong cách kiến trúc, thiết kế hướng miền (DDD) và các mẫu truy cập dữ liệu, mỗi chủ đề có sơ đồ và một ví dụ Việt Nam."
     },
     "system-design": {
       "name": "Thiết kế hệ thống",
+      "short": "Hệ thống",
       "desc": "Các khối nền tảng của hệ thống lớn — lưu lượng, dữ liệu, bất đồng bộ, độ tin cậy — và thiết kế trọn vẹn những sản phẩm quen thuộc."
     },
     "group_count_one": "{{count}} nhóm",
@@ -51,6 +74,8 @@
     "structural_desc": "Các mẫu giúp ghép lớp và đối tượng thành cấu trúc lớn hơn.",
     "behavioral": "Mẫu hành vi",
     "behavioral_desc": "Các mẫu giúp phân chia trách nhiệm và điều phối giao tiếp giữa các đối tượng.",
+    "concurrency": "Mẫu xử lý đồng thời",
+    "concurrency_desc": "Các mẫu cho những công việc chạy cùng lúc: khóa, hàng đợi, nhóm luồng làm việc, future và thông điệp giữa các luồng.",
     "pattern_count_one": "{{count}} mẫu thiết kế",
     "pattern_count_other": "{{count}} mẫu thiết kế"
   },
@@ -71,6 +96,7 @@
     },
     "popularity": "Mức độ phổ biến",
     "also_known_as": "Còn gọi là",
+    "principles": "Dựa trên",
     "applicability": "Khi nào nên dùng",
     "contents": "Trong trang này",
     "related": "Các mẫu liên quan",
@@ -119,14 +145,14 @@
   },
   "landing": {
     "eyebrow": "Kho tư liệu minh họa về thiết kế phần mềm",
-    "intro": "Hai bộ sưu tập trong một kho tư liệu: {{patterns}} mẫu thiết kế Gang of Four và {{topics}} chủ đề cốt lõi của thiết kế hệ thống. Mỗi phần được giải thích qua sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
+    "intro": "Bốn bộ sưu tập nối tiếp nhau: {{principles}} nguyên lý thiết kế, {{patterns}} mẫu thiết kế, {{architecture}} chủ đề kiến trúc phần mềm và {{topics}} chủ đề thiết kế hệ thống. Mỗi phần được giải thích qua sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
     "note": "Tài liệu song ngữ dành cho sinh viên và lập trình viên.",
-    "collections": "Hai bộ sưu tập",
+    "collections": "Lộ trình học qua bốn bộ sưu tập",
     "open": "Mở bộ sưu tập",
-    "outline_only": "Đã có dàn ý · bài viết đang biên soạn"
+    "progress": "Đã viết {{published}}/{{count}} bài"
   },
   "patterns_home": {
-    "eyebrow": "Bộ sưu tập 01 · Gang of Four",
+    "eyebrow": "Bộ sưu tập 02 · Gang of Four và xử lý đồng thời",
     "intro": "Tìm hiểu {{count}} mẫu trong bộ sưu tập qua mã nguồn, sơ đồ cấu trúc và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
     "note": "Mỗi mẫu có mục đích, một ví dụ Việt Nam, sơ đồ UML và mã nguồn bằng nhiều ngôn ngữ.",
     "collections": "Khám phá các nhóm",
@@ -136,9 +162,9 @@
     "patterns": "mẫu"
   },
   "system_design": {
-    "eyebrow": "Bộ sưu tập 02 · Xây dựng hệ thống lớn",
-    "intro": "{{count}} chủ đề về cách xây dựng hệ thống lớn: {{concepts}} khối nền tảng chia thành năm nhóm, tiếp theo là {{cases}} bài thiết kế trọn vẹn những sản phẩm quen thuộc. Mỗi chủ đề đi kèm một ví dụ từ đời sống Việt Nam.",
-    "status_note": "Chủ đề nào cũng có bài viết đầy đủ: cách hoạt động, ví dụ Việt Nam, sơ đồ kiến trúc tương tác, các đánh đổi và sai lầm thường gặp. Mười sáu chủ đề còn có mã Python và TypeScript chạy được.",
+    "eyebrow": "Bộ sưu tập 04 · Xây dựng hệ thống lớn",
+    "intro": "{{count}} chủ đề về cách xây dựng hệ thống lớn: {{concepts}} khối nền tảng chia thành {{groups}} nhóm, tiếp theo là {{cases}} bài thiết kế trọn vẹn những sản phẩm quen thuộc. Mỗi chủ đề đi kèm một ví dụ từ đời sống Việt Nam.",
+    "status_note": "Chủ đề nào đã xuất bản cũng có bài viết đầy đủ: cách hoạt động, ví dụ Việt Nam, sơ đồ kiến trúc tương tác, các đánh đổi và sai lầm thường gặp. Chủ đề nào có thuật toán để minh họa còn có mã Python và TypeScript chạy được.",
     "stats": {
       "label": "Tổng quan bộ sưu tập",
       "topics": "Chủ đề",
@@ -147,10 +173,102 @@
       "published": "Bài đã xuất bản"
     },
     "index_title": "Mục lục chủ đề",
-    "view_group": "Xem nhóm",
     "back": "Quay lại Thiết kế hệ thống",
+    "groups": {
+      "foundations": {
+        "name": "Nền tảng",
+        "desc": "Bộ từ vựng mà mọi buổi thảo luận thiết kế đều dùng: tải, độ trễ, tính sẵn sàng, tính nhất quán và các con số ước lượng."
+      },
+      "networking": {
+        "name": "Mạng và lưu lượng",
+        "desc": "Cách yêu cầu tìm được máy chủ và đến nơi an toàn: tên miền, điểm biên, cân bằng tải, cổng vào, giới hạn và giao thức."
+      },
+      "data": {
+        "name": "Dữ liệu và lưu trữ",
+        "desc": "Dữ liệu nằm ở đâu và lớn lên thế nào: mô hình, chỉ mục, bản sao, phân mảnh, bộ nhớ đệm, giao dịch và cách xử lý."
+      },
+      "structures": {
+        "name": "Cấu trúc dữ liệu phân tán",
+        "desc": "Những cấu trúc và thuật toán gọn nhẹ mà hệ thống lớn dựa vào: bộ lọc, bản phác xác suất, cây băm, đồng hồ logic, CRDT và gossip."
+      },
+      "messaging": {
+        "name": "Bất đồng bộ và phối hợp",
+        "desc": "Những việc diễn ra sau hoặc trải trên nhiều máy: hàng đợi, log, ID, giao dịch và đồng thuận."
+      },
+      "architecture": {
+        "name": "Kiến trúc và vận hành",
+        "desc": "Tách hệ thống thành các dịch vụ và giữ cho nó ổn định, quan sát được, an toàn khi vận hành và khi phát hành."
+      },
+      "microservice-patterns": {
+        "name": "Mẫu cho microservice",
+        "desc": "Những lời giải lặp lại cho hệ thống tách thành nhiều dịch vụ: di trú dần, sidecar, backend riêng cho từng client, sự kiện tin cậy và dữ liệu riêng."
+      },
+      "case-studies": {
+        "name": "Bài thiết kế",
+        "desc": "Thiết kế trọn vẹn những sản phẩm quen thuộc, kết hợp các khối nền tảng ở trên."
+      }
+    }
+  },
+  "principles": {
+    "eyebrow": "Bộ sưu tập 01 · Vì sao thiết kế bền",
+    "intro": "{{count}} nguyên lý trong {{groups}} nhóm, giải thích vì sao một thiết kế tốt vẫn dễ thay đổi. Mỗi nguyên lý có mã trước và sau, các mẫu thiết kế dựa trên nó, và một ví dụ từ đời sống Việt Nam.",
+    "status_note": "Mỗi bài cho thấy vi phạm nguyên lý trông như thế nào, áp dụng nó thay đổi mã ra sao, và khi nào áp dụng là quá đà. Mã nguồn có cả Python và TypeScript.",
+    "stats": {
+      "label": "Tổng quan bộ sưu tập",
+      "topics": "Nguyên lý",
+      "groups": "Nhóm",
+      "patterns": "Mẫu thiết kế dựa trên chúng",
+      "published": "Bài đã xuất bản"
+    },
+    "index_title": "Mục lục nguyên lý",
+    "back": "Quay lại Nguyên lý thiết kế",
+    "groups": {
+      "solid": {
+        "name": "SOLID",
+        "desc": "Năm nguyên lý giúp lớp dễ mở rộng, dễ thay thế và dễ kiểm thử, theo cách Robert C. Martin gom nhóm."
+      },
+      "core": {
+        "name": "Nguyên tắc cốt lõi",
+        "desc": "Những thói quen giữ cho mọi codebase gọn và rõ: một nguồn sự thật, sự đơn giản, không làm trước tính năng chưa cần và ranh giới rõ ràng."
+      },
+      "object-design": {
+        "name": "Thiết kế đối tượng",
+        "desc": "Các đối tượng nên phụ thuộc và trò chuyện với nhau thế nào: interface, kết hợp, tầm với ngắn và cộng sự được đưa từ ngoài vào."
+      }
+    }
+  },
+  "architecture": {
+    "eyebrow": "Bộ sưu tập 03 · Tổ chức một ứng dụng",
+    "intro": "{{count}} chủ đề về cách tổ chức một ứng dụng: các phong cách kiến trúc, thiết kế hướng miền (DDD) và các mẫu truy cập dữ liệu, chia thành {{groups}} nhóm. Mỗi chủ đề đi kèm một ví dụ từ đời sống Việt Nam.",
+    "status_note": "Mỗi bài giải thích phong cách hay mẫu đó hoạt động thế nào, vẽ cấu trúc của nó, cân nhắc các đánh đổi và chỉ ra những sai lầm thường gặp. Chủ đề nào có mã để minh họa sẽ có cả Python và TypeScript.",
+    "stats": {
+      "label": "Tổng quan bộ sưu tập",
+      "topics": "Chủ đề",
+      "styles": "Phong cách kiến trúc",
+      "ddd": "Chủ đề DDD",
+      "published": "Bài đã xuất bản"
+    },
+    "index_title": "Mục lục chủ đề",
+    "back": "Quay lại Kiến trúc phần mềm",
+    "groups": {
+      "styles": {
+        "name": "Phong cách kiến trúc",
+        "desc": "Những hình dạng tổng thể một ứng dụng có thể mang, từ phân tầng, lục giác đến sự kiện, đường ống và plugin."
+      },
+      "ddd": {
+        "name": "Thiết kế hướng miền (DDD)",
+        "desc": "Mô hình hóa một nghiệp vụ phức tạp trong mã: ngôn ngữ chung, ranh giới rõ ràng và những khối xây dựng bảo vệ quy tắc nghiệp vụ."
+      },
+      "data-access": {
+        "name": "Mẫu truy cập dữ liệu",
+        "desc": "Đưa đối tượng nghiệp vụ vào và ra khỏi kho lưu trữ mà không để cơ sở dữ liệu định hình toàn bộ thiết kế."
+      }
+    }
+  },
+  "topic": {
     "topic_count_one": "{{count}} chủ đề",
     "topic_count_other": "{{count}} chủ đề",
+    "view_group": "Xem nhóm",
     "metaphor": "Ví dụ từ Việt Nam",
     "status": {
       "planned": "Đang biên soạn",
@@ -164,32 +282,6 @@
     "pager": "Điều hướng chủ đề",
     "previous": "Chủ đề trước",
     "next": "Chủ đề tiếp theo",
-    "groups": {
-      "foundations": {
-        "name": "Nền tảng",
-        "desc": "Bộ từ vựng mà mọi buổi thảo luận thiết kế đều dùng: tải, độ trễ, tính sẵn sàng, tính nhất quán và các con số ước lượng."
-      },
-      "networking": {
-        "name": "Mạng và lưu lượng",
-        "desc": "Cách yêu cầu tìm được máy chủ và đến nơi an toàn: tên miền, điểm biên, cân bằng tải, cổng vào, giới hạn và giao thức."
-      },
-      "data": {
-        "name": "Dữ liệu và lưu trữ",
-        "desc": "Dữ liệu nằm ở đâu và lớn lên thế nào: mô hình, chỉ mục, bản sao, phân mảnh và bộ nhớ đệm."
-      },
-      "messaging": {
-        "name": "Bất đồng bộ và phối hợp",
-        "desc": "Những việc diễn ra sau hoặc trải trên nhiều máy: hàng đợi, log, ID, giao dịch và đồng thuận."
-      },
-      "architecture": {
-        "name": "Kiến trúc và vận hành",
-        "desc": "Tách hệ thống thành các dịch vụ và giữ cho nó ổn định, quan sát được và an toàn khi vận hành."
-      },
-      "case-studies": {
-        "name": "Bài thiết kế",
-        "desc": "Thiết kế trọn vẹn những sản phẩm quen thuộc, kết hợp các khối nền tảng ở trên."
-      }
-    },
     "article": {
       "contents": "Trong trang này",
       "overview": "Tổng quan",
@@ -213,7 +305,13 @@
       "related": "Chủ đề liên quan",
       "loading": "Đang tải bài viết",
       "load_error": "Không tải được bài viết.",
-      "retry": "Thử lại"
+      "retry": "Thử lại",
+      "violation": "Khi bị vi phạm",
+      "applying": "Áp dụng nguyên lý",
+      "before_after": "Trước và sau",
+      "in_patterns": "Trong các mẫu thiết kế",
+      "structure": "Cấu trúc",
+      "elsewhere": "Ở các bộ sưu tập khác"
     },
     "diagram": {
       "label": "Sơ đồ kiến trúc",
@@ -243,8 +341,8 @@
     "archive": "Kho tư liệu thiết kế phần mềm",
     "skip": "Chuyển đến nội dung",
     "loading": "Đang tải kho tư liệu",
-    "empty_title": "Chưa có mẫu thiết kế",
-    "empty_body": "Bộ sưu tập này chưa có mẫu thiết kế nào."
+    "empty_title": "Chưa có nội dung",
+    "empty_body": "Nhóm này chưa có mục nào."
   },
   "not_found": {
     "title": "Trang này không có trong kho tư liệu",
@@ -254,7 +352,7 @@
   "footer": {
     "label": "Thông tin trang web",
     "collections": "Bộ sưu tập",
-    "note": "Tài liệu song ngữ kết nối mẫu thiết kế và thiết kế hệ thống với những ví dụ Việt Nam được trình bày trong phạm vi rõ ràng.",
+    "note": "Tài liệu song ngữ kết nối nguyên lý, mẫu thiết kế, kiến trúc và thiết kế hệ thống với những ví dụ Việt Nam được trình bày trong phạm vi rõ ràng.",
     "tagline": "Ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam",
     "credit": "Mẫu thiết kế của Gang of Four"
   }

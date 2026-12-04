@@ -2,16 +2,21 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../data'
-import { systemDesignTopics } from '../data/systemDesign'
+import { COLLECTIONS } from '../data/collections'
 import { LANGS, langFromPath, localizedPath, stripLang } from '../seo/lang'
 import {
-  allLocalizedPaths, allPaths, clampText, DESCRIPTION_MAX, headTags, ogImagePath, pageMeta, renderHeadTags, SITE_URL, TITLE_MAX,
+  allLocalizedPaths, allPaths, clampText, DESCRIPTION_MAX, headTags, indexablePaths, ogImagePath, pageMeta, renderHeadTags, SITE_URL, TITLE_MAX,
 } from '../seo/pageMeta'
-import { patternPath, topicPath } from '../utils/routes'
+import { CATEGORY_ORDER } from '../utils/presentation'
+import { patternPath, topicPath, TRACK_ORDER } from '../utils/routes'
 import { articles } from './systemDesignArticles'
 
 const PUBLIC = fileURLToPath(new URL('../../public', import.meta.url))
 const pages = LANGS.flatMap(lang => allPaths().map(path => ({ path, lang, meta: pageMeta(path, lang) })))
+const indexed = pages.filter(page => !page.meta.noindex)
+const collections = Object.values(COLLECTIONS)
+const allTopics = collections.flatMap(collection => collection.topics)
+const isTopicPath = (path: string) => allTopics.some(topic => topicPath(topic) === path)
 
 describe('language in the URL', () => {
   it('serves Vietnamese at the root and reads and strips the /en prefix', () => {
@@ -41,13 +46,26 @@ describe('indexable pages', () => {
     const paths = allPaths()
     expect(new Set(paths).size).toBe(paths.length)
     for (const pattern of allPatterns) expect(paths).toContain(patternPath(pattern))
-    for (const topic of systemDesignTopics) expect(paths).toContain(topicPath(topic))
-    expect(paths).toHaveLength(1 + 2 + 3 + allPatterns.length + 6 + systemDesignTopics.length)
+    for (const topic of allTopics) expect(paths).toContain(topicPath(topic))
+    const groups = collections.reduce((sum, collection) => sum + collection.groups.length, 0)
+    expect(paths).toHaveLength(1 + TRACK_ORDER.length + CATEGORY_ORDER.length + allPatterns.length + groups + allTopics.length)
     expect(allLocalizedPaths()).toHaveLength(paths.length * 2)
   })
 
-  it.each(pages.map(page => [`${page.lang} ${page.path}`, page] as const))('%s has complete metadata', (_, { path, lang, meta }) => {
-    expect(meta.noindex).toBe(false)
+  it('keeps planned topics out of search and the sitemap until their article is written', () => {
+    const planned = allTopics.filter(topic => topic.status === 'planned').map(topicPath)
+    for (const path of planned) {
+      for (const lang of LANGS) {
+        const meta = pageMeta(path, lang)
+        expect(meta.noindex, path).toBe(true)
+        expect(meta.alternates, path).toEqual([])
+        expect(meta.jsonLd.some(data => (data as { '@type': string })['@type'] === 'TechArticle'), path).toBe(false)
+      }
+    }
+    expect(indexablePaths()).toHaveLength(allPaths().length - planned.length)
+  })
+
+  it.each(indexed.map(page => [`${page.lang} ${page.path}`, page] as const))('%s has complete metadata', (_, { path, lang, meta }) => {
     expect(meta.title.length).toBeLessThanOrEqual(TITLE_MAX)
     expect(meta.description.length).toBeGreaterThanOrEqual(50)
     expect(meta.description.length).toBeLessThanOrEqual(DESCRIPTION_MAX)
@@ -78,9 +96,10 @@ describe('indexable pages', () => {
       const types = meta.jsonLd.map(data => (data as { '@type': string })['@type'])
       if (path === '/') expect(types).toEqual(['WebSite'])
       else expect(types[0]).toBe('BreadcrumbList')
-      const isArticle = path.split('/').length === 4
+      const isArticle = path.split('/').length === 4 && !meta.noindex
       expect(types.includes('TechArticle'), path).toBe(isArticle)
       expect(meta.ogType).toBe(isArticle ? 'article' : 'website')
+      if (meta.noindex) expect(isTopicPath(path), path).toBe(true)
 
       const crumbs = meta.jsonLd.find(data => (data as { '@type': string })['@type'] === 'BreadcrumbList') as
         { itemListElement: { position: number; item: string }[] } | undefined

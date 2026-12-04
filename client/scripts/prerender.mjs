@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const server = await import(pathToFileURL(join(root, 'dist-server', 'entry-server.js')).href)
-const { render, allPaths, allLocalizedPaths, localizedPath, LANGS, SITE_URL } = server
+const { render, indexablePaths, allLocalizedPaths, localizedPath, LANGS, SITE_URL } = server
 
 const expected = (process.env.VITE_SITE_URL ?? '').replace(/\/+$/, '')
 if (!expected) throw new Error('VITE_SITE_URL is not set; see client/README.md.')
@@ -45,7 +45,7 @@ const paths = allLocalizedPaths()
 for (const fullPath of paths) {
   const page = await render(fullPath)
   if (page.errors.length) throw new Error(`${fullPath} failed to render`, { cause: page.errors[0] })
-  if (page.noindex) throw new Error(`${fullPath} rendered as "not found"`)
+  if (page.notFound) throw new Error(`${fullPath} rendered as "not found"`)
   if (/<!--\$[?!]-->|<template id="B:/.test(page.html)) throw new Error(`${fullPath} still has an unfinished Suspense boundary`)
   if ((page.html.match(/<h1[\s>]/g) ?? []).length !== 1) throw new Error(`${fullPath} does not have exactly one <h1>`)
   await write(fileFor(fullPath), documentFor(page, fullPath))
@@ -55,7 +55,8 @@ for (const fullPath of paths) {
 await write('404.html', documentFor(await render('/404'), null))
 
 const url = fullPath => `${SITE_URL}${fullPath === '/' ? '/' : fullPath}`
-const entries = allPaths().flatMap(path => LANGS.map(lang => {
+// Topics whose article is still being written are served, but marked noindex and left out here.
+const entries = indexablePaths().flatMap(path => LANGS.map(lang => {
   const links = [...LANGS.map(alt => [alt, localizedPath(path, alt)]), ['x-default', path]]
     .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${url(href)}"/>`)
   return ['  <url>', `    <loc>${url(localizedPath(path, lang))}</loc>`, ...links, '  </url>'].join('\n')

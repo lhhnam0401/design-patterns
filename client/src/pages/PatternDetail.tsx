@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArticleSection, ContentsAside, FeatureSection } from '../components/ArticleSection'
@@ -7,10 +8,11 @@ import PatternCollection from '../components/PatternCollection'
 import PatternDiagram from '../components/PatternDiagram'
 import PatternProse from '../components/PatternProse'
 import { getPattern, patternsByCategory } from '../data'
+import { principlesBehind } from '../data/principles'
 import SceneExplorer from '../scenes/explorer/SceneExplorer'
 import { sceneFor } from '../scenes/registry'
 import { patternFolio } from '../utils/presentation'
-import { categoryPath, patternPath, trackPath } from '../utils/routes'
+import { categoryPath, patternPath, topicPath, trackPath } from '../utils/routes'
 import NotFound from './NotFound'
 
 const complexityKeys = ['', 'simple', 'medium', 'complex'] as const
@@ -30,6 +32,7 @@ export default function PatternDetail() {
     .filter(item => item.slug !== pattern.slug)
     .slice(0, 3)
   const complexityText = t(`pattern.complexity_level.${complexityKeys[pattern.complexity]}`)
+  const principles = principlesBehind(pattern.slug)
 
   const contents: [string, string][] = [
     ['intent', t('pattern.intent')],
@@ -74,6 +77,19 @@ export default function PatternDetail() {
                   <dt className="text-ink-muted">{t('pattern.popularity')}</dt>
                   <dd className="font-semibold tabular-nums text-ink">{pattern.popularity}/3</dd>
                 </div>
+                {principles.length > 0 && (
+                  <div>
+                    <dt className="text-ink-muted">{t('pattern.principles')}</dt>
+                    <dd className="font-semibold text-ink">
+                      {principles.map((principle, index) => (
+                        <Fragment key={principle.slug}>
+                          {index > 0 && ', '}
+                          <Link to={topicPath(principle)} className="text-link">{principle.name[lang]}</Link>
+                        </Fragment>
+                      ))}
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>
@@ -107,7 +123,7 @@ export default function PatternDetail() {
         </div>
       </div>
 
-      <section className="border-t border-line bg-surface" aria-labelledby="related-title">
+      {siblings.length > 0 && <section className="border-t border-line bg-surface" aria-labelledby="related-title">
         <div className="mx-auto max-w-[100rem] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -118,7 +134,7 @@ export default function PatternDetail() {
           </div>
           <PatternCollection ariaLabel={t('pattern.related')} patterns={siblings} compact />
         </div>
-      </section>
+      </section>}
     </article>
   )
 }

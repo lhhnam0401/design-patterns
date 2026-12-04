@@ -35,6 +35,11 @@ const STYLE: Record<ArchNodeKind, NodeStyle> = {
   queue: { shape: 'queue', stroke: GREEN, band: GREEN, bandText: 'var(--support-ink)' },
   database: { shape: 'cylinder', stroke: OCHRE },
   storage: { shape: 'cylinder', stroke: OCHRE },
+  // Inside one application: parts and the domain in red, adapters in green, ports as dashed ochre boundaries.
+  component: { shape: 'box', stroke: RED, band: RED, bandText: 'var(--accent-ink)' },
+  domain: { shape: 'box', stroke: RED, band: RED, bandText: 'var(--accent-ink)' },
+  adapter: { shape: 'box', stroke: GREEN, band: GREEN, bandText: 'var(--support-ink)' },
+  port: { shape: 'box', stroke: OCHRE, band: OCHRE, bandText: 'var(--support-ink)', dashed: true },
 }
 
 const RADIUS = 4

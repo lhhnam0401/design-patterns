@@ -72,3 +72,27 @@ export default function OgCard({ eyebrow, title, aside, site, children }: Props)
     </div>
   )
 }
+
+/**
+ * A title page in place of a plate, for a collection whose plates are not drawn yet: its number,
+ * its name and its groups, printed in the plate's proportions so the card keeps its layout.
+ */
+export function TitlePlate({ folio, title, lines }: { folio: string; title: string; lines: string[] }) {
+  const W = 960
+  const H = 440
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
+      <rect width={W} height={H} fill={PAPER_LIGHT} />
+      <rect x="18" y="18" width={W - 36} height={H - 36} fill="none" stroke={INK} strokeWidth="3" />
+      <rect x="30" y="30" width={W - 60} height={H - 60} fill="none" stroke={INK} strokeWidth="1.5" />
+      <text x="72" y="196" fill={PIGMENT.red} style={{ fontFamily: DISPLAY, fontSize: 150, fontWeight: 600 }}>{folio}</text>
+      <text x="72" y="270" fill={INK} style={{ fontFamily: DISPLAY, fontSize: 44, fontWeight: 600, letterSpacing: '-0.02em' }}>{title}</text>
+      <line x1="72" x2={W - 72} y1="300" y2="300" stroke={PAPER_SHADE} strokeWidth="2" />
+      {lines.map((line, index) => (
+        <text key={line} x="72" y={340 + index * 30} fill={PIGMENT.green} style={{ fontFamily: SANS, fontSize: 22, fontWeight: 600 }}>
+          {`${String(index + 1).padStart(2, '0')}  ${line}`}
+        </text>
+      ))}
+    </svg>
+  )
+}

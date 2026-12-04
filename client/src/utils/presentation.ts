@@ -1,14 +1,16 @@
-import { patternsByCategory } from '../data'
-import { GROUP_ORDER, topicsByGroup } from '../data/systemDesign'
-import type { Category, Pattern } from '../types/pattern'
-import type { SystemDesignGroup, SystemDesignTopic } from '../types/systemDesign'
+import { getPattern, patternsByCategory } from '../data'
+import { COLLECTIONS, type TopicCollection } from '../data/collections'
+import type { CrossRef, Topic } from '../types/collection'
+import type { Category, LocalizedText, Pattern } from '../types/pattern'
+import { patternPath, topicPath } from './routes'
 
-export const CATEGORY_ORDER: Category[] = ['creational', 'structural', 'behavioral']
+export const CATEGORY_ORDER: Category[] = ['creational', 'structural', 'behavioral', 'concurrency']
 
 export const CATEGORY_PREFIX: Record<Category, string> = {
   creational: 'C',
   structural: 'S',
   behavioral: 'B',
+  concurrency: 'CC',
 }
 
 export function isCategory(value: string | undefined): value is Category {
@@ -25,26 +27,31 @@ export function patternFolio(pattern: Pattern): string {
   return `${CATEGORY_PREFIX[pattern.category]}–${String(ordinal).padStart(2, '0')}`
 }
 
-// ── System design ─────────────────────────────────────────────
-export const GROUP_PREFIX: Record<SystemDesignGroup, string> = {
-  foundations: 'F',
-  networking: 'N',
-  data: 'D',
-  messaging: 'M',
-  architecture: 'A',
-  'case-studies': 'CS',
+// ── Collections of topics ─────────────────────────────────────
+export function groupFolio(collection: TopicCollection, group: string): string {
+  return String(collection.groups.indexOf(group) + 1).padStart(2, '0')
 }
 
-export function isSystemDesignGroup(value: string | undefined): value is SystemDesignGroup {
-  return value !== undefined && GROUP_ORDER.includes(value as SystemDesignGroup)
-}
-
-export function groupFolio(group: SystemDesignGroup): string {
-  return String(GROUP_ORDER.indexOf(group) + 1).padStart(2, '0')
-}
-
-export function topicFolio(topic: SystemDesignTopic): string {
-  const index = topicsByGroup[topic.group].findIndex(item => item.slug === topic.slug)
+export function topicFolio(topic: Topic): string {
+  const collection = COLLECTIONS[topic.collection]
+  const index = (collection.byGroup[topic.group] ?? []).findIndex(item => item.slug === topic.slug)
   const ordinal = index >= 0 ? index + 1 : 0
-  return `${GROUP_PREFIX[topic.group]}–${String(ordinal).padStart(2, '0')}`
+  return `${collection.prefix[topic.group]}–${String(ordinal).padStart(2, '0')}`
+}
+
+export interface ResolvedRef {
+  path: string
+  name: LocalizedText
+  /** The pattern or topic number, e.g. `C–03`. */
+  folio: string
+}
+
+/** Where a link to another collection goes, or nothing when its target does not exist. */
+export function resolveCrossRef(ref: CrossRef): ResolvedRef | undefined {
+  if (ref.track === 'design-patterns') {
+    const pattern = getPattern(ref.slug)
+    return pattern && { path: patternPath(pattern), name: pattern.name, folio: patternFolio(pattern) }
+  }
+  const topic = COLLECTIONS[ref.track].get(ref.slug)
+  return topic && { path: topicPath(topic), name: topic.name, folio: topicFolio(topic) }
 }

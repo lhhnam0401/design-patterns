@@ -1,6 +1,19 @@
 # Software Design: client
 
-A bilingual archive of the 23 Gang of Four design patterns and 42 system design topics. Each page has code, a diagram and an illustrated Đông Hồ plate. Built with React 19, Vite and TypeScript.
+A bilingual archive of software design in four collections, read in order:
+
+| # | Collection | Pages | Content folder |
+| --- | --- | --- | --- |
+| 01 | Design Principles | 15 (SOLID, core ideas, object design) | `src/data/design-principles/` |
+| 02 | Design Patterns | 33 (23 Gang of Four + 10 concurrency) | `src/data/{creational,structural,behavioral,concurrency}.ts` |
+| 03 | Software Architecture | 21 (styles, DDD, data access) | `src/data/software-architecture/` |
+| 04 | System Design | 63 (45 building blocks + 18 case studies) | `src/data/system-design/` |
+
+Every page is built around a Vietnamese example, has a diagram and an illustrated Đông Hồ plate (pins, arrows and a step-by-step walkthrough); most have runnable Python and TypeScript code. Built with React 19, Vite and TypeScript.
+
+Plates live in `src/scenes/`: pattern plates at `src/scenes/<slug>.tsx` (listed in `registry.ts` and `patternPlateSlugs.ts`), topic plates in `src/scenes/{design-principles,software-architecture,system-design}/`. Their rules are in `src/test/scenePlates.test.tsx` and `src/test/topicPlateRules.tsx`; a test fails if a published page has no plate.
+
+Principles, Architecture and System Design share one set of pages (`src/pages/Collection*.tsx`, configured in `src/data/collections.ts`). A topic is published as soon as its article file exists; until then it shows a short placeholder and is kept out of search (`noindex`, not in the sitemap). Content rules (length, translation, links, code) live in `src/test/topicContentRules.ts`.
 
 ## Scripts
 
@@ -19,11 +32,11 @@ A bilingual archive of the 23 Gang of Four design patterns and 42 system design 
 - **Language lives in the URL.** Vietnamese is the default, at `/…`; English is at `/en/…`. Each page links to its twin with `hreflang` (`x-default` is the Vietnamese page), and the language button goes to the twin URL.
 - **Every page is prerendered.**
   - `npm run build` builds the browser app, then a server bundle from `src/entry-server.tsx`.
-  - `scripts/prerender.mjs` then writes one HTML file per URL: `dist/<path>.html`, 154 pages. Each file contains the full article, its title, description, canonical link, hreflang links, Open Graph/Twitter tags and JSON-LD.
+  - `scripts/prerender.mjs` then writes one HTML file per URL: `dist/<path>.html`, 310 pages. Each file contains the full article, its title, description, canonical link, hreflang links, Open Graph/Twitter tags and JSON-LD.
   - React hydrates that HTML in the browser.
 - **Head tags come from one function.** `src/seo/pageMeta.ts` serves both the prerenderer and client-side navigation. Title and description templates are under `seo.*` in the locale files.
 - **The prerenderer also writes** `sitemap.xml`, `robots.txt`, `404.html` (served with a real 404 status) and `_headers` (cache rules).
-- **Link previews are committed images.** They live in `public/og/<lang>/…jpg`, one per pattern and topic plate plus a site card. After changing a plate, run `npm run og` (it uses the locally installed Google Chrome; set `OG_BROWSER_CHANNEL=msedge` to use Edge) and commit the results. A unit test fails if an image is missing.
+- **Link previews are committed images.** They live in `public/og/<lang>/…jpg`, one per pattern and topic plate, one card per collection (used by pages without a plate) and a site card. After changing a plate, run `npm run og` (it uses the locally installed Google Chrome; set `OG_BROWSER_CHANNEL=msedge` to use Edge) and commit the results. A unit test fails if an image is missing.
 
 ## Deploying to Cloudflare Pages
 

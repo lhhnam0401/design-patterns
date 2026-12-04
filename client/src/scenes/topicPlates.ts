@@ -1,39 +1,32 @@
-import type { TopicPlateDefinition } from './types'
+import { lazyModules } from '../data/lazyModules'
+import type { PlateDefinition, TopicPlateDefinition } from './types'
 
 /**
- * One plate per system design topic, at `./system-design/<slug>.tsx`. Each is its own chunk,
- * loaded with the article, so the drawings never weigh on the rest of the site.
+ * One plate per topic, at `./<collection>/<slug>.tsx`. Each is its own chunk, loaded with the
+ * article, so the drawings never weigh on the rest of the site. Plates are optional: a topic
+ * without one shows its Vietnamese example in words only.
  */
-const loaders = import.meta.glob<TopicPlateDefinition>('./system-design/*.tsx', { import: 'default' })
+export const systemDesignPlates = lazyModules(
+  import.meta.glob<TopicPlateDefinition>('./system-design/*.tsx', { import: 'default' }),
+  './system-design/',
+  '.tsx',
+)
 
-const PREFIX = './system-design/'
-const pathFor = (slug: string) => `${PREFIX}${slug}.tsx`
+/** Principles are drawn against their UML diagram, like the patterns. */
+export const principlePlates = lazyModules(
+  import.meta.glob<PlateDefinition>('./design-principles/*.tsx', { import: 'default' }),
+  './design-principles/',
+  '.tsx',
+)
 
-export const hasTopicPlate = (slug: string) => pathFor(slug) in loaders
+/** Architecture plates follow the article's structure diagram: boxes, or UML classes. */
+export const architecturePlates = lazyModules(
+  import.meta.glob<PlateDefinition>('./software-architecture/*.tsx', { import: 'default' }),
+  './software-architecture/',
+  '.tsx',
+)
 
-/** Slugs that have a plate, in file-name order. */
-export const topicPlateSlugs = (): string[] => Object.keys(loaders).map(path => path.slice(PREFIX.length, -'.tsx'.length))
-
-const cache = new Map<string, Promise<TopicPlateDefinition>>()
-
-/**
- * The plate for a topic. The promise is cached so React's `use()` sees the same one on every
- * render; a failed load is dropped from the cache so the next attempt can try again.
- */
-export function loadTopicPlate(slug: string): Promise<TopicPlateDefinition> {
-  const cached = cache.get(slug)
-  if (cached) return cached
-  const loader = loaders[pathFor(slug)]
-  if (!loader) return Promise.reject(new Error(`No plate for "${slug}"`))
-  const promise = loader().catch((error: unknown) => {
-    cache.delete(slug)
-    throw error
-  })
-  cache.set(slug, promise)
-  return promise
-}
-
-/** Starts loading a topic's plate early, alongside its article; failures surface where the plate is shown. */
-export function preloadTopicPlate(slug: string): void {
-  if (hasTopicPlate(slug)) loadTopicPlate(slug).catch(() => undefined)
-}
+export const hasTopicPlate = systemDesignPlates.has
+export const topicPlateSlugs = systemDesignPlates.slugs
+export const loadTopicPlate = systemDesignPlates.load
+export const preloadTopicPlate = systemDesignPlates.preload

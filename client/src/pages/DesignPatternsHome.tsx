@@ -37,7 +37,7 @@ export default function DesignPatternsHome() {
       <section className="mx-auto max-w-[100rem] px-5 py-14 sm:px-8 lg:px-12 lg:py-20" aria-labelledby="collections-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-ink-muted">01—03</p>
+            <p className="eyebrow text-ink-muted">01—{categoryFolio(CATEGORY_ORDER[CATEGORY_ORDER.length - 1])}</p>
             <h2 id="collections-title" className="section-title mt-3 max-w-[12ch] text-ink">{t('patterns_home.collections')}</h2>
           </div>
           <ol className="border-t border-line lg:col-span-8">

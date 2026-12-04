@@ -12,6 +12,13 @@ const routes = [
   `${EN}/system-design`,
   `${EN}/system-design/data`,
   `${EN}/system-design/data/caching`,
+  `${EN}/design-principles`,
+  `${EN}/design-principles/solid`,
+  `${EN}/design-principles/solid/single-responsibility`,
+  `${EN}/software-architecture`,
+  `${EN}/software-architecture/styles/hexagonal`,
+  `${EN}/software-architecture/data-access/repository`,
+  `${EN}/design-patterns/concurrency/producer-consumer`,
   `${EN}/missing`,
 ]
 
@@ -22,6 +29,10 @@ const platesByCategory: Record<string, string[]> = {
   behavioral: [
     'chain-of-responsibility', 'command', 'interpreter', 'iterator', 'mediator', 'memento',
     'observer', 'state', 'strategy', 'template-method', 'visitor',
+  ],
+  concurrency: [
+    'producer-consumer', 'mutex-monitor', 'semaphore', 'read-write-lock', 'thread-pool',
+    'future-promise', 'event-loop-reactor', 'actor', 'barrier', 'double-checked-locking',
   ],
 }
 const plateSlugs = Object.values(platesByCategory).flat()
