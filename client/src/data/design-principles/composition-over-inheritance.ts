@@ -20,11 +20,11 @@ const article: PrincipleArticle = {
   metaphor_explained: prose(
     [
       'In the old craft villages, a trade passed from father to son: the son of a carpenter became a carpenter, and the son of a lacquer carpenter a lacquer carpenter. What you could do was settled at birth. A craftsman today assembles his own kit instead: joinery from one master, lacquer from a workshop in Hạ Thái, mother-of-pearl inlay from Chuôn Ngọ, each learned when it is needed.',
-      'In the code, the old hierarchy is the inherited trade: InlayLacquerCarpenter extends LacquerCarpenter extends OldCarpenter. The new Craftsman holds a list of Skill objects, and an apprentice can learn lacquer the year after he learns inlay.',
+      'In the code, the old hierarchy is the inherited trade: InlayLacquerCarpenter extends LacquerCarpenter extends OldCarpenter. The new Craftsman holds a list of Skill objects (Joinery, Lacquer, PearlInlay), and an apprentice can learn lacquer the year after he learns inlay.',
     ],
     [
       'Ở các làng nghề xưa, nghề được cha truyền con nối: con thợ mộc thành thợ mộc, con thợ mộc sơn thành thợ mộc sơn. Ta làm được gì đã được định từ lúc sinh ra. Người thợ ngày nay thì tự ghép bộ đồ nghề của mình: nghề mộc học từ một ông thầy, sơn mài học ở một xưởng Hạ Thái, khảm trai học ở Chuôn Ngọ, mỗi nghề học khi cần đến.',
-      'Trong mã, cây kế thừa cũ là cái nghề truyền đời: InlayLacquerCarpenter mở rộng LacquerCarpenter, LacquerCarpenter mở rộng OldCarpenter. Craftsman mới giữ một danh sách các đối tượng Skill, và một người học việc có thể học sơn mài một năm sau khi học khảm trai.',
+      'Trong mã, cây kế thừa cũ là cái nghề truyền đời: InlayLacquerCarpenter mở rộng LacquerCarpenter, LacquerCarpenter mở rộng OldCarpenter. Craftsman mới giữ một danh sách các đối tượng Skill (Joinery, Lacquer, PearlInlay), và một người học việc có thể học sơn mài một năm sau khi học khảm trai.',
     ],
   ),
 
