@@ -150,7 +150,13 @@ for (const slug of plateSlugs) {
 
     const status = explorer.locator('[data-step-status]')
     const next = stepControls(page).getByRole('button', { name: 'Next' })
-    await stepControls(page).getByRole('button', { name: 'Start' }).click()
+    // The page is prerendered: a click that lands before React hydrates does nothing, so retry it.
+    await expect(async () => {
+      if (!/Step 1 of/.test((await status.textContent()) ?? '')) {
+        await stepControls(page).getByRole('button', { name: 'Start' }).click({ timeout: 1000 })
+      }
+      await expect(status).toContainText(/Step 1 of \d+/, { timeout: 1000 })
+    }).toPass()
     const total = Number((await status.textContent())?.match(/Step 1 of (\d+)/)?.[1])
     expect(total).toBeGreaterThanOrEqual(2)
     for (let step = 2; step <= total; step++) {

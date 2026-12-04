@@ -28,20 +28,31 @@ export function FeatureSection({ id, eyebrow, title, children }: { id: string; e
 
 /** The sticky "On this page" list beside an article. */
 export function ContentsAside({ label, items }: { label: string; items: readonly (readonly [id: string, title: string])[] }) {
+  const list = (
+    <ol className="mt-4">
+      {items.map(([id, title], index) => (
+        <li key={id} className="border-b border-line">
+          <a href={`#${id}`} className="flex min-h-11 items-center gap-3 py-2 text-sm text-ink transition-colors duration-200 ease-out hover:text-accent">
+            <span className="text-xs tabular-nums text-ink-muted">{String(index + 1).padStart(2, '0')}</span>
+            <span>{title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
   return (
     <aside className="lg:col-span-3 lg:col-start-10 lg:row-start-1" aria-label={label}>
-      <div className="border-t border-line pt-4 lg:sticky lg:top-24">
+      {/* On phones and tablets the list folds away, so the article starts on the first screen. */}
+      <details className="group border-t border-line pt-2 lg:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+          <h2 className="eyebrow text-ink-muted">{label}</h2>
+          <span aria-hidden="true" className="text-ink-muted transition-transform duration-200 ease-out group-open:rotate-180">▾</span>
+        </summary>
+        {list}
+      </details>
+      <div className="hidden border-t border-line pt-4 lg:sticky lg:top-24 lg:block">
         <h2 className="eyebrow text-ink-muted">{label}</h2>
-        <ol className="mt-4">
-          {items.map(([id, title], index) => (
-            <li key={id} className="border-b border-line">
-              <a href={`#${id}`} className="flex min-h-11 items-center gap-3 py-2 text-sm text-ink transition-colors duration-200 ease-out hover:text-accent">
-                <span className="text-xs tabular-nums text-ink-muted">{String(index + 1).padStart(2, '0')}</span>
-                <span>{title}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
+        {list}
       </div>
     </aside>
   )

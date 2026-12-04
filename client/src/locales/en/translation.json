@@ -148,6 +148,7 @@
     "intro": "Four collections that build on each other: {{principles}} design principles, {{patterns}} design patterns, {{architecture}} topics of software architecture and {{topics}} topics of system design. Each is explained through diagrams and examples from Vietnamese crafts, food, music, and everyday life.",
     "note": "A bilingual reference for students and working developers.",
     "collections": "A learning path in four collections",
+    "start": "Start with {{folio}} · {{name}}",
     "open": "Open collection",
     "progress": "{{published}} of {{count}} articles written"
   },

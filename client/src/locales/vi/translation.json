@@ -148,6 +148,7 @@
     "intro": "Bốn bộ sưu tập nối tiếp nhau: {{principles}} nguyên lý thiết kế, {{patterns}} mẫu thiết kế, {{architecture}} chủ đề kiến trúc phần mềm và {{topics}} chủ đề thiết kế hệ thống. Mỗi phần được giải thích qua sơ đồ và các ví dụ về nghề thủ công, ẩm thực, âm nhạc và đời sống Việt Nam.",
     "note": "Tài liệu song ngữ dành cho sinh viên và lập trình viên.",
     "collections": "Lộ trình học qua bốn bộ sưu tập",
+    "start": "Bắt đầu từ {{folio}} · {{name}}",
     "open": "Mở bộ sưu tập",
     "progress": "Đã viết {{published}}/{{count}} bài"
   },

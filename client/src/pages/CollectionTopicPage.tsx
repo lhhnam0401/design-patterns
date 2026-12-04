@@ -107,10 +107,12 @@ export default function CollectionTopicPage({ id }: { id: CollectionId }) {
                   <dt className="text-ink-muted">{t('topic.position_label')}</dt>
                   <dd className="font-semibold tabular-nums text-ink">{position + 1}/{collection.topics.length}</dd>
                 </div>
-                <div>
-                  <dt className="text-ink-muted">{t('topic.status_label')}</dt>
-                  <dd className="font-semibold text-ink">{t(`topic.status.${topic.status}`)}</dd>
-                </div>
+                {topic.status === 'planned' && (
+                  <div>
+                    <dt className="text-ink-muted">{t('topic.status_label')}</dt>
+                    <dd className="font-semibold text-ink">{t('topic.status.planned')}</dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>

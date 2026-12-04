@@ -40,6 +40,12 @@ export default function Home() {
               })}
             </p>
             <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink-muted">{t('landing.note')}</p>
+            <Link
+              to={trackPath(TRACK_ORDER[0])}
+              className="mt-8 inline-flex min-h-11 items-center rounded-sm bg-ink px-5 text-sm font-semibold text-surface transition-colors duration-200 ease-out hover:bg-accent"
+            >
+              {t('landing.start', { folio: trackFolio(TRACK_ORDER[0]), name: t(`tracks.${TRACK_ORDER[0]}.name`) })}
+            </Link>
           </div>
 
           <figure className="lg:col-span-5">
